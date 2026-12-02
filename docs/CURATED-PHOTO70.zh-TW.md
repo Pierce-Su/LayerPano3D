@@ -1,4 +1,6 @@
-# curated photorealistic 70 景：常駐 T2P 批次入口
+# curated photorealistic 70 景：常駐 T2P 批次入口（GEN-OUTPUT-001）
+
+本版 config／manifest schema=2、layout=`GEN-OUTPUT-001/v1`；不接管 schema=1 舊 flat layout，不搬移舊結果。全 pipeline 的宣告式設定、native CLI 對照與未實作 adapter 邊界見 [PIPELINE-CONTRACT.zh-TW.md](PIPELINE-CONTRACT.zh-TW.md)。只有本 T2P runner 可執行，後續 stage 不自動啟動。
 
 範圍只有原 caption → reference panorama（rgb.png）；不執行 depth、layering、SR、GS。本次僅本機 CPU fixture／plan 驗證，未驗證真模型 GPU forward 或視覺品質；沒有下載模型、SSH 或操作舊兩景／monitor。不得將此文件當成現在可以恢復 GPU 的授權。
 
@@ -18,9 +20,9 @@ plan 使用 Python 標準庫，不 import torch／diffusers／transformers 或 n
 
 `configs/curated-photo70.json`：
 
-- `metadata` 指向指定本機來源；移到其他機器只需調路徑，原檔不要改。
+- `metadata` 以 config 相對路徑指向指定本機來源；移到其他機器只需調路徑，原檔不要改。
 - `source_sha256` 鎖定 `9fb991ad7208445d59ceb7e540189345f401a06704737e633727bf1169a410b0`。
-- `output_root` 預設 repo 下 `outputs/curated-photo70-t_194a92e8`，獨立於舊兩景。請給本次專用新 root；禁止放在來源 assets 內。
+- `output_root` 範例為 config 相對 `../../../generation-output`，在 repo 外，不是已選定的主機絕對儲存位置；正式執行前指定可用新 root，禁止放在來源 assets 內或同步 Vault。plan 不建 root。實際方法區為 `<output_root>/LayerPano3D`，manifest/lock 只管理此方法的同一批70景；其他方法共用 output_root 不受影響。同方法另批請另選 output_root，不插入 sample/stage 中間層。
 - `lora_path` 是完整本機檔案路徑，預設 `../checkpoints/pano_lora_720*1440_v1.safetensors`。星號是字面檔名，不做 shell glob。
 - 所有相對路徑均相對 config 所在目錄，不是 shell cwd。把 config 下載到其他位置後應調整路徑。
 - seed policy 是每筆相同固定16806、每筆新 CPU Generator；不以 loop 次序累加種子，不重抽候選。
@@ -38,12 +40,12 @@ plan 使用 Python 標準庫，不 import torch／diffusers／transformers 或 n
 
 ## manifest、resume 與失敗規則
 
-每筆在 `<output_root>/photorealistic_<scene_type>_<index:04d>/rgb.png`。root 的 manifest.json 保存 source SHA、逐字 prompt／source identity、seed、native settings、程式 hash、本機 LoRA path/hash，以及 completed 的各 PNG SHA256。檔案以 Pillow 完整解碼並驗 PNG／2048×1024，再原子更新 manifest。單 root 非阻塞檔案鎖避免同時跑兩個批次。
+每筆在 `<output_root>/LayerPano3D/photorealistic/index_xxxx/stage_1_t2p/rgb.png`，例如 index_0000、index_0501；scene_type 只存 metadata／manifest，不進路徑、不重編號。`<output_root>/LayerPano3D/manifest.json` 保存 schema/layout、source SHA、逐字 prompt／source identity、seed、native settings、程式 hash、本機 LoRA path/hash，以及 completed 的各 PNG SHA256（completed key 相對 method root）。同目錄 `.batch.lock` 是非阻塞批次鎖。檔案以 Pillow 完整解碼並驗 PNG／2048×1024，再原子更新 manifest；不在共用 output_root 放跨方法 manifest。config 為 repo 中的可攜設定，執行 identity 在 method manifest；目前無自動 log/config 副本，stdout 請由操作者在已核准的 method-local technical 位置留存，不寫到共用 root。
 
 每次先驗全部已完成項，即使 --select 只選另一筆：
 
 - 完整且 hash／identity 相同：no-op，保留第一張，不因不好看 reroll。
-- 缺圖、整個 sample dir 消失、hash 錯誤、不可解碼或尺寸錯誤：報錯，不當已完成，也不暗中再生。
+- 缺圖、整個 stage dir／sample dir 消失、hash 錯誤、不可解碼或尺寸錯誤：報錯，不當已完成，也不暗中再生；在模型匯入前驗證，manifest/PNG 不改寫。
 - prompt／source／seed／settings／程式／LoRA identity 不同：拒絕續跑，請另立新 root。
 - 無 manifest 卻有輸出、不完整／未記錄的 sample dir：拒絕接管或覆寫。
 - 中斷可能留下 partial dir 或 manifest.tmp；保留供調查，不自動清除。需人工稽核後決定另立 root 或明確處理失敗檔，不提供自動破壞性修復。

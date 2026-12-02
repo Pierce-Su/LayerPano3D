@@ -33,7 +33,8 @@ class ResidentTests(unittest.TestCase):
                                      (501, 'outdoor', 'Lake, mountains and a cabin.')]]}), encoding='utf-8')
         self.lora = self.base / 'fake weights.safetensors'
         self.lora.write_bytes(b'CPU TEST ONLY; not a checkpoint')
-        self.cfg = dict(metadata=str(self.metadata), source_sha256=batch.digest(self.metadata),
+        self.cfg = dict(schema=batch.SCHEMA, layout=batch.LAYOUT, generation_method=batch.METHOD,
+                        metadata=str(self.metadata), source_sha256=batch.digest(self.metadata),
                         output_root=str(self.base / 'outputs'), expected_count=2, seed=16806,
                         lora_path=str(self.lora), settings=batch.NATIVE)
         self.config = self.base / 'config.json'
@@ -104,12 +105,12 @@ class ResidentTests(unittest.TestCase):
         for _, kwargs in self.calls:
             self.assertEqual({k: v for k, v in kwargs.items() if k != 'generator'},
                              dict(height=720, width=1440, num_inference_steps=50, blend_extend=2, guidance_scale=7))
-        hashes = [batch.digest(p) for p in (self.base / 'outputs').glob('*/rgb.png')]
+        hashes = [batch.digest(p) for p in (self.base / 'outputs').rglob('rgb.png')]
         self.execute()
         self.assertEqual(len(self.loads), 1)
         self.assertEqual(len(self.calls), 2)
-        self.assertEqual(hashes, [batch.digest(p) for p in (self.base / 'outputs').glob('*/rgb.png')])
-        manifest = json.loads((self.base / 'outputs/manifest.json').read_text())
+        self.assertEqual(hashes, [batch.digest(p) for p in (self.base / 'outputs').rglob('rgb.png')])
+        manifest = json.loads((Path(self.plan['method_root']) / 'manifest.json').read_text())
         self.assertEqual(len(manifest['completed']), 2)
         self.assertEqual(manifest['identity']['source_sha256'], batch.digest(self.metadata))
 
@@ -122,14 +123,14 @@ class ResidentTests(unittest.TestCase):
 
     def test_missing_entire_sample_directory_refused(self):
         self.execute()
-        shutil.rmtree(self.base / 'outputs/photorealistic_indoor_0000')
+        shutil.rmtree(Path(self.plan['method_root']) / 'photorealistic/index_0000')
         with self.assertRaises(FileNotFoundError):
             self.execute(501)  # still validates non-selected completion
         self.assertEqual(len(self.loads), 1)
 
     def test_corrupt_refused_before_load(self):
         self.execute()
-        (self.base / 'outputs/photorealistic_indoor_0000/rgb.png').write_bytes(b'broken')
+        (Path(self.plan['method_root']) / self.plan['identity']['samples'][0]['output']).write_bytes(b'broken')
         with self.assertRaisesRegex(ValueError, 'SHA256'):
             self.execute()
         self.assertEqual(len(self.loads), 1)
@@ -157,25 +158,25 @@ class ResidentTests(unittest.TestCase):
         self.assertEqual(len(self.loads), 1)
 
     def test_orphan_and_partial_outputs_refused(self):
-        root = self.base / 'outputs'
-        root.mkdir()
+        root = Path(self.plan['method_root'])
+        root.mkdir(parents=True)
         (root / 'rgb.png').write_bytes(b'orphan')
         with self.assertRaisesRegex(ValueError, 'Unmanifested'):
             self.execute()
         (root / 'rgb.png').unlink()
         self.execute(501)
-        (root / 'photorealistic_indoor_0000').mkdir()
+        (root / 'photorealistic/index_0000').mkdir()
         with self.assertRaisesRegex(ValueError, 'partial'):
             self.execute()
         self.assertEqual(len(self.loads), 1)
 
     def test_invalid_image_even_matching_hash_refused(self):
         self.execute()
-        path = self.base / 'outputs/photorealistic_indoor_0000/rgb.png'
+        path = Path(self.plan['method_root']) / self.plan['identity']['samples'][0]['output']
         Image.new('RGB', (10, 10)).save(path)
-        mp = self.base / 'outputs/manifest.json'
+        mp = Path(self.plan['method_root']) / 'manifest.json'
         manifest = json.loads(mp.read_text())
-        manifest['completed']['photorealistic_indoor_0000/rgb.png'] = batch.digest(path)
+        manifest['completed'][self.plan['identity']['samples'][0]['output']] = batch.digest(path)
         mp.write_text(json.dumps(manifest))
         with self.assertRaisesRegex(ValueError, 'format/size'):
             self.execute()
@@ -199,15 +200,98 @@ class ResidentTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 batch.plan(self.config)
 
+    def snapshot(self):
+        root = self.base / 'outputs'
+        return {str(p.relative_to(root)): (batch.digest(p), p.stat().st_mtime_ns)
+                for p in root.rglob('*') if p.is_file()}
+
+    def test_stage_directory_missing_rejects_without_any_write_or_load(self):
+        self.execute()
+        shutil.rmtree(Path(self.plan['method_root']) / 'photorealistic/index_0000/stage_1_t2p')
+        before = self.snapshot()
+        with self.assertRaises(FileNotFoundError):
+            self.execute(501)
+        self.assertEqual(before, self.snapshot())
+        self.assertEqual(len(self.loads), 1)
+
+    def test_sample_missing_corrupt_identity_rejection_is_read_only(self):
+        self.execute()
+        output = Path(self.plan['method_root']) / self.plan['identity']['samples'][0]['output']
+        output.write_bytes(b'broken')
+        before = self.snapshot()
+        with self.assertRaises(ValueError):
+            self.execute()
+        self.assertEqual(before, self.snapshot())
+        changed = copy.deepcopy(self.plan)
+        changed['identity']['samples'][0]['prompt'] = 'different'
+        with self.assertRaises(ValueError):
+            batch.run(changed, module_loader=self.loader)
+        self.assertEqual(before, self.snapshot())
+        shutil.rmtree(output.parent.parent)
+        before = self.snapshot()
+        with self.assertRaises(FileNotFoundError):
+            self.execute()
+        self.assertEqual(before, self.snapshot())
+        self.assertEqual(len(self.loads), 1)
+
+    def test_legacy_root_rejected_before_method_creation(self):
+        root = self.base / 'outputs'
+        root.mkdir()
+        (root / 'manifest.json').write_text(json.dumps({'identity': {'schema': 1}}))
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, 'legacy layout'):
+            self.execute()
+        self.assertEqual(before, self.snapshot())
+        self.assertFalse(Path(self.plan['method_root']).exists())
+        self.assertEqual(self.loads, [])
+
+    def test_legacy_manifest_at_method_root_rejected(self):
+        self.execute()
+        mp = Path(self.plan['method_root']) / 'manifest.json'
+        manifest = json.loads(mp.read_text())
+        manifest['identity']['schema'] = 1
+        mp.write_text(json.dumps(manifest))
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, 'schema/layout'):
+            self.execute()
+        self.assertEqual(before, self.snapshot())
+        self.assertEqual(len(self.loads), 1)
+
+    def test_invalid_config_schema_types_and_paths(self):
+        for key, value in [('schema', 1), ('schema', True), ('layout', 'old'),
+                           ('generation_method', 'Other'), ('expected_count', True),
+                           ('expected_count', 0), ('seed', True), ('metadata', ''),
+                           ('output_root', []), ('lora_path', None)]:
+            with self.subTest(key=key, value=value):
+                self.config.write_text(json.dumps(dict(self.cfg, **{key: value})))
+                with self.assertRaises(ValueError):
+                    batch.plan(self.config)
+
+    def test_relative_paths_resolve_against_config_not_cwd(self):
+        cfg = dict(self.cfg, metadata='source/metadata.json',
+                   lora_path='fake weights.safetensors', output_root='outputs')
+        self.config.write_text(json.dumps(cfg))
+        self.assertEqual(batch.plan(self.config), self.plan)
+        self.assertEqual(self.plan['identity']['samples'][1]['output'],
+                         'photorealistic/index_0501/stage_1_t2p/rgb.png')
+
+    def test_other_method_not_adopted_or_modified(self):
+        other = self.base / 'outputs/OtherMethod'
+        other.mkdir(parents=True)
+        (other / 'manifest.json').write_text('another method')
+        self.execute()
+        self.assertEqual((other / 'manifest.json').read_text(), 'another method')
+
 
 class RealMetadataTests(unittest.TestCase):
     def test_real_70_keyset_and_verbatim_prompts(self):
         config = REPO / 'configs/curated-photo70.json'
         cfg = json.loads(config.read_text())
-        if not Path(cfg['metadata']).exists():
+        metadata = (config.parent / cfg['metadata']).resolve()
+        if not metadata.exists():
             self.skipTest('Real curated metadata is not installed on this host')
         plan = batch.plan(config)
-        records = json.loads(Path(cfg['metadata']).read_text())['samples']
+        records = json.loads(metadata.read_text())['samples']
         expected = {(r['index'], 'photorealistic', r['photorealistic']['original_path']):
                     r['photorealistic']['prompt'] for r in records if 'photorealistic' in r}
         actual = {(s['index'], s['variant'], s['original_path']): s['prompt']

@@ -1,7 +1,10 @@
 {
-  "metadata": "/home/pierce/Documents/research/E3DQA/fantasyworld-results/deliverables/2026-10-21_0000_experiment-highlight-pack/full-backup/remote-project/curated_set/metadata.json",
+  "schema": 2,
+  "layout": "GEN-OUTPUT-001/v1",
+  "generation_method": "LayerPano3D",
+  "metadata": "../../../../../../Documents/research/E3DQA/fantasyworld-results/deliverables/2026-10-21_0000_experiment-highlight-pack/full-backup/remote-project/curated_set/metadata.json",
   "source_sha256": "9fb991ad7208445d59ceb7e540189345f401a06704737e633727bf1169a410b0",
-  "output_root": "../outputs/curated-photo70-t_194a92e8",
+  "output_root": "../../../generation-output",
   "expected_count": 70,
   "seed": 16806,
   "lora_path": "../checkpoints/pano_lora_720*1440_v1.safetensors",

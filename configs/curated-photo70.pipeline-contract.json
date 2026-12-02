@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "declarative_only_adapters_not_implemented",
+  "layout": "GEN-OUTPUT-001/v1",
+  "t2p_config": "curated-photo70.json",
+  "phase1_stages": ["stage_1_t2p"],
+  "defaults": {
+    "depth_model": "DepthAnythingv2",
+    "sr": true,
+    "elevation": "0",
+    "cwd": "repo_root",
+    "adapter_policy": "copy_inputs_to_new_stage_never_mutate_previous"
+  },
+  "stages": [
+    {
+      "id": "stage_1_t2p",
+      "entrypoint": "gen_refpano.py",
+      "depends_on": [],
+      "reads": [],
+      "prepare": [],
+      "native_args": {"--save_dir": "{stage_dir}", "--prompt": "{prompt}", "--lora_path": "{lora_path}", "--seed": "{seed}"},
+      "writes": ["rgb.png"],
+      "adapter": "implemented_by_curated_refpano_resident_api"
+    },
+    {
+      "id": "stage_2_panodepth",
+      "entrypoint": "gen_panodepth.py",
+      "depends_on": ["stage_1_t2p"],
+      "reads": [{"stage": "stage_1_t2p", "path": "rgb.png"}],
+      "prepare": [],
+      "native_args": {"--save_dir": "{stage_dir}", "--depth_model": "{depth_model}", "--input_path": "{stage_1_t2p}/rgb.png"},
+      "writes": ["layering/rgb.png", "layering/depth.npy", "layering/depth.png", "layering/depth_rgb.png", "layering/pcd_rgb.ply"],
+      "adapter": "future_dispatch_only_native_paths_supported"
+    },
+    {
+      "id": "stage_3_autolayering",
+      "entrypoint": "gen_autolayering.py",
+      "depends_on": ["stage_2_panodepth"],
+      "reads": [{"stage": "stage_2_panodepth", "path": "layering"}],
+      "prepare": [{"stage": "stage_2_panodepth", "path": "layering", "to": "layering", "mode": "copytree"}],
+      "native_args": {"--input_dir": "{stage_dir}", "--scene_type": "{scene_type}"},
+      "writes": ["layering/depth_pred.png", "layering/layer{L}/layer{L}_mask.png", "layering/layer{L}/layer{L}_mask_smooth.png"],
+      "adapter": "future_copy_inputs_required"
+    },
+    {
+      "id": "stage_4_layerdata",
+      "entrypoint": "gen_layerdata.py",
+      "depends_on": ["stage_3_autolayering"],
+      "reads": [{"stage": "stage_3_autolayering", "path": "layering"}],
+      "prepare": [{"stage": "stage_3_autolayering", "path": "layering", "to": "layering", "mode": "copytree"}],
+      "native_args": {"--base_dir": "{stage_dir}/layering", "--lora_path": "{lora_path}", "--seed": "{seed}", "--strength": 0.6, "--maxsize": 2048},
+      "writes": ["layering/layer{L}/layer{L}_inpaint.png", "layering/layer{L}/layer{L}_lama.png", "layering/layer{L}/layer{L}_effective_prompt.txt", "layering/layer{L}/layer{L}_mask_smooth.png", "layering/layer{L}/layer{L}_mask_new.png", "layering/layer{L}/layer{L}_mask_smooth_new.png", "layering/layer{L}/layer{L}_maskedimg_color.png"],
+      "adapter": "future_copy_inputs_required"
+    },
+    {
+      "id": "stage_5_sr",
+      "entrypoint": "pasd/run_layers_pasd.py",
+      "depends_on": ["stage_4_layerdata"],
+      "reads": [{"stage": "stage_4_layerdata", "path": "layering"}],
+      "prepare": [{"stage": "stage_4_layerdata", "path": "layering", "to": "layering", "mode": "copytree"}],
+      "native_args": {"--inputs_dir": "{stage_dir}/layering", "--upscale": 2, "--control_type": "realisr", "--high_level_info": "caption"},
+      "writes": ["layering/rgb_sr.png", "layering/layer{L}/layer{L}_inpaint_sr.png", "layering/rgb.png.pasd-prompt.json", "layering/layer{L}/layer{L}_inpaint.png.pasd-prompt.json"],
+      "adapter": "future_copy_inputs_required"
+    },
+    {
+      "id": "stage_6_traindata",
+      "entrypoint": "gen_traindata.py",
+      "depends_on": ["stage_5_sr"],
+      "reads": [{"stage": "stage_5_sr", "path": "layering"}],
+      "prepare": [],
+      "native_args": {"--save_dir": "{stage_dir}", "--layerpano_dir": "{stage_5_sr}/layering", "--depth_model": "{depth_model}", "--sr": true},
+      "writes": ["traindata/pano_depth_layer{K}.png", "traindata/pano_depth_layer_rgb{K}.png", "traindata/layer{K}/pano_RGBdepth_aligned_{K}.png", "traindata/layer{K}/pano_RGBdepth_aligned_light_{K}.png", "traindata/layer{K}/pano_depth_aligned_{K}.png", "traindata/layer{K}/pcd_rgb_layer{K}.ply", "traindata/layer{K}/pcd_mask_layer{K}.ply", "traindata/layer{K}/frames/rgb_{F}.png", "traindata/layer{K}/frames/transform_matrix_{F}.npy"],
+      "adapter": "future_dispatch_only_native_paths_supported"
+    },
+    {
+      "id": "stage_7_gs",
+      "entrypoint": "run_layerpano.py",
+      "depends_on": ["stage_6_traindata"],
+      "reads": [{"stage": "stage_6_traindata", "path": "traindata"}],
+      "prepare": [],
+      "native_args": {"--input_dir": "{stage_6_traindata}", "--save_dir": "{stage_dir}", "--outlier_thresh": 4},
+      "writes": ["scene/gsplat_layer{K}.ply", "scene/data/perspective_imgs"],
+      "adapter": "future_dispatch_only_native_paths_supported"
+    },
+    {
+      "id": "stage_8_render360",
+      "entrypoint": "rendering/render_video_360.py",
+      "depends_on": ["stage_7_gs"],
+      "reads": [{"stage": "stage_7_gs", "path": "scene/gsplat_layer*.ply"}],
+      "prepare": [{"stage": "stage_7_gs", "path": "scene/gsplat_layer*.ply", "to": "scene", "mode": "copy_glob"}],
+      "native_args": {"--save_dir": "{stage_dir}/scene", "--elevation": "{elevation}"},
+      "writes": ["scene/renders_{elevation}deg.mp4", "scene/depths_{elevation}deg.mp4"],
+      "adapter": "future_copy_ply_required_no_separate_native_output_flag"
+    },
+    {
+      "id": "stage_9_renderzigzag",
+      "entrypoint": "rendering/render_video_zigzag.py",
+      "depends_on": ["stage_7_gs"],
+      "reads": [{"stage": "stage_7_gs", "path": "scene/gsplat_layer*.ply"}],
+      "prepare": [{"stage": "stage_7_gs", "path": "scene/gsplat_layer*.ply", "to": "scene", "mode": "copy_glob"}],
+      "native_args": {"--save_dir": "{stage_dir}/scene"},
+      "writes": ["scene/renders_zigzag.mp4", "scene/depths_zigzag.mp4"],
+      "adapter": "future_copy_ply_required_no_separate_native_output_flag"
+    }
+  ]
+}

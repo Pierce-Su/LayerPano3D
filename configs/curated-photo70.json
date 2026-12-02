@@ -1,0 +1,20 @@
+{
+  "metadata": "/home/pierce/Documents/research/E3DQA/fantasyworld-results/deliverables/2026-10-21_0000_experiment-highlight-pack/full-backup/remote-project/curated_set/metadata.json",
+  "source_sha256": "9fb991ad7208445d59ceb7e540189345f401a06704737e633727bf1169a410b0",
+  "output_root": "../outputs/curated-photo70-t_194a92e8",
+  "expected_count": 70,
+  "seed": 16806,
+  "lora_path": "../checkpoints/pano_lora_720*1440_v1.safetensors",
+  "settings": {
+    "height": 720,
+    "width": 1440,
+    "steps": 50,
+    "guidance": 7,
+    "blend_extend": 2,
+    "saved_size": [2048, 1024],
+    "precision": "bfloat16",
+    "cpu_offload": true,
+    "vae_tiling": true,
+    "model": "black-forest-labs/FLUX.1-dev"
+  }
+}

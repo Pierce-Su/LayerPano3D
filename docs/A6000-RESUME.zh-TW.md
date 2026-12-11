@@ -46,7 +46,7 @@ metadata：其上兩層之`curated_set/metadata.json`。
   autolayering：原scene_type、native OneFormer/KMeans/default masks；零layer停下覆核。
   layerdata：FLUX-Fill BF16+CPU offload、原LoRA、strength0.6、maxsize2048、seed16806；原50steps/guidance30/max_sequence512不改。
   PASD：full模型，FP16、xformers、upscale2、20steps、guidance9、conditioning1、caption CoCa、tile defaults不縮；預期4096×2048。為可重現另明設PASD seed16806（upstream run.sh沒傳seed，原default None），此差異提交PM。
-  traindata：DepthAnythingv2、Infusion、--sr，native8-view與全部layers。
+  traindata：DepthAnythingv2、Infusion、--sr，native每層8方位×3 elevations＝24 views，含最外原圖層。
   GS：不縮點數/解析度/iteration；LayerPano原首layer3001、後續2001 iterations。
   render360：elevation0，及原zigzag，不跳過。
 
@@ -66,14 +66,16 @@ PM核准plan內approval_identity後，才於同命令加`--execute --approved-id
 
 每stage保留job PID/argv/cwd/started、stdout.log、exit.json、隔離prefix GNU time -v、每秒nvidia-smi memory/utilization CSV、receipt。原全品質兩景walltime/VRAM尚未量測，不能用128²fixture外推承諾；首景實測後再估第二景/70，peak用CSV GPU allocated與time RSS分開解讀。
 
-本機300G overlay非自動持久volume：不得stop/recycle/destroy。已下載與模型約數十GB，實際df以final manifest為準；runner每stage保留至少100GiB free，copy所需額外空間也應預估。若撞disk guard先由PM安排已完成stage的外部byte/hash保全，禁止自動刪prune任何輸入/舊結果/cache。兩景完成後先按每stage receipt將全部PLY/native metadata/logs/final mp4保存至owner本機research新root並逐檔hash；確認人類已取回前不回收租機。HF cache可重下不代表outputs可丟。
+本機300G overlay非自動持久volume：不得stop/recycle/destroy。每stage開始前以所有前stage payload檔案之max(logical bytes, allocated blocks)加總為copy預算，另保留stage growth allowance：panodepth/autolayering各8GiB、layerdata/SR各16GiB、traindata/GS各32GiB、兩render各8GiB；只有free−copy−growth≥100GiB才允許建立attempt/copy，copy後再次檢查free−growth≥100GiB才可啟動子程序。兩次數值各存space-precopy.json/space-prelaunch.json。這些是保守的啟動前admission預算，非full-size實測上限，也不保證執行中永遠維持100GiB（沒有during-stage硬額度或disk watcher）；stage可能超出預估，並行外部寫入也可能耗空間，須監測df並由owner處理。若撞disk guard先由PM安排已完成stage的外部byte/hash保全，禁止自動刪prune任何輸入/舊結果/cache。兩景完成後先按每stage receipt將全部PLY/native metadata/logs/final mp4保存至owner本機research新root並逐檔hash；確認人類已取回前不回收租機。HF cache可重下不代表outputs可丟。
+
+Round2完成條件：traindata必須有layering層數+1（最外原圖層），連續layer索引，每層24張1024² RGB完整decode與24個finite4×4 rigid poses，兩份完整4096×2048頂點RGB/mask雲且座標相同；GS要求同樣層數、degree3全部欄位、非空且finite，非零quaternion；兩種render逐frame decode，360兩片各160張2048²、zigzag兩片各600張1024²。這些是內容／結構完整性，不是畫質驗收。20個新增CPU安全fixtures涵蓋缺層、缺frame/pose/cloud、壞PNG/shape/pose、partial與nonfinite PLY、壞video/錯frame數/尺寸、copy超過reserve盈餘與growth不足時無copy/模型啟動、copy後低空間不啟動模型。為避免造出大型假資產，training正例fixture明確縮為16px／4頂點，正式constants不變；video正例為真ffmpeg16px／3frame encode-decode，native160/600與尺寸routing另外檢驗。尚未跑真場景。
 
 ## 測試重跑
 
   source /workspace/layerpano3d-a6000/env.sh
   cd /workspace/LayerPano3D
   python scripts/a6000/run_tests.py
-  python scripts/a6000/test_native_pilot.py
+  python -m unittest discover -s scripts/a6000 -p 'test*pilot*.py' -v
   python scripts/a6000/pasd_fixture.py
 
 最後一項是128²synthetic fixture，非兩景；full-size tiled PASD仍待正式pilot。所有fixture/test日志與exit位於evidence root，與真場景outputs分開。

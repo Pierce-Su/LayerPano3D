@@ -34,9 +34,7 @@ find_package(GTest REQUIRED)
 find_package(Eigen3 REQUIRED)
 
 # GLog
-if (WIN32)
-  find_package(glog REQUIRED)
-endif()
+find_package(glog REQUIRED)
 
 # boost
 set(Boost_USE_STATIC_LIBS OFF)
@@ -52,7 +50,7 @@ find_package(OpenCV REQUIRED)
 find_package(Ceres REQUIRED)
 
 # Pybind11
-set(pybind11_DIR ${PROJECT_SOURCE_DIR}/3rd_party/pybind11/build/mock_install/share/cmake/pybind11 )
+# pybind11_DIR supplied by the isolated native build environment.
 find_package(pybind11 REQUIRED)
 
 #=========  depth_stitch.dll =========#
@@ -196,5 +194,5 @@ target_link_libraries(${MODULE_NAME}
 #=========  Eigen Solvers python binding =========#
 pybind11_add_module(EigenSolvers ${PROJECT_SOURCE_DIR}/src/EigenSolvers.cpp )
 target_include_directories(EigenSolvers PRIVATE ${EIGEN3_INCLUDE_DIRS})
-target_link_libraries(EigenSolvers PRIVATE ${GLOG_LIBRARIES})
+target_link_libraries(EigenSolvers PRIVATE glog::glog)
 #target_link_libraries(EigenSolvers PRIVATE glog::glog)

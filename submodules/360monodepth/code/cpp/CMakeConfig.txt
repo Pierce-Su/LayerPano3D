@@ -62,5 +62,5 @@ if(LINUX)
     MESSAGE("Configure for Linux platform.")
     #set(Python3_ROOT_DIR "/mnt/d/workenv_wsl/python3_8_com/bin/Python3")
     # Numpy
-    set(Python3_NumPy_INCLUDE_DIR "/home/PJLAB/yangshuai/anaconda3/envs/layerpano/lib/python3.8/site-packages/numpy/core/include/")
+    # FindPython3 discovers NumPy from Python3_EXECUTABLE.
 endif()

@@ -28,8 +28,8 @@ if os.name == 'nt':
     extra_compile_args_ = ["/Zi"]
     extra_link_args_ = ["/DEBUG", "/OPT:REF", "/OPT:ICF"]
 elif os.name == 'Linux' or os.name == 'posix':
-    opencv_include_dir = "/usr/include/opencv4/"
-    opencv_lib_dir = "/usr/lib/x86_64-linux-gnu/"
+    opencv_include_dir = os.path.join(os.environ.get("LAYERPANO_NATIVE_PREFIX", "/usr"), "include/opencv4")
+    opencv_lib_dir = os.path.join(os.environ["LAYERPANO_NATIVE_PREFIX"], "lib") if "LAYERPANO_NATIVE_PREFIX" in os.environ else "/usr/lib/x86_64-linux-gnu/"
     opencv_lib_files = ['opencv_core', 'opencv_imgproc', 'depth_stitch']
     depthmap_align_lib_dir = '../lib/'
     dll_filepath_list.append('../lib/libdepth_stitch.so')

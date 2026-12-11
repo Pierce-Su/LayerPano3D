@@ -139,7 +139,8 @@ else:
     seed = args.seed
 
 pipe = FluxFillPipeline.from_pretrained("black-forest-labs/FLUX.1-Fill-dev", torch_dtype=torch.bfloat16)
-pipe.load_lora_weights(args.lora_path) # change this.
+# Explicit filename also supports offline, pinned-cache execution.
+pipe.load_lora_weights(str(Path(args.lora_path).parent), weight_name=Path(args.lora_path).name)
 pipe.enable_model_cpu_offload()  # save some VRAM by offloading the model to CPU
 
 lama_model = LamaInpainting()

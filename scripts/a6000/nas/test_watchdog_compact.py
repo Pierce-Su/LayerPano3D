@@ -39,4 +39,40 @@ class GpuMonitorTests(unittest.TestCase):
         d=self.snapshot();d['driver_expected_argv_prefix']='rogue ';d['driver_process']={'argv':'rogue shell'}
         text,_=self.run_monitor(d);self.assertIn('ACTION PM:',text)
 
+class TransportFaultTests(unittest.TestCase):
+    def exercise(self, response=None, exception=None):
+        script=Path(__file__).with_name('watchdog.py').read_text()
+        with tempfile.TemporaryDirectory() as root:
+            script=script.replace("BASE=Path('/home/pierce/.hermes/kanban/workspaces/t_07c283e2')",'BASE=Path('+repr(root)+')')
+            out=io.StringIO()
+            with patch('subprocess.run',return_value=response,side_effect=exception) as transport,contextlib.redirect_stdout(out):
+                with self.assertRaises(SystemExit) as stopped:
+                    exec(compile(script,'watchdog.py','exec'),{'__name__':'__main__'})
+                self.assertEqual(stopped.exception.code,0)
+                self.assertEqual(transport.call_count,1)
+            faults=list((Path(root)/'observations').glob('*-monitor-fault.json'))
+            self.assertEqual(len(faults),1)
+            receipt=json.loads(faults[0].read_text())
+            text=out.getvalue()
+            self.assertIn('CURRENT compact driver32349',text)
+            self.assertNotIn('inspect original driver20019',text)
+            self.assertIn('workload_outcome',faults[0].read_text())
+            self.assertEqual(receipt['workload_outcome'],'unknown')
+            self.assertNotIn('DO_NOT_LEAK',text+faults[0].read_text())
+            return receipt
+
+    def test_nonzero_ssh_retains_unknown_and_no_sensitive_output(self):
+        receipt=self.exercise(response=types.SimpleNamespace(returncode=4,stdout='DO_NOT_LEAK',stderr='DO_NOT_LEAK'))
+        self.assertEqual(receipt['returncode'],4)
+        self.assertEqual(receipt['category'],'transport-exit')
+
+    def test_timeout_reports_unknown_without_unhandled_traceback(self):
+        import subprocess
+        receipt=self.exercise(exception=subprocess.TimeoutExpired('ssh',100,output='DO_NOT_LEAK'))
+        self.assertEqual(receipt['category'],'transport-timeout')
+
+    def test_spawn_failure_reports_unknown(self):
+        receipt=self.exercise(exception=OSError('DO_NOT_LEAK'))
+        self.assertEqual(receipt['category'],'transport-launch-error')
+
 if __name__=='__main__':unittest.main()

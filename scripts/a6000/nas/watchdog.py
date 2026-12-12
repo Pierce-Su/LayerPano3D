@@ -7,10 +7,27 @@ import subprocess
 
 BASE=Path('/home/pierce/.hermes/kanban/workspaces/t_07c283e2')
 cmd=['/home/pierce/vast-ssh-workflow/vast-ssh','--config','/home/pierce/.config/vast-ssh/config.json','--non-interactive','--id','65255216','--','python3','/workspace/LayerPano3D/scripts/a6000/observe_compact.py']
-r=subprocess.run(cmd,text=True,capture_output=True,timeout=100)
-if r.returncode:
-    print('ALERT PM t_07c283e2: exact65255216 read-only SSH failed exit'+str(r.returncode)+'. Outcome unknown: inspect original driver20019; NEVER replay/kill/delete. Unblock scheduled same-card Developer for investigation. Do not post user Discord automatically.')
+def monitor_fault(category, returncode=None):
+    # No captured remote output: it may contain credentials. Keep only bounded
+    # transport metadata and never turn a failed observation into a job verdict.
+    now=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    fault=dict(utc=now,category=category,returncode=returncode,
+               workload_outcome='unknown',target_instance=65255216,
+               current_driver=32349,retired_driver=20019)
+    (BASE/'observations').mkdir(exist_ok=True)
+    (BASE/'observations'/f'{now}-monitor-fault.json').write_text(json.dumps(fault,indent=2))
+    print('ALERT PM t_07c283e2: exact65255216 read-only monitor '+category+
+          ((' exit'+str(returncode)) if returncode is not None else '')+
+          '. Workload outcome UNKNOWN: inspect CURRENT compact driver32349 identity b80829800c8b22a58ebd5a8ac3a5361ceb5430bec39837aa33d946705d758f34 and compact-driver-exit.json; driver20019 is RETIRED (historical exit75), never replay it. NEVER replay/kill/delete or relax trust. Unblock SAME Developer. Do not post user Discord automatically.')
     raise SystemExit(0)
+try:
+    r=subprocess.run(cmd,text=True,capture_output=True,timeout=100)
+except subprocess.TimeoutExpired:
+    monitor_fault('transport-timeout')
+except OSError:
+    monitor_fault('transport-launch-error')
+if r.returncode:
+    monitor_fault('transport-exit',r.returncode)
 try:
     start=r.stdout.index('{')
     data=json.loads(r.stdout[start:])

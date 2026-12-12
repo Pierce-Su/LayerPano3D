@@ -58,6 +58,20 @@ class RelayTest(unittest.TestCase):
         self.src.write_bytes(b'wrong')
         with self.assertRaises(AssertionError): self.stream()
 
+    def test_compressed_metadata_sender_with_devnull(self):
+        import base64, json, subprocess, sys, zlib
+        from nas_stream import __file__ as script
+        packed=base64.b64encode(zlib.compress(encode(self.entries))).decode()
+        code=Path(script).read_text().split("if __name__ == '__main__':")[0]
+        code+='\nimport base64,zlib\nsend(json.loads(zlib.decompress(base64.b64decode('+repr(packed)+'))),sys.stdout.buffer)\n'
+        r=subprocess.run([sys.executable,'-c',code],stdin=subprocess.DEVNULL,capture_output=True,check=True)
+        report=self.recv(io.BytesIO(r.stdout))
+        self.assertEqual(report['files'],1)
+
+    def test_source_wrong_sha_rejected(self):
+        self.entries[0]['sha256']='0'*64
+        with self.assertRaises(AssertionError): self.stream()
+
     def test_manifest_not_owner_digest_rejected(self):
         with self.assertRaises(AssertionError): receive(self.stream(),self.dest,'0'*64,lambda e:None)
 

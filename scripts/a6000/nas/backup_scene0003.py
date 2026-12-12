@@ -43,7 +43,13 @@ def main():
     packed = base64.b64encode(zlib.compress(encode(entries))).decode()
     sender = code.split("if __name__ == '__main__':")[0] + '\nimport base64,zlib\nsend(json.loads(zlib.decompress(base64.b64decode(' + repr(packed) + '))), sys.stdout.buffer)\n'
     assert len(sender.encode()) < 120000, 'metadata exceeds safe argv size'
-    src_cmd = BASE + ['python3 -c '+shlex.quote(sender)]
+    transfer_config = ROOT/'vast-transfer-config.json'
+    canonical = json.loads(Path(BASE[2]).read_text())
+    scoped = json.loads(transfer_config.read_text())
+    assert scoped == dict(canonical, command_timeout=21600), 'only task timeout may differ'
+    transfer_base = list(BASE)
+    transfer_base[2] = str(transfer_config)
+    src_cmd = transfer_base + ['python3 -c '+shlex.quote(sender)]
     dst_cmd = WHITE + ['python3 -c '+shlex.quote(code)+' receive '+shlex.quote(DEST)+' '+sha]
     save('backup-scene0003-launch.json', dict(pid=os.getpid(), started_utc=started, started_monotonic=start, source_argv=src_cmd[:11]+['python3 -c <nas_stream.py> send'], destination_host=WHITE[-1], destination_root=DEST, expected_manifest_sha256=sha, files=len(entries), logical_bytes=sum(e['bytes'] for e in entries)))
     try:

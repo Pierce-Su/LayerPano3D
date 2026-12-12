@@ -1,0 +1,44 @@
+"""Read-only deterministic paid-GPU watchdog; never generation/cleanup writes."""
+from pathlib import Path
+import datetime as dt
+import hashlib
+import json
+import subprocess
+
+BASE=Path('/home/pierce/.hermes/kanban/workspaces/t_07c283e2')
+cmd=['/home/pierce/vast-ssh-workflow/vast-ssh','--config','/home/pierce/.config/vast-ssh/config.json','--non-interactive','--id','65255216','--','python3','/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/observe.py']
+r=subprocess.run(cmd,text=True,capture_output=True,timeout=100)
+if r.returncode:
+    print('ALERT PM t_07c283e2: exact65255216 read-only SSH failed exit'+str(r.returncode)+'. Outcome unknown: inspect original driver20019; NEVER replay/kill/delete. Unblock scheduled same-card Developer for investigation. Do not post user Discord automatically.')
+    raise SystemExit(0)
+try:
+    start=r.stdout.index('{')
+    data=json.loads(r.stdout[start:])
+except Exception:
+    print('ALERT PM t_07c283e2: observer unreadable; inspect original job, never replay; unblock same-card Developer.')
+    raise SystemExit(0)
+now=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+(BASE/'observations').mkdir(exist_ok=True)
+(BASE/'observations'/f'{now}.json').write_text(json.dumps(data,indent=2))
+state=data.get('state') or {}
+completed=[s['scene'] for s in data['scenes'] if s['complete']]
+stages=[(s['scene'],stage['stage']) for s in data['scenes'] for stage in s['stages']]
+warnings=[p['path'] for s in data['scenes'] for p in s['partials'] if p['warning']]
+driver=data['driver_process'] or {}
+terminal=state.get('status') in ('paused','failed','completed') or data['driver_exit'] is not None
+lost=not driver.get('argv') or not driver['argv'].startswith('python -u /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/run.py ')
+low=data['free_bytes']<10_000_000_000
+marker=dict(completed=completed,stages=stages,status=state.get('status'),index=state.get('index'),stage=state.get('stage'),warnings=warnings,lost=lost,low=low)
+fp=hashlib.sha256(json.dumps(marker,sort_keys=True).encode()).hexdigest()
+previous=BASE/'monitor-last.json'
+old=json.loads(previous.read_text()) if previous.exists() else {}
+previous.write_text(json.dumps(dict(fingerprint=fp,utc=now)))
+if old.get('fingerprint')==fp and not terminal and not lost and not low and not warnings:
+    raise SystemExit(0)
+print('INTERNAL PM ONLY — LayerPano65255216 t_07c283e2 read-only watchdog '+now)
+print(json.dumps(dict(state=state,completed_scenes=completed,completed_count=len(completed),completed_stages=stages,driver_exit=data['driver_exit'],driver_process=driver,free_bytes=data['free_bytes'],gpu=data['gpu'],warning_partials=warnings),ensure_ascii=False,indent=2))
+print('Developer remains sole execution owner; do not replay/modify code/kill/prune/stop-rent. Scene0003 NAS status is separately reported by combined watcher; no cleanup authorized.')
+if terminal or lost or low or warnings:
+    print('ACTION PM: record milestone/fault on t_07c283e2 and unblock scheduled SAME card for Developer continuation/audit/manifests. Do not create competing GPU writer. Capacity pause means preserve/export, not failed or all68 done. If failed/lost/low, urgently report paid-GPU state and preserve partials. Full snapshot '+str(BASE/'observations'/f'{now}.json'))
+else:
+    print('Original durable queue continues scene-major. Same-card Developer can remain scheduled until terminal capacity pause/failure/completion; watchdog stays every5m. PM unifies user communication.')

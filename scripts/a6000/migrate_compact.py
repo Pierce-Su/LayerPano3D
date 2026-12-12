@@ -14,7 +14,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True)
     p.add_argument('--scenes',nargs='+',required=True);p.add_argument('--report',type=Path,required=True)
     a=p.parse_args();start=time.monotonic()
-    result=dict(pid=os.getpid(),status='running',started_monotonic=start,scenes=[],free_before=shutil.disk_usage(a.root).free)
+    result: dict = dict(pid=os.getpid(),status='running',started_monotonic=start,scenes=[],free_before=shutil.disk_usage(a.root).free)
     c.save(a.report,result)
     with (a.root/'.batch.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

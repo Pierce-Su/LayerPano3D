@@ -113,7 +113,7 @@ def execute(plan,identity,check=None):
     root=Path(plan['output']);control=root/'control'
     with (root/'.batch.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        state=dict(identity=identity,parent_identity=plan['parent_identity'],pid=os.getpid(),status='running',
+        state: dict = dict(identity=identity,parent_identity=plan['parent_identity'],pid=os.getpid(),status='running',
                    started_utc=b.utc(),completed=[],storage_schema='stage-owned/v1')
         try:
             for row in plan['scenes']:

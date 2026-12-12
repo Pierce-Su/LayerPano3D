@@ -1,0 +1,41 @@
+Scene0003 direct recovery — t_07c283e2
+
+Failure at 2026-12-12T14:20:36.582457Z was a white SSH server-alive timeout:
+  source-1-stderr.log: Timeout, server 70.27.210.7 not responding.
+The receive assertion correctly refused publication of truncated payload.
+This identifies the immediate cause, not the underlying network failure.
+No keepalive/trust relaxation, new credential or GPU change was needed.
+
+Controlled recovery was actually launched at 2026-12-12T14:30:36Z:
+  white owner PID2335564, same direct0003-v1 control directory and controller.
+Before launch, exact old owner/SSH/source processes were confirmed gone and
+writer.lock available; the source1189 files/14252966985B were rehashed with
+before/after-stat stability. Fresh dynamic exact65255216 endpoint matched the
+existing strict-pinned white metadata. Exact restricted public-key scope stayed
+unchanged, and a small direct verify request succeeded.
+
+resume_direct.py is a one-shot inspected recovery primitive, NOT an auto-retry
+service. It refuses live recorded processes, a held writer lock, unexpected
+exit/manifest, previous recovery launch, or preexisting success. Old receipts,
+logs, selection and subset results were SHA-inventoried and archived under:
+  direct0003-v1/attempt-history/failed-20261212T142036Z/
+Canonical NAS assets and all partials were left in place. The unchanged pull
+controller independently rehashes all existing canonical files before selecting
+missing files only. Partial offsets are NOT reused; only incomplete files need
+retransfer. There is still one destination writer and at most two direct flows.
+
+Do NOT run recovery/deployment/handoff scripts again when control SSH times out.
+Read owner.json, ssh-process-*.json, /proc argv, progress and exit first.
+recovery-launch.json marks this inspected attempt; a new failure needs a new
+explicit inspection, not deletion of that marker or unreviewed replay.
+
+The existing direct+GPU watchdog still follows the same control directory and
+current receipts; archived failure receipts cannot masquerade as a new failure.
+Full backup acceptance is unchanged: final source verify, independent destination
+1189 path sizeSHA reread, result.json+exit0, exact-task-key revocation/readback.
+No source cleanup is authorized by this recovery.
+
+Verification:
+  python -m unittest -v test_resume_direct test_direct_pull test_direct_watchdog test_nas_stream test_backup_watchdog
+31 tests passed on the local real Python runner. Prior process-lifetime lock
+ResourceWarning remains documented; no running controller code was hotpatched.

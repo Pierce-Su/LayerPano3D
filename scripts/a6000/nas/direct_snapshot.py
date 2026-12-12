@@ -6,7 +6,7 @@ from deploy_direct import W,pack
 code=f'''from pathlib import Path
 import json,time,datetime as dt
 r=Path({W!r});result=dict(utc=dt.datetime.now(dt.timezone.utc).isoformat())
-for name in ['owner.json','selection.json','exit.json','result.json','settings.json','ssh-process-0.json','ssh-process-1.json']:
+for name in ['owner.json','selection.json','exit.json','result.json','backup-acceptance.json','settings.json','ssh-process-0.json','ssh-process-1.json']:
  p=r/name
  if p.exists():
   item=json.loads(p.read_text())

@@ -15,7 +15,22 @@ def classify(data,now=None):
     if age is None:
         started=dt.datetime.fromisoformat(owner['started_utc']).timestamp()
         age=(now if now is not None else time.time())-started
-    return dict(alert=receipt is not None or not alive or age>600,terminal=receipt is not None,alive=alive,age_seconds=age,bucket=data.get('received_bytes',0)//1_000_000_000)
+    acceptance=data.get('backup-acceptance.json',{})
+    result=data.get('result.json',{})
+    closed=(receipt is not None and receipt.get('exit')==0
+        and result.get('status')=='verified' and result.get('files')==1189
+        and result.get('bytes')==14252966985
+        and result.get('all_destination_size_sha256') is True
+        and result.get('all_source_stable_sha256') is True
+        and acceptance.get('all_relativepath_size_sha256_equal') is True
+        and acceptance.get('task_publickey_revoked') is True
+        and acceptance.get('revocation_independent_readback_verified') is True
+        and acceptance.get('other_authorized_keys_preserved') is True
+        and acceptance.get('files')==result.get('files')
+        and acceptance.get('bytes')==result.get('bytes')
+        and acceptance.get('manifest_sha256')==result.get('manifest_sha256')
+        and result.get('manifest_sha256')=='61053dbb76e600a18502ccdbf6988c3a06cbe600d7435f75e2638369e38169a3')
+    return dict(alert=not closed and (receipt is not None or not alive or age>600),terminal=receipt is not None,alive=alive,age_seconds=age,bucket=data.get('received_bytes',0)//1_000_000_000,closed_backup=closed)
 
 def check():
     r=subprocess.run(['python',str(ROOT/'direct_snapshot.py')],cwd=ROOT,capture_output=True,text=True,timeout=100)
@@ -30,9 +45,12 @@ def check():
     print(json.dumps(dict(state=state,snapshot=data),ensure_ascii=False))
     if state['alert']:
         print('ACTION PM: immediately unblock SAME t_07c283e2 Developer for direct terminal/fault/stall readback, full1189 paths sizeSHA/timings and EXACT task-key revocation after verified success. No GPU replay, no source deletion, no rent, no parallel writer. Old relay exit is intentional handoff, NOT current backup failure. White root/owner/result in snapshot. Do not wait only for GPU capacity.')
+    elif state['closed_backup']:print('Scene0003 backup acceptance and exact task-key revocation audited; backup-only alert closed. Original GPU watchdog below remains active. No source cleanup authorized.')
     else:print('Direct backup remains INCOMPLETE; continue original GPU queue, same-card scheduled until direct terminal/stall or GPU terminal/capacity. No cleanup.')
 
-if __name__=='__main__':
+def main():
     try:check()
     except Exception as e:print('ALERT PM t_07c283e2 direct monitor fault '+repr(e)+'; unblock same Developer, never replay.')
     runpy.run_path(str(ROOT/'watchdog.py'),run_name='__main__')
+
+if __name__=='__main__':main()

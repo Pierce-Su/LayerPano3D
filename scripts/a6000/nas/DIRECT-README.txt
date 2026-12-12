@@ -78,3 +78,21 @@ corrupt/truncate/collision/symlink/escape safeguards and monitor terminal fixtur
 The current lock file object is process-lifetime and emits a ResourceWarning in
 in-process fixture calls; the OS lock is released at controller exit. This does
 not authorize hotpatching the active deployed controller.
+
+Terminal acceptance update (2026-12-12):
+The failed SSH stream was inspected and recovered without changing transport
+trust or credentials; see RECOVERY.txt. After controller exit0, collect_final_nas
+independently reopened all1189 destination files and matched the original exact
+path/sizeSHA set. revoke_verified_direct_key then removed only the exact scoped
+public-key line, preserving other lines byte-for-byte, followed by a separate
+canonical-admin readback. Historical result.json remains immutable (its old
+key_revocation_pending flag is not rewritten). backup-acceptance.json records
+the later audit/revocation outcome, with a normalized entries SHA.
+
+The direct watchdog suppresses ONLY an audited backup terminal alert whose
+manifest/count/bytes/source/destination verification and key-revocation audit
+match. Missing/mismatched audits still alert. The original GPU watchdog is
+unconditionally invoked even after backup closure or backup-monitor errors.
+Full34-test command adds test_resume_direct to the command above; includes
+negative audit fixtures and explicit GPU-supervision continuation tests.
+No source or failed partial cleanup was performed or authorized by this close.

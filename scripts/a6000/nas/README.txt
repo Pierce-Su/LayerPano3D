@@ -7,7 +7,8 @@ The original GPU queue/HEAD/root/identity remain unchanged.
 Inputs beside the script:
   nas-layout-and-sample-manifest.json: approved full source/destination mapping
   vast-transfer-config.json: same canonical wrapper metadata/trust/identity,
-    with only command_timeout=21600 (six hours), never a global config change
+    with only command_timeout=21600 (six hours), owner mode0600, never a global
+    config change (the wrapper rejects group/world-readable configuration)
 
 Run from its durable task workspace only after inspecting any previous process,
 exit receipt, both endpoint processes, destination files, and old logs. Do NOT

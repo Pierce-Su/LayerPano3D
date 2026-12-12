@@ -51,7 +51,7 @@ def main():
     transfer_base[2] = str(transfer_config)
     src_cmd = transfer_base + ['python3 -c '+shlex.quote(sender)]
     dst_cmd = WHITE + ['python3 -c '+shlex.quote(code)+' receive '+shlex.quote(DEST)+' '+sha]
-    save('backup-scene0003-launch.json', dict(pid=os.getpid(), started_utc=started, started_monotonic=start, source_argv=src_cmd[:11]+['python3 -c <nas_stream.py> send'], destination_host=WHITE[-1], destination_root=DEST, expected_manifest_sha256=sha, files=len(entries), logical_bytes=sum(e['bytes'] for e in entries)))
+    save('backup-scene0003-launch.json', dict(pid=os.getpid(), started_utc=started, started_monotonic=start, source_argv=src_cmd[:-1]+['python3 -c <nas_stream.py + compressed manifest>'], destination_host=WHITE[-1], destination_root=DEST, expected_manifest_sha256=sha, files=len(entries), logical_bytes=sum(e['bytes'] for e in entries)))
     try:
         with (ROOT/'backup-scene0003-source.log').open('ab') as se, (ROOT/'backup-scene0003-destination.log').open('ab') as de, (ROOT/'backup-scene0003-progress.jsonl').open('ab') as out:
             src = subprocess.Popen(src_cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=se)

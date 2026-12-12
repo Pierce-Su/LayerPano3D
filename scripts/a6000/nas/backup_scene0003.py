@@ -1,4 +1,6 @@
 """Single-owner durable scene0003 throughput measurement; no GPU job writes."""
+import base64
+import zlib
 import datetime as dt
 import fcntl
 import hashlib
@@ -36,17 +38,20 @@ def main():
     assert len(entries) == 1189 and sum(e['bytes'] for e in entries) == 14252966985
     sha = hashlib.sha256(encode(entries)).hexdigest()
     code = (ROOT/'nas_stream.py').read_text()
-    src_cmd = BASE + ['python3 -c '+shlex.quote(code)+' send']
+    # Canonical wrapper intentionally supplies DEVNULL, not caller stdin.
+    # Only the small compressed metadata goes in argv; bulk stays a pipe.
+    packed = base64.b64encode(zlib.compress(encode(entries))).decode()
+    sender = code.split("if __name__ == '__main__':")[0] + '\nimport base64,zlib\nsend(json.loads(zlib.decompress(base64.b64decode(' + repr(packed) + '))), sys.stdout.buffer)\n'
+    assert len(sender.encode()) < 120000, 'metadata exceeds safe argv size'
+    src_cmd = BASE + ['python3 -c '+shlex.quote(sender)]
     dst_cmd = WHITE + ['python3 -c '+shlex.quote(code)+' receive '+shlex.quote(DEST)+' '+sha]
     save('backup-scene0003-launch.json', dict(pid=os.getpid(), started_utc=started, started_monotonic=start, source_argv=src_cmd[:11]+['python3 -c <nas_stream.py> send'], destination_host=WHITE[-1], destination_root=DEST, expected_manifest_sha256=sha, files=len(entries), logical_bytes=sum(e['bytes'] for e in entries)))
     try:
         with (ROOT/'backup-scene0003-source.log').open('ab') as se, (ROOT/'backup-scene0003-destination.log').open('ab') as de, (ROOT/'backup-scene0003-progress.jsonl').open('ab') as out:
-            src = subprocess.Popen(src_cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=se)
+            src = subprocess.Popen(src_cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=se)
             dst = subprocess.Popen(dst_cmd, stdin=src.stdout, stdout=out, stderr=de)
             src.stdout.close()
             save('backup-scene0003-processes.json', dict(driver_pid=os.getpid(), source_pid=src.pid, destination_pid=dst.pid))
-            src.stdin.write(json.dumps(entries).encode())
-            src.stdin.close()
             sr = src.wait()
             dr = dst.wait()
         assert sr == 0 and dr == 0, (sr, dr)

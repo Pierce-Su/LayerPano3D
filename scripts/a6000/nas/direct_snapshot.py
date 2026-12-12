@@ -28,6 +28,13 @@ for name in ['owner.json','ssh-process-0.json','ssh-process-1.json']:
 old=Path('/proc/2271921/cmdline');result['old_receiver_exited']=not old.exists() or not old.read_bytes()
 s=Path('/mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D/photorealistic/index_0003')
 result['nas_logical_bytes_including_preserved_partials']=sum(p.stat().st_size for p in s.rglob('*') if p.is_file())
+migration=Path('/mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D/_provenance/batch70-65255216-t_07c283e2/storage-v2')
+if (migration/'result.json').exists():
+ result['storage_migration']=json.loads((migration/'result.json').read_text())
+ result['storage_migration']['age_seconds']=time.time()-(migration/'result.json').stat().st_mtime
+ owner=json.loads((migration/'launch.json').read_text())
+ pid=owner['pid'];proc=Path('/proc')/str(pid)/'cmdline'
+ result['storage_migration']['live_argv']=proc.read_bytes().replace(b'\\0',b' ').decode() if proc.exists() else None
 print(json.dumps(result))
 '''
 if __name__=='__main__':

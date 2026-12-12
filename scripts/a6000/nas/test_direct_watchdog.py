@@ -30,4 +30,14 @@ class MonitorTests(unittest.TestCase):
   for error in [None,RuntimeError('fixture')]:
    with patch.object(module,'check',side_effect=error),patch.object(module.runpy,'run_path') as gpu:
     module.main();gpu.assert_called_once_with(str(module.ROOT/'watchdog.py'),run_name='__main__')
+ def test_storage_migration_alert_independent_of_closed_backup(self):
+  d=self.accepted()
+  for status in ['verified','failed']:
+   d['storage_migration']={'status':status,'live_argv':None}
+   state=classify(d);self.assertTrue(state['closed_backup']);self.assertTrue(state['migration_alert']);self.assertTrue(state['alert'])
+  d['compact_storage_audited']=True
+  self.assertFalse(classify(d)['alert'])
+ def test_running_storage_writer_is_not_terminal(self):
+  d=self.accepted();d['storage_migration']={'status':'running','live_argv':'python3 storage-v2/worker.py'}
+  self.assertFalse(classify(d)['alert'])
 if __name__=='__main__':unittest.main()

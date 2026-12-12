@@ -1,0 +1,69 @@
+Storage policy revision for t_07c283e2
+
+Authority: operator's recorded user message1581343867293139095 supersedes
+full-stage snapshot retention, including exact duplicate cleanup of old outputs.
+No quality/solver/model/seed/iteration changes are included.
+
+Original dispatcher was held without signalling its model, then retired only
+after index0100 traindata naturally exited0, original native validation passed,
+and a recovery receipt preserved job/time hashes. The old driver-exit75 is
+historical. Never restart control/run.py or use native_batch to resume migrated
+payloads: its physical full-snapshot assumptions no longer apply.
+
+compact_storage.py
+  Hash+stat stability check all survivors before any deletion. Deduplicate only
+  identical native relativepath+SHA within one scene; all distinct versions,
+  intermediate layer PLYs, training/depth/masks, logs and receipts survive.
+  Original receipt.json is immutable historical evidence. Every completed stage
+  gains artifacts.json mapping logical paths to scene-relative canonical files,
+  file URI, size and SHA. .storage/migration-HASH.json preserves old->new paths
+  and original receipt hashes. storage-index.json points at the current audit.
+  Physical old paths may be gone; never claim the old full-path manifest still
+  describes the current layout. GEN-OUTPUT stage directories are preserved.
+  No cross-scene deduplication, hardlinks, original input/model/env/repo cleanup,
+  partial deletion, broad pruning, or unverified-backup cleanup is implemented.
+  Exact explicitly enumerated historical NAS partials are separately hashed and
+  preserved; all other unreceipted payload files fail closed.
+  Caller must own the dataset writer lock. apply() supports safe repeated calls.
+  Production source migration storage-v1 used the first verified code snapshot;
+  newer code publishes stage references before unlink for crash-safe replanning.
+  If v1 was interrupted mid-unlink, use its saved .storage equivalence with
+  apply(), not a fresh legacy plan. Never overwrite a running worker's code.
+
+native_compact.py
+  Thin continuation of original68 scenes. Original plan and recipes stay stored.
+  A new compact-plan binds parent identity, deployed commit and code hashes.
+  Completed stages are hash-verified, never regenerated. Existing model partials
+  fail closed; prepared-only prelaunch space pauses can resume without recopy.
+  Early mutating stages materialize ONLY required layering inputs, not whole
+  payloads; unchanged temporary input copies are equivalence-deduplicated on
+  success. Traindata reads a read-only layering view and owns only training
+  outputs. GS reads stage6 traindata and writes its own scene, zero training copy.
+  Renders accept --input_ply and read the numeric-largest original stage7 PLY;
+  each stage owns only its two videos and actual camera JSON. No copied PLY,
+  training set or layering tree is retained by new render stages.
+  Numerical renderer/trajectory/frame counts/resolutions/codecs are unchanged.
+  Legacy CLI without --input_ply retains previous selection behavior.
+  Input-view symlinks are temporary read-only references outside payload and
+  removed only after successful validation. Failed attempts remain preserved.
+  Decimal10GB reserve, precopy and postcopy admission, active15s disk/GPU monitor
+  and no blind model kill come from existing batch runner. Not a hard quota.
+  control/pause-request.json is checked before every stage for safe future holds.
+
+Validation
+  Local36 CPU tests pass: 12 storage +9 compact runner +15 original batch.
+  Original pilot fixtures hardcode /workspace/layerpano3d-a6000; local execution
+  therefore reports10 setup errors and is not counted as a pass. Run them on
+  the native compute environment before publishing a remote regression claim.
+  Full GPU behavior must be verified on the next unfinished stage0100 GS and
+  renders, not by rerunning already completed scenes.
+
+NAS
+  Canonical method root remains white:/mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D
+  Its storage-v1 preflight rejected3 old relay partials without deleting data.
+  storage-v2 explicitly binds/preserves those3 and applies the same equivalence.
+  No payload traverses minipc. NAS existing backups are compacted in place only
+  after independent canonical hashes verify; source cleanup is duplicate-only,
+  not removal of unique unbacked results. Old1189-file backup acceptance is
+  historical; a new compact-layout verification must accompany it.
+  Prior direct taskkey remains revoked. This change creates no credential.

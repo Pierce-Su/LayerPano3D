@@ -142,14 +142,21 @@ from argparse import ArgumentParser, Namespace
 parser = ArgumentParser(description="Step 0 Parameters")
 parser.add_argument("--save_dir", default="", type=str)
 parser.add_argument("--elevation", default="-45", type=str)
+parser.add_argument("--input_ply", default=None, type=str,
+                    help="Read original GS PLY without copying it into save_dir")
 args = parser.parse_args()
 
 save_dir = args.save_dir
-layer_names = [i for i in os.listdir(save_dir) if 'gsplat_layer' in i]
-print("layer_names:",layer_names)
-layer_names.sort()
-layer_name = layer_names[-1].split('_')[-1].split('.')[0]
-print('Render from {}'.format(layer_name))  
+os.makedirs(save_dir, exist_ok=True)
+if args.input_ply:
+    input_ply = os.path.abspath(args.input_ply)
+    layer_name = os.path.basename(input_ply).removeprefix('gsplat_').removesuffix('.ply')
+else:
+    layer_names = [i for i in os.listdir(save_dir) if 'gsplat_layer' in i]
+    layer_names.sort()
+    layer_name = layer_names[-1].split('_')[-1].split('.')[0]
+    input_ply = os.path.join(save_dir, 'gsplat_{}.ply'.format(layer_name))
+print('Render from {}'.format(input_ply))
 elevation_deg = int(args.elevation)
 
 videopath = f"{args.save_dir}/renders_{elevation_deg}deg.mp4"
@@ -226,13 +233,16 @@ for i in range(len(poses)):
     cur_cam = MiniCam_GS(pose, width, height, fovx, fovy)
     views.append(cur_cam)
     
+with open(os.path.join(save_dir, 'camera_360.json'), 'x') as camera_file:
+    json.dump(dict(poses=poses, width=width, height=height, fovx=fovx, fovy=fovy,
+                   input_ply=input_ply, fps=20, quality=8), camera_file)
 framelist = []
 depthlist = []
 dmin, dmax = 1e8, -1e8
 
 with torch.no_grad():
     gaussians = LayerGaussian(opt.sh_degree)
-    gaussians.load_ply(os.path.join(save_dir, 'gsplat_{}.ply'.format(layer_name)))
+    gaussians.load_ply(input_ply)
     
     iterable_render = views
 

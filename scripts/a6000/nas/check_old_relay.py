@@ -1,5 +1,6 @@
 """Read-only inspection before resume; print only relay PID/argv summary."""
 import json
+import sys
 import shlex
 import subprocess
 from remote import BASE
@@ -19,4 +20,5 @@ for name, cmd in [('source',BASE),('destination',WHITE)]:
  r=subprocess.run(cmd+['python3 -c '+shlex.quote(code)],capture_output=True,text=True,timeout=60)
  print(name,r.returncode,r.stdout,r.stderr)
  r.check_returncode()
- assert json.loads(r.stdout)==[], 'old relay still alive: no replay'
+ if '--observe' not in sys.argv:
+     assert json.loads(r.stdout)==[], 'old relay still alive: no replay'

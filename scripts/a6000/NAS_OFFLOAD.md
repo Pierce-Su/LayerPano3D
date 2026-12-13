@@ -85,7 +85,7 @@ No launch is performed by the controller verifier itself. The ordinary runner
 continues durable scene-major execution after the single explicit launch.
 
 The real control audit hashed all364 accepted0005 NAS files/4565684600 bytes and
-sent only75724B JSON through minipc to actual Vast65255216. In-memory candidate
+sent only about76kB JSON through minipc to actual Vast65255216. In-memory candidate
 validated context and refused the still-live original32349 writer. This proves
 usable metadata control transport, not a production resume or permission to delete.
 Its audit nonce/plan descriptor is NOT an approved production plan. Revalidate at

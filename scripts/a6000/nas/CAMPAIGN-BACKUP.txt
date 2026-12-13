@@ -87,3 +87,20 @@ archive_campaign_provenance also preserved three immutable small batch plan/
 compact-plan/launch controls, source URI/SHA and backup code hashes, with separate
 NAS readback. CPU packaged regression52 tests passed. Follow live receipts and
 owner argv, not this historical text, for current progress.
+
+Conditional0005 cleanup readiness outcome: HOLD, no deletion.
+PM approved only264 canonical payload files4563344686B, conditioned on fresh
+hash/path checks and runtime/resume/export safety. Source+NAS payload were
+independently rehashed again and all100 controls remain hash-identical. However,
+current9abcf26 compact_storage.logical/native_compact.resolved are LOCAL-ONLY;
+1098 logical artifact refs still name local canonical payload, and existing-stage
+resume unconditionally c.stable() rehashes local files. An isolated fixture
+proves writing a verified NAS offload receipt alone is ignored: missing local
+payload raises RuntimeError. No valid durable NAS-aware resolver is deployed.
+Also PID1650 is the tensorboard_data_server holding four0005 event files, all
+read-only flags02100000; it is not a new GPU/backup writer and was not signaled.
+No source payload was removed, no reclaim is claimed, NAS is unchanged. The
+precise hold evidence is campaign-0005-offload-hold.json and
+campaign-0005-event-reader.json in the task workspace. Continue the healthy
+backup/GPU queues; any later offload/resume change needs isolated tests and a
+safe versioned generation handoff, not hotpatching the running identity.

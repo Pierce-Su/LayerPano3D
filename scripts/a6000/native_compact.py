@@ -115,6 +115,11 @@ def execute(plan,identity,check=None):
     root=Path(plan['output']);control=root/'control'
     with (root/'.batch.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        historical_completed, pending = [], None
+        if plan.get('fault_continuation'):
+            import fault_continuation
+            if check:check(plan)
+            historical_completed, pending = fault_continuation.gate(root,plan,identity)
         boundary_verified = set()
         if plan.get('offload_remote',{}).get('transport') == 'boundary-snapshot':
             import offload_boundary
@@ -136,9 +141,13 @@ def execute(plan,identity,check=None):
                 offload.verify_completed(row['scene'],row,plan,identity,n.STAGES,{},config)
                 boundary_verified.add(row['index'])
         state: dict = dict(identity=identity,parent_identity=plan['parent_identity'],pid=os.getpid(),status='running',
-                   started_utc=b.utc(),completed=[],storage_schema='stage-owned/v1')
+                   started_utc=b.utc(),completed=historical_completed,storage_schema='stage-owned/v1')
+        if pending is not None:
+            state.update(failed=plan['fault_continuation']['failed'],
+                         pending=list(pending),campaign_total=len(plan['scenes']))
         try:
             for row in plan['scenes']:
+                if pending is not None and row['index'] not in pending:continue
                 scene=Path(row['scene']);scene.mkdir(parents=True,exist_ok=True)
                 # Offloaded scenes are verified as a whole, never replayed stage by
                 # stage or materialized into the generation tree. Opt-in sidecar;
@@ -167,8 +176,9 @@ def execute(plan,identity,check=None):
                     if run_stage(scene,i,row,plan,identity):
                         state.update(status='paused',reason='growth-warning',safe_boundary=True);b.save(root/'pause.json',state);return 75
                 state['completed'].append(row['index'])
+                if pending is not None:state['pending'].remove(row['index'])
                 if not (scene/'complete.json').exists():b.save(scene/'complete.json',dict(index=row['index'],identity=identity,utc=b.utc(),retained_bytes=n.payload_bytes(scene)))
-            state.update(status='completed');return 0
+            state.update(status='completed-with-method-failure' if pending is not None else 'completed');return 0
         except b.SpacePause as e:
             state.update(status='paused',reason='space',safe_boundary=True,budget=e.budget);b.save(root/'pause.json',state);return 75
         except Exception as e:
@@ -180,16 +190,24 @@ def execute(plan,identity,check=None):
 def main():
     root=Path(sys.argv[1]);plan_path=Path(sys.argv[3]) if len(sys.argv)>3 else root/'control/compact-plan.json'
     plan=json.loads(plan_path.read_text());identity=b.digest(plan)
+
     if Path(plan['output']).absolute()!=root.absolute():raise RuntimeError('Plan output/root mismatch')
     if sys.argv[2]!=identity:raise RuntimeError('Exact approved compact plan required')
     def check(p):
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=n.REPO,text=True).strip()!=p['repo_head']:raise RuntimeError('HEAD changed')
         if subprocess.check_output(['git','diff','HEAD','--binary'],cwd=n.REPO):raise RuntimeError('Tracked changes')
+        runtime=n.REPO
+        if p.get('fault_continuation'):
+            runtime=Path(p['runtime_repo'])
+            if subprocess.check_output(['git','rev-parse','HEAD'],cwd=runtime,text=True).strip()!=p['runtime_commit']:raise RuntimeError('Control runtime changed')
+            if subprocess.check_output(['git','diff','HEAD','--binary'],cwd=runtime):raise RuntimeError('Control runtime dirty')
         for rel,h in p['code_sha256'].items():
-            if n.sha(n.REPO/rel)!=h:raise RuntimeError('Runner changed')
+            if n.sha(runtime/rel)!=h:raise RuntimeError('Runner changed')
+        for rel,h in p.get('native_code_sha256',{}).items():
+            if n.sha(n.REPO/rel)!=h:raise RuntimeError('Native implementation changed')
     code=1
     boundary_mode=plan.get('offload_remote',{}).get('transport')=='boundary-snapshot'
-    exit_path=(root/'control'/('boundary-driver-exit-'+identity+'.json')) if boundary_mode else root/'compact-driver-exit.json'
+    exit_path=(root/'control'/('fault-driver-exit-'+identity+'.json')) if plan.get('fault_continuation') else ((root/'control'/('boundary-driver-exit-'+identity+'.json')) if boundary_mode else root/'compact-driver-exit.json')
     try:return_code=execute(plan,identity,check);code=return_code;return code
     finally:b.save(exit_path,dict(exit=code,utc=b.utc(),pid=os.getpid(),identity=identity))
 

@@ -86,6 +86,8 @@ def command(config):
             '-o', 'StrictHostKeyChecking=yes', '-o', 'IdentitiesOnly=yes',
             '-o', 'IdentityAgent=none', '-o', 'PasswordAuthentication=no',
             '-o', 'KbdInteractiveAuthentication=no', '-o', 'ClearAllForwardings=yes',
+            '-o', 'ForwardAgent=no', '-o', 'GlobalKnownHostsFile=/dev/null',
+            '-o', 'UpdateHostKeys=no', '-o', 'VerifyHostKeyDNS=no',
             '-o', 'ConnectTimeout=15', '-o', 'UserKnownHostsFile='+config['known_hosts'],
             '-i', config['identity_file'], '-p', str(config['port']), config['user']+'@'+config['host']]
 

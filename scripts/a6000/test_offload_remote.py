@@ -122,6 +122,9 @@ class RemoteTests(fixtures.OffloadFixture):
         self.assertEqual(argv[-1], 'layerpano-reader@140.113.214.34')
         self.assertIn('StrictHostKeyChecking=yes', argv)
         self.assertIn('IdentityAgent=none', argv)
+        self.assertIn('GlobalKnownHostsFile=/dev/null', argv)
+        self.assertIn('UpdateHostKeys=no', argv)
+        self.assertIn('ForwardAgent=no', argv)
         self.assertEqual(argv[1:3], ['-F', '/dev/null'])
         for change in [dict(host='host; rm'), dict(user='-oProxyCommand=x'), dict(identity_file='relative'), dict(port=0)]:
             with self.subTest(change=change):

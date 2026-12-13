@@ -138,6 +138,11 @@ def gate(root, plan, identity):
         f.flush()
         import os
         os.fsync(f.fileno())
+    directory = os.open(target.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
     return config
 
 

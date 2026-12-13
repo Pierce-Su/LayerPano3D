@@ -95,6 +95,9 @@ def command(config):
 def verify(config, pin, entries, acceptance):
     if digest(entries) != pin:
         raise RuntimeError('Unpinned request')
+    if config.get('transport') == 'boundary-snapshot':
+        import offload_boundary
+        return offload_boundary.snapshot_response(config, pin, entries, acceptance)
     timeout = config.get('timeout_seconds', 120)
     if type(timeout) not in (int, float) or not 0 < timeout <= 3600:
         raise RuntimeError('Invalid timeout')

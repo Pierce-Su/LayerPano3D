@@ -115,6 +115,26 @@ def execute(plan,identity,check=None):
     root=Path(plan['output']);control=root/'control'
     with (root/'.batch.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        boundary_verified = set()
+        if plan.get('offload_remote',{}).get('transport') == 'boundary-snapshot':
+            import offload_boundary
+            import offload_storage as offload
+            if check:check(plan)
+            config=offload_boundary.gate(root,plan,identity)
+            plan=dict(plan,offload_remote=config)
+            # Check ALL declared offloaded scenes before dispatching ANY model.
+            # Cached for this launch only; no per-stage NAS reads or TTL checks.
+            declared={str(row['index']) for row in plan['scenes']
+                      if (Path(row['scene'])/offload.RECORD).exists()
+                      or (Path(row['scene'])/offload.RECORD).is_symlink()}
+            if declared != set(plan['offload_manifests']):
+                raise RuntimeError('Offload scene set mismatch')
+            for row in plan['scenes']:
+                if str(row['index']) not in declared:continue
+                if n.sha(row['source'])!=row['identity']['source_sha256']:
+                    raise RuntimeError('Source changed')
+                offload.verify_completed(row['scene'],row,plan,identity,n.STAGES,{},config)
+                boundary_verified.add(row['index'])
         state: dict = dict(identity=identity,parent_identity=plan['parent_identity'],pid=os.getpid(),status='running',
                    started_utc=b.utc(),completed=[],storage_schema='stage-owned/v1')
         try:
@@ -133,8 +153,9 @@ def execute(plan,identity,check=None):
                     if check:check(plan)
                     if n.sha(row['source'])!=row['identity']['source_sha256']:
                         raise RuntimeError('Source changed')
-                    offload.verify_completed(scene,row,plan,identity,n.STAGES,
-                        plan.get('offload_mounts',{}),plan.get('offload_remote'))
+                    if row['index'] not in boundary_verified:
+                        offload.verify_completed(scene,row,plan,identity,n.STAGES,
+                            plan.get('offload_mounts',{}),plan.get('offload_remote'))
                     state['completed'].append(row['index'])
                     continue
                 for i,stage in enumerate(n.STAGES):
@@ -157,8 +178,9 @@ def execute(plan,identity,check=None):
 
 
 def main():
-    root=Path(sys.argv[1]);plan_path=root/'control/compact-plan.json'
+    root=Path(sys.argv[1]);plan_path=Path(sys.argv[3]) if len(sys.argv)>3 else root/'control/compact-plan.json'
     plan=json.loads(plan_path.read_text());identity=b.digest(plan)
+    if Path(plan['output']).absolute()!=root.absolute():raise RuntimeError('Plan output/root mismatch')
     if sys.argv[2]!=identity:raise RuntimeError('Exact approved compact plan required')
     def check(p):
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=n.REPO,text=True).strip()!=p['repo_head']:raise RuntimeError('HEAD changed')
@@ -166,7 +188,9 @@ def main():
         for rel,h in p['code_sha256'].items():
             if n.sha(n.REPO/rel)!=h:raise RuntimeError('Runner changed')
     code=1
+    boundary_mode=plan.get('offload_remote',{}).get('transport')=='boundary-snapshot'
+    exit_path=(root/'control'/('boundary-driver-exit-'+identity+'.json')) if boundary_mode else root/'compact-driver-exit.json'
     try:return_code=execute(plan,identity,check);code=return_code;return code
-    finally:b.save(root/'compact-driver-exit.json',dict(exit=code,utc=b.utc(),pid=os.getpid(),identity=identity))
+    finally:b.save(exit_path,dict(exit=code,utc=b.utc(),pid=os.getpid(),identity=identity))
 
 if __name__=='__main__':sys.exit(main())

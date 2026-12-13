@@ -4,6 +4,101 @@ Task t_07c283e2. Code/tests only. No source/NAS deletion, production auth/trust
 change, pause/signal/restart, live HEAD edit or additional backup writer is authorized.
 The original GPU32349 and white backup3244935 continue unchanged.
 
+## Current approved control path (supersedes the old inbound-SSH proposal below)
+
+The dedicated Vast→white reader endpoint was provisioned, tested and exactly
+revoked after pre-auth banner timeout. Its key stays retired. Do NOT reprovision,
+change ports/trust/firewalls or deploy admin credentials on Vast. The historical
+SSH proposal below describes the isolated alternative backend, not the current
+production handoff route.
+
+`offload_boundary.py` supplies the PM-approved metadata-only controller:
+
+1. Freeze a NEW immutable candidate plan at the natural capacity pause (no early
+   signal). Keep original compact-plan/state/exit/receipts and code provenance.
+   Pin exact `offload_manifests`, predecessor `resume_identity`, new repo/module
+   hashes and `offload_remote` below. The snapshot FILE CONTENT is deliberately
+   outside the plan digest (otherwise the plan identity is circular).
+2. A trusted controller generates independent random 32-byte hex nonce/launch ID.
+   The plan includes both. Compute the final plan identity before requesting NAS
+   validation. Request protocol `controller-preverified-boundary/v1`, nonce,
+   launch_id, plan_identity, issued/expires and exact manifest digest list.
+   Maximum lifetime is 900 seconds; controller clocks must agree. Any delay or
+   timeout needs fresh verification, never reuse a historical acceptance as proof.
+3. Execute `offload_boundary.attest(request, server_config)` on WHITE via the
+   existing authenticated admin control channel (or CLI below). It reopens exact
+   server-configured manifests/acceptances and hashes EVERY requested manifest
+   entry on NAS, including controls. Unknown/missing/bad manifests, bad acceptance,
+   corrupt/missing/symlink bytes, unreachable control channel, expired request or
+   nonce/identity mismatch fail closed. No assets leave white. `collect(argv,...)`
+   uses explicit argv/subprocess without shell=True or implicit credential lookup;
+   its only output is small JSON, checked against the exact request.
+4. Controller transfers that JSON over the existing canonical authenticated Vast
+   control channel to a NEW protected snapshot file, and separately reads back
+   exact JSON/sizeSHA. JSON is NOT a cryptographic signature: authority is the
+   existing authenticated controller plus protected local plan/snapshot files.
+   No public HTTP, minipc asset relay, NAS mount, new credential or Vast→white
+   network connection is involved.
+5. Only the separately approved versioned generation launch may use the new plan.
+   Under the EXISTING `.batch.lock`, the candidate requires predecessor state
+   paused/safe_boundary=true, matching predecessor exit75/identity/PID and no
+   remaining `/proc/PID`. A PID reused by an unrelated process also refuses.
+   `predecessor_exit` can explicitly pin a subsequent version's relative exit
+   receipt (defaults to original compact-driver-exit.json).
+6. Runtime validates snapshot launch/nonce/new plan identity/exact manifest set
+   and freshness, then exclusively consumes `control/boundary-launch-ID.json`.
+   It preflights ALL offloaded scenes' retained controls, original receipt lineage,
+   source PNG hashes and logical→canonical mapping before dispatching ANY stage.
+   It checks snapshot entries exactly, skips complete offloaded scenes wholesale,
+   and retains original behavior for non-offloaded scenes. No stage/model replay,
+   regeneration or materialization. One token permits one attempt even on failure;
+   ambiguous failures require manual diagnosis and a fresh identity/nonce snapshot.
+   Kernel batch lock prevents parallel owners. There is no retry/launch daemon.
+7. Verification is cached for this single launch: no per-stage full NAS rehash or
+   mid-run expiry failure. It means a controller-preverified boundary snapshot,
+   NOT ongoing/runtime NAS readability. Later export/resume needs a fresh snapshot.
+   Remote exports label that distinction and NEVER return a local Path;
+   `require_local` still rejects local-byte consumers. Old file-URI consumers and
+   TensorBoard must be separately handled before source cleanup.
+
+Plan config (explicit backend; no mounted/SSH fallback):
+
+    offload_remote = {
+      "transport": "boundary-snapshot",
+      "namespace": "ssh://white.nycu.edu.tw/mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D",
+      "snapshot": "/workspace/outputs/.../control/boundary-LAUNCH.json",
+      "nonce": "<64 lowercase hex>", "launch_id": "<64 lowercase hex>"
+    }
+
+White CLI (stdin request, stdout metadata only):
+
+    python scripts/a6000/offload_boundary.py SERVER.json < REQUEST.json > SNAPSHOT.json
+
+Candidate runner accepts a separate immutable plan path; it does NOT replace the
+original plan and writes `control/boundary-driver-exit-IDENTITY.json`, preserving
+the predecessor exit. Failed gates do not replace predecessor state. Launch from
+the approved code checkout only AFTER PM's version/consumer/cleanup go-ahead:
+
+    python scripts/a6000/native_compact.py ROOT EXACT_NEW_IDENTITY IMMUTABLE_PLAN.json
+
+No launch is performed by the controller verifier itself. The ordinary runner
+continues durable scene-major execution after the single explicit launch.
+
+The real control audit hashed all364 accepted0005 NAS files/4565684600 bytes and
+sent only75724B JSON through minipc to actual Vast65255216. In-memory candidate
+validated context and refused the still-live original32349 writer. This proves
+usable metadata control transport, not a production resume or permission to delete.
+Its audit nonce/plan descriptor is NOT an approved production plan. Revalidate at
+the natural boundary; all cleanup remains HOLD until PM confirms exact lists,
+current source/NAS stability, no-reader/KEEP prerequisites and new runtime proof.
+
+Tests (actual reader/export subprocess, timeout/nonzero, corrupt/missing NAS,
+expired/wrong context, stopped/live writer gates, one-shot/no-model-replay,
+all-scenes-preflight, next-scene-only and predecessor exit preservation):
+
+    cd scripts/a6000
+    python -m unittest -v test_offload_boundary test_offload_storage test_offload_remote test_offload_gate test_nas_read_watchdog test_native_compact test_compact_storage test_native_batch
+
 ## Storage and resume contract
 
 `.storage/offload.json` binds original scene/index/completion identity, exact frozen

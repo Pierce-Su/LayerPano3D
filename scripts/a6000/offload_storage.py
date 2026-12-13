@@ -178,6 +178,8 @@ def verify_completed(scene, row, plan, identity, stages, mounts, remote_config=N
             export[f'{stage.name}/{logical}'] = dict(uri=uri,
                 size=e['bytes'], sha256=e['sha256'], original_canonical=canonical,
                 manifest_sha256=record['manifest_sha256'])
+            if remote_config is not None and remote_config.get('transport') == 'boundary-snapshot':
+                export[f'{stage.name}/{logical}']['verification_semantics'] = 'controller-preverified boundary snapshot; not live NAS access'
             if path is not None:
                 export[f'{stage.name}/{logical}']['path'] = str(path)
     return export
@@ -202,9 +204,13 @@ def main():
     row = rows[0]
     if c.sha(row['source']) != row['identity']['source_sha256']:
         raise RuntimeError('Source changed')
+    remote_config = json.loads(args.remote.read_text()) if args.remote else None
+    if remote_config is not None and remote_config.get('transport') == 'boundary-snapshot':
+        remote_config = dict(remote_config, plan_identity=b.digest(plan),
+                             manifest_pins=list(plan['offload_manifests'].values()))
     export = verify_completed(row['scene'], row, plan, b.digest(plan), n.STAGES,
                               json.loads(args.mounts.read_text()) if args.mounts else {},
-                              json.loads(args.remote.read_text()) if args.remote else None)
+                              remote_config)
     print(json.dumps(export, sort_keys=True, indent=2))
 
 

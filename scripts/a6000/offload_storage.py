@@ -1,8 +1,9 @@
 """Read-only NAS-backed completed-scene verification/export; never deletes or fetches.
 
-A deployment must explicitly provide a trusted, read-only NAS mount. Missing mounts
-fail closed; there is deliberately no SSH credential discovery or local fallback
-for a scene declared offloaded. Original receipts/artifacts remain unchanged.
+Explicit trusted read-only mounts and manifest-pinned remote hash readers are
+supported. Remote mode exports URI/size/SHA only, never a pretend local Path.
+No credential discovery or local fallback for a scene declared offloaded.
+Original receipts/artifacts remain unchanged.
 """
 import json
 from pathlib import Path
@@ -110,7 +111,14 @@ def load_record(scene):
     return record, entries
 
 
-def verify_completed(scene, row, plan, identity, stages, mounts):
+def require_local(info):
+    """Local-byte consumers must not turn an SSH URI into a filesystem path."""
+    if 'path' not in info:
+        raise RuntimeError('Remote-only artifact: local-byte consumer unsupported')
+    return Path(info['path'])
+
+
+def verify_completed(scene, row, plan, identity, stages, mounts, remote_config=None):
     """Return an export mapping only after all local controls + NAS hashes pass.
 
     Missing/corrupt/unreachable data is an error, never a request to regenerate.
@@ -133,9 +141,21 @@ def verify_completed(scene, row, plan, identity, stages, mounts):
         checked(regular(scene, rel), info['size'], info['sha256'])
     backed = {str(Path(e['source']).relative_to(scene)): e for e in entries}
     remote = {}
+    if remote_config is not None:
+        import offload_remote
+        if mounts or remote_config.get('namespace') != record['namespace']:
+            raise RuntimeError('Explicit unambiguous remote namespace required')
+        # URI validation remains independent from transport configuration.
+        u = urlsplit(record['namespace'])
+        if (u.scheme != 'ssh' or not u.hostname or u.username or u.port or u.query
+                or u.fragment or unquote(record['namespace']) != record['namespace']
+                or '..' in Path(u.path).parts):
+            raise RuntimeError('Unsupported remote namespace')
+        offload_remote.verify(remote_config, record['manifest_sha256'], entries, record['acceptance'])
     for canonical, entry in backed.items():
         uri = record['namespace'] + '/' + entry['destination_relative']
-        remote[canonical] = (uri, checked(mounted(uri, mounts), entry['bytes'], entry['sha256']))
+        remote[canonical] = (uri, None if remote_config is not None else
+            checked(mounted(uri, mounts), entry['bytes'], entry['sha256']))
     export = {}
     for i, name in enumerate(stages):
         stage = scene / f'stage_{i+2}_{name}'
@@ -155,9 +175,11 @@ def verify_completed(scene, row, plan, identity, stages, mounts):
                 raise RuntimeError('Unbacked canonical artifact')
             e = backed[canonical]
             uri, path = remote[canonical]
-            export[f'{stage.name}/{logical}'] = dict(uri=uri, path=str(path),
+            export[f'{stage.name}/{logical}'] = dict(uri=uri,
                 size=e['bytes'], sha256=e['sha256'], original_canonical=canonical,
                 manifest_sha256=record['manifest_sha256'])
+            if path is not None:
+                export[f'{stage.name}/{logical}']['path'] = str(path)
     return export
 
 
@@ -168,8 +190,10 @@ def main():
     parser = argparse.ArgumentParser(description='Read-only verified NAS artifact export (no fetch or deletion)')
     parser.add_argument('plan', type=Path)
     parser.add_argument('index', type=int)
-    parser.add_argument('--mounts', type=Path, required=True,
-                        help='Explicit trusted read-only URI-prefix to mounted-root JSON mapping')
+    transport = parser.add_mutually_exclusive_group(required=True)
+    transport.add_argument('--mounts', type=Path,
+                           help='Explicit trusted read-only URI-prefix to mounted-root JSON mapping')
+    transport.add_argument('--remote', type=Path, help='Explicit manifest-pinned read-only protocol config')
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
     rows = [row for row in plan['scenes'] if row['index'] == args.index]
@@ -179,7 +203,8 @@ def main():
     if c.sha(row['source']) != row['identity']['source_sha256']:
         raise RuntimeError('Source changed')
     export = verify_completed(row['scene'], row, plan, b.digest(plan), n.STAGES,
-                              json.loads(args.mounts.read_text()))
+                              json.loads(args.mounts.read_text()) if args.mounts else {},
+                              json.loads(args.remote.read_text()) if args.remote else None)
     print(json.dumps(export, sort_keys=True, indent=2))
 
 

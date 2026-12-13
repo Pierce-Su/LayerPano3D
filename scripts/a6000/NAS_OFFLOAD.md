@@ -1,106 +1,143 @@
-# NAS offload candidate: isolated review only
+# NAS offload: isolated review candidate, not production deployment
 
-Task t_07c283e2. This is NOT deployed and does NOT authorize deletion, mounting,
-SSH setup, pausing, restarting, or changing the live generation/backup workers.
+Task t_07c283e2. Code/tests only. No source/NAS deletion, production auth/trust
+change, pause/signal/restart, live HEAD edit or additional backup writer is authorized.
+The original GPU32349 and white backup3244935 continue unchanged.
 
-## Contract
+## Storage and resume contract
 
-`offload_storage.py` adds an opt-in read-only resolver/export for COMPLETED scenes.
-A sidecar `.storage/offload.json` binds the original absolute scene, original
-completion identity/index, exact frozen backup manifest and its SHA256, verified
-source/destination acceptance, and all retained local control-file size/SHA256.
-`.storage/offload-manifest.json` holds the original entries without normalization.
-`build_record` returns a proposal only; it does not publish a production sidecar.
-There is no deletion API. Original receipts, artifacts, migration maps and input
-URIs remain immutable historical lineage, not silently rewritten local-path claims.
+`.storage/offload.json` binds original scene/index/completion identity, exact frozen
+backup manifest digest, original verified source/NAS acceptance and retained control
+size/SHA256. `.storage/offload-manifest.json` preserves original entries. The plan
+must pin `offload_manifests`, explicit `resume_identity` (current predecessor
+b80829800c8b22a58ebd5a8ac3a5361ceb5430bec39837aa33d946705d758f34), and
+transport configuration. Original receipts/artifacts/migration maps remain unchanged.
 
-A future approved plan must explicitly pin:
+The runner checks the declaration before its stage loop. It verifies ALL remote
+manifest entries, retained local controls, original stage receipts, logical inventories
+and input identity before marking a scene complete and dispatching the next scene.
+Failure means failed, never regenerate/replay. Partials cannot be skipped. Non-offloaded
+scenes retain existing stage behavior and boundary admission. No deletion/fetch API.
 
-- `offload_manifests`: `{ "5": "<exact manifest digest>", ... }`
-- `resume_identity`: exact previous compact-plan identity (b80829800c8b22a58ebd5a8ac3a5361ceb5430bec39837aa33d946705d758f34 for this campaign).
-  Keep the existing parent_identity for legacy stages. Do not edit old receipts.
-- `offload_mounts`: `{ "ssh://white/mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D": "/explicit/trusted/read-only/mount" }`.
+## Explicit backends
 
-The URI is an identifier, NOT a command or an implicit SSH connection. This
-candidate uses an explicitly supplied trusted read-only mounted filesystem;
-there is deliberately no credential lookup, network mount, SSH key copying,
-cache, bulk staging, automatic fallback, or regeneration. An absent/unreachable
-mount, missing bytes, incorrect sizes/hashes, changed local controls, mismatched
-identity/manifest, symlink/traversal, or retained partial fails closed.
+Mounted backend remains supported with `offload_mounts` URI-prefix→read-only directory
+mapping. It is not the default; the NAS mount is absent on Vast. Returned export
+entries include an actual verified local `path` only in mounted mode.
 
-Verification hashes every manifest entry on the NAS (including controls/extras),
-checks local retained controls, and reconciles every native stage logical inventory
-with its original receipt and canonical backup entry. It returns per-logical-file
-URI, verified mount path, original canonical path, size, SHA256 and manifest digest.
-Shared canonical files are read once per verification, not once per logical ref.
+Remote backend is `offload_remote` with explicit `namespace` and transport configuration.
+It returns URI/size/SHA/manifest/original canonical mapping, NEVER a local `path`.
+`require_local()` fails unsupported for remote entries. Local-byte consumers (training,
+render, TensorBoard, tools directly reading old file URIs) cannot use this as automatic
+byte access. Completed-scene resume and metadata/URI export need no local payload;
+re-rendering an offloaded scene remains unsupported without a separately approved
+read path. This is an intentional boundary, not an implicit download cache.
 
-The new compact runner checks this sidecar BEFORE entering its per-stage loop.
-Only after the whole completed scene verifies does it skip to the next scene.
-Failures are persisted as failed, never treated as completed or a replay request.
-Unfinished/non-offloaded scenes keep existing stage behavior. Explicit predecessor
-identity permits old successful stage receipts at a versioned continuation; launched
-partials still cannot be replayed. Pause requests retain boundary semantics.
-
-Read-only export CLI (against approved plan and explicit mount mapping):
-
+    python scripts/a6000/offload_storage.py PLAN.json 5 --remote CLIENT.json
     python scripts/a6000/offload_storage.py PLAN.json 5 --mounts MOUNTS.json
 
-Output is JSON on stdout. It does not copy artifacts into the generation tree.
-Legacy tools that ignore the sidecar and read `artifacts.json` file URIs directly
-are NOT magically NAS-aware. Such consumers must use this verified export mapping
-or be diagnosed separately before source cleanup. This includes TensorBoard paths.
+Modes are mutually exclusive. Namespace must match the sidecar exactly.
 
-## What was actually tested
+## Remote protocol and proposed production endpoint (NOT provisioned)
 
-CPU fixture tests create a real second filesystem directory as the mounted NAS,
-copy/hash real fixture bytes, retain immutable controls, remove ONLY fixture local
-payload, then exercise actual resolver, compact execute, and export subprocess.
-Tests cover complete-scene no-stage/no-model replay, next-scene-only dispatch,
-old identity preservation, corrupt/missing/unreachable NAS, all controls, altered
-manifest/record, unapproved manifest, source/index mismatch, partials, traversal,
-symlinks, and pause handling. No test is a claim of a real GPU render or live NAS
-mount validation. Existing compact storage/batch regressions are also run.
+Endpoint: pierce@140.113.214.34 port22, the existing white host. Proposed dedicated
+forced-command credential is separate from the white→Vast campaign pull key. The
+client uses `/usr/bin/ssh -F /dev/null -T`, explicit identity/known_hosts, strict host
+checking, IdentitiesOnly, IdentityAgent=none, no password/interactive auth, no forwards,
+and NO remote command. No shell interpolation, implicit credential discovery or
+fallback. Production config must use `transport: ssh`; `local-test` is an explicitly
+named subprocess fixture transport, not a production substitute.
+
+Proposed versioned server location:
+
+    /mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D/_provenance/batch70-65255216-t_07c283e2/nas-read-v1/offload_remote.py
+
+Proposed forced-command invocation (server-owned fixed command/config):
+
+    /usr/bin/python3 <above-path> serve <same-dir>/server.json
+
+server.json fixes data_root to /mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D and
+control_root to the existing campaign-direct-v1 directory. `manifests` maps ONLY
+separately approved exact digests to `scenes/index_NNNN/manifest.json` and
+`scenes/index_NNNN/acceptance.json`. No glob/all-scenes auto-allowlist. Do not modify
+backup worker files. New accepted scenes need explicit separately pinned plan/config.
+
+One JSON stdin request, EOF-delimited, max2MB:
+
+    {"protocol":"nas-hash/v1","manifest_sha256":"<pin>","paths":["<manifest-relative-path>"]}
+
+The server reads actual immutable manifest/acceptance, validates the digest and
+acceptance totals/flags, permits only requested entries in that manifest, rejects
+symlinks/traversal, reads actual files in chunks, checks before/after stat stability
+and exact size/SHA. Response contains protocol/pin/original acceptance and measured
+path/size/SHA entries, no payload bytes. The client requires exact response equality,
+not merely exit0. Completed-scene verification always requests the ENTIRE manifest;
+bounded protocol audits may explicitly request a subset but cannot mark scene complete.
+Timeout/nonzero/invalid output/changed data/acceptance/missing paths fail closed.
+Response memory is bounded; temporary stdout is disk-backed and checked at completion.
+Timeout applies to the locally spawned protocol subprocess, never either live queue.
+
+Least-privilege lifecycle, requiring PM approval BEFORE execution:
+
+1. Generate a NEW dedicated key on Vast only, private mode0600. Never move a private
+   key, reuse source-reader credentials, or forward an agent. Public key only goes to
+   white via existing admin channel. Pin white's host key from separately verified
+   existing trust material, not unauthenticated scan/accept-new.
+2. Register one exact `restrict,expiry-time=...,command="<fixed reader invocation>"`
+   authorized_keys line on white. Choose/document exact expiry at approval. If a
+   dedicated read-only OS principal is required, provision separately; none assumed.
+   Current account-level permissions are broader than protocol access, so enforced
+   command and audited server/config ownership are mandatory, not an OS sandbox claim.
+3. Record exact public-key fingerprint/line, endpoint/trust fingerprints, immutable
+   module/config SHA and manifest pins. Independently exercise real Vast→white strict
+   SSH with this credential, all entries plus rejection cases while sources exist.
+4. Revoke that exact line on runtime retirement/expiry/campaign closure, independently
+   read back and prove authentication no longer works. Do not revoke the different
+   continuous-backup key before its own queue closes. No unbounded credential growth.
+
+No reader/key/config/forced-command is installed by this change. The production SSH
+credential path and host trust must be explicitly approved/provisioned; do not invent
+files or silently use admin login from the generation runtime.
+
+## Verified scope
+
+Tests execute actual local protocol subprocesses and the actual export CLI after ONLY
+fixture payload removal. Coverage includes valid URI export, no local Path, no-stage/
+no-model replay, next-scene-only dispatch, corrupted/missing/symlink data, mismatched
+acceptance/manifest, unreachable reader, actual timeout/nonzero/malformed/forged output,
+unsafe paths, strict explicit SSH argv and all existing mounted/storage/batch tests.
 
     cd scripts/a6000
-    python -m unittest -v test_offload_storage test_native_compact test_compact_storage test_native_batch
+    python -m unittest -v test_offload_remote test_offload_storage test_native_compact test_compact_storage test_native_batch
 
-Broad `unittest discover` currently also attempts older pilot tests tied to the
-compute-only `/workspace/layerpano3d-a6000` directory and missing local `numpy`
-for the pilot safety import in this local workspace. Those environment-dependent discovery
-errors are recorded, not reported as passing or patched out in this change.
+A separate bounded real-NAS audit executes this exact protocol implementation in
+memory through the EXISTING admin SSH trust, reading two small payload files and two
+controls from accepted0005 and rejecting an unapproved path. It changes no remote files,
+keys, trust or generation code. This proves protocol reads real NAS bytes; it does NOT
+prove the proposed dedicated forced-command Vast→white production credential exists.
+No repeated full source/NAS bulk rehash was used to restate the known cleanup blocker.
 
-## Concrete deployment boundary (proposal, NOT executed)
+Broad discovery baseline environment errors remain: compute-only pilot fixture paths
+absent locally and local numpy unavailable. They are not reported as passing.
 
-1. Keep GPU PID32349 and white backup owner3244935 unchanged; source cleanup HOLD.
-2. Review this isolated branch and exact scene manifests separately. No blanket
-   cleanup authorization transfers to newly verified scenes.
-3. Decide/authorize the runtime read path. Fresh observation on live Vast shows
-   the expected `/mnt/NAS/.../LayerPano3D` root is absent. Therefore this mounted
-   backend CANNOT currently validate an offloaded scene from Vast. Do NOT hotpatch
-   and assume the white host's mount exists on Vast. Options for a separate approved
-   handoff are an explicitly secured read-only userspace mount, or a separately
-   tested pinned read-only remote-verification adapter. Neither is installed here.
-   Do not move white's campaign private key to Vast, open public HTTP, relax host
-   keys, add a second backup writer, or reroute bulk through the minipc.
-4. After code and transport approval, wait for a user-approved safe natural driver
-   boundary (space pause/completion), prove old owner/model is no longer writing,
-   preserve state/exit/partials. Do not request a pause or send signals under the
-   present isolated-code authorization. Backup queue remains independent.
-5. Version a new immutable code/recipe/plan with exact predecessor identity, scene
-   manifest pins, runner/module hashes, endpoint/mount configuration and approval.
-   Preflight NAS resolver/export using retained controls while local bytes still
-   exist. Independently validate real production transport, not just fixture paths.
-6. Publish sidecars/manifest-bound offload receipt only under separate authorization,
-   without touching original controls/receipts. Verify export and resume with the
-   new plan; require proof that all downstream consumers use resolver-aware paths.
-7. Only then may PM revalidate an exact frozen source-payload deletion list with
-   fresh per-file source+NAS sizeSHA, path/KEEP/no-reader checks and durable receipts.
-   Preserve controls, inputs/models/env/repo, every partial and all NAS bytes. No
-   deletion executor is supplied by this candidate.
-8. Any future continuation uses a single new owner, never replays prior launch.
-   Monitor both queues using existing watchdog. Revoke only exact campaign key on
-   actual campaign queue closure with readback; not between accepted scenes.
+## Safe versioned handoff proposal (NOT executed)
 
-Current unresolved production blockers are transport availability, undeployed
-versioned runtime, legacy URI consumers and TensorBoard read-only open fds. Fixture
-success does NOT satisfy those deployment/cleanup preconditions. Reclaimed bytes=0.
+Keep all source cleanup HOLD and original owners running. Review code, exact manifests,
+endpoint/credential lifecycle above. After separate authorization, provision/test the
+read-only endpoint without editing live generation. Wait for natural capacity pause or
+completion; do not request early pause/signal under this authorization. Prove old driver
+and model are no longer writing; preserve state/exit/partials, leave backup independent.
+
+Publish a NEW immutable plan/code/recipe with original parent identity, explicit exact
+predecessor resume identity, manifest pins and module/config hashes. Preflight full
+remote export while local bytes still exist. Publish separately authorized sidecars/
+offload receipts, preserving original controls. Diagnose all legacy consumers and open
+FDs (TensorBoard1650 still has readonly0005 event FDs); no automatic consumer migration.
+Only after independent runtime/consumer proof and PM's exact scene-specific approval,
+revalidate source+NAS hashes/KEEP/paths/no-reader and precise deletion list. No deletion
+executor is supplied here. Reclaimed bytes remain0.
+
+Continuation, if approved, uses one new versioned owner at that natural boundary;
+never replay retired launches, silently hotpatch current HEAD, or create a parallel
+writer. Supervise GPU and continuous backup with the existing watchdog. The original
+68-scene campaign is NOT complete merely because this isolated code passes tests.

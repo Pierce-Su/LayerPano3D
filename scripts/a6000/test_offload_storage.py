@@ -10,7 +10,7 @@ import native_compact as r
 import offload_storage as o
 
 
-class OffloadTests(unittest.TestCase):
+class OffloadFixture(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -71,6 +71,8 @@ class OffloadTests(unittest.TestCase):
         e = next(e for e in self.entries if '/payload/' in e['source'])
         return self.nas/e['destination_relative']
 
+
+class OffloadTests(OffloadFixture):
     def test_export_after_local_payload_removed_preserves_lineage(self):
         result = self.verify()
         self.assertEqual(len(result), len(r.n.STAGES))

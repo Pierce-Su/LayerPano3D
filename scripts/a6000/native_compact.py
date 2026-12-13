@@ -133,7 +133,8 @@ def execute(plan,identity,check=None):
                     if check:check(plan)
                     if n.sha(row['source'])!=row['identity']['source_sha256']:
                         raise RuntimeError('Source changed')
-                    offload.verify_completed(scene,row,plan,identity,n.STAGES,plan.get('offload_mounts',{}))
+                    offload.verify_completed(scene,row,plan,identity,n.STAGES,
+                        plan.get('offload_mounts',{}),plan.get('offload_remote'))
                     state['completed'].append(row['index'])
                     continue
                 for i,stage in enumerate(n.STAGES):

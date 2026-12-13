@@ -71,7 +71,19 @@ identity exclusion, manifest parent regression, exact key/scene request scope,
 no-shell negative, corruption/truncation/symlink/collision/escape and monitor
 unknown/always-GPU-continuation tests. Fixture success is not real scene success.
 
-Actual live0005 manifest:364 canonical+control files,4565684600B.
-Initial measured NAS growth0->63910886->411970833B, source readers77876/77877.
-These are partial transport observations, NOT completed-scene acceptance.
-Follow actual per-scene result/acceptance and current owner argv, not this text.
+Actual live0005 acceptance (2026-12-13T14:18:23Z):
+  364 canonical+control files,4565684600B,exit0,full source+NAS sizeSHA.
+  exact manifest68f483d64a3fa584125e40f47c0fc6857a0e4c92e390bcd01777cfb0345f5b29
+  transfer581.078395s; final verification7.945393s; total589.044788s
+  observed transfer7857260.976B/s, not old32MiB probe speed.
+White worker independently reopened all files after transport subprocess exit;
+audit_campaign_first additionally reopened/hash-verified every NAS file via a
+separate SSH and every source file via canonical admin SSH. Same exact manifest.
+The SAME owner3244935 automatically advanced to0014 without a new launch/key.
+0003 prior acceptance remains separate: only0003+0005 verified at this milestone.
+Source-only cleanup candidate264 payload files4563344686B is pending PM exact
+review. Preserve100 controls/refs/receipts/migration maps. NO deletion performed.
+archive_campaign_provenance also preserved three immutable small batch plan/
+compact-plan/launch controls, source URI/SHA and backup code hashes, with separate
+NAS readback. CPU packaged regression52 tests passed. Follow live receipts and
+owner argv, not this historical text, for current progress.

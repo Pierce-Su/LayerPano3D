@@ -124,8 +124,25 @@ def verify_completed(scene, row, plan, identity, stages, mounts, remote_config=N
     Missing/corrupt/unreachable data is an error, never a request to regenerate.
     An offload declaration on an incomplete scene is always rejected.
     """
-    scene = Path(scene).absolute()
     record, entries = load_record(scene)
+    return _verify_completed(scene,row,plan,identity,stages,mounts,remote_config,record,entries)
+
+
+def preflight_proposal(scene,row,plan,identity,stages,record,entries,config,snapshot,capacity_archive=None):
+    """Read-only predeployment proof; no sidecar/snapshot writes or launch.
+
+    Uses the production verifier, but explicit in-memory boundary metadata. This
+    does NOT replace the installed sidecar verification required at real launch.
+    """
+    if config.get('transport') != 'boundary-snapshot':
+        raise RuntimeError('Proposal requires explicit boundary snapshot')
+    return _verify_completed(scene,row,plan,identity,stages,{},config,record,entries,snapshot,capacity_archive)
+
+
+def _verify_completed(scene,row,plan,identity,stages,mounts,remote_config,record,entries,snapshot=None,capacity_archive=None):
+    scene = Path(scene).absolute()
+    if record != build_record(scene,entries,record['acceptance'],record['namespace']):
+        raise RuntimeError('Offload proposal binding changed')
     if plan.get('offload_manifests', {}).get(str(row['index'])) != record['manifest_sha256']:
         raise RuntimeError('Offload manifest not pinned by versioned plan')
     allowed = {identity, plan['parent_identity']}
@@ -133,6 +150,10 @@ def verify_completed(scene, row, plan, identity, stages, mounts, remote_config=N
     # rather than rewriting historical completion/receipt identities.
     if 'resume_identity' in plan:
         allowed.add(plan['resume_identity'])
+    if plan.get('capacity_continuation'):
+        import capacity_continuation
+        allowed = (capacity_continuation.allowed_identities(plan,identity) if capacity_archive is None
+                   else capacity_continuation.lineage(plan,identity,capacity_archive))
     if record['index'] != row['index'] or record['identity'] not in allowed:
         raise RuntimeError('Completed scene identity mismatch')
     if list(scene.glob('.stage_*.partial-*')):
@@ -151,7 +172,16 @@ def verify_completed(scene, row, plan, identity, stages, mounts, remote_config=N
                 or u.fragment or unquote(record['namespace']) != record['namespace']
                 or '..' in Path(u.path).parts):
             raise RuntimeError('Unsupported remote namespace')
-        offload_remote.verify(remote_config, record['manifest_sha256'], entries, record['acceptance'])
+        if snapshot is None:
+            offload_remote.verify(remote_config, record['manifest_sha256'], entries, record['acceptance'])
+        else:
+            import offload_boundary
+            pin=record['manifest_sha256']
+            offload_boundary.validate(snapshot,remote_config,identity,remote_config['manifest_pins'])
+            expected=dict(protocol=offload_remote.PROTOCOL,manifest_sha256=pin,acceptance=record['acceptance'],
+                          entries=[dict(destination_relative=e['destination_relative'],bytes=e['bytes'],sha256=e['sha256']) for e in entries])
+            if snapshot['responses'][pin] != expected:
+                raise RuntimeError('Proposal snapshot response mismatch')
     for canonical, entry in backed.items():
         uri = record['namespace'] + '/' + entry['destination_relative']
         remote[canonical] = (uri, None if remote_config is not None else

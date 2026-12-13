@@ -76,6 +76,9 @@ def run_stage(scene,i,row,plan,identity):
         receipt=json.loads((dest/'receipt.json').read_text())
         allowed={identity,plan['parent_identity']}
         if 'resume_identity' in plan:allowed.add(plan['resume_identity'])
+        if plan.get('capacity_continuation'):
+            import capacity_continuation
+            allowed = capacity_continuation.allowed_identities(plan,identity)
         if receipt['exit']!=0 or receipt['identity'] not in allowed:
             raise RuntimeError('Completed stage identity mismatch')
         for path,h in resolved(dest).values():c.stable(path,h)
@@ -116,6 +119,11 @@ def execute(plan,identity,check=None):
     with (root/'.batch.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         historical_completed, pending = [], None
+        if plan.get('capacity_continuation'):
+            import capacity_continuation
+            if plan.get('fault_continuation'):raise RuntimeError('Ambiguous continuation')
+            if check:check(plan)
+            historical_completed, pending = capacity_continuation.gate(root,plan,identity)
         if plan.get('fault_continuation'):
             import fault_continuation
             if check:check(plan)
@@ -143,7 +151,8 @@ def execute(plan,identity,check=None):
         state: dict = dict(identity=identity,parent_identity=plan['parent_identity'],pid=os.getpid(),status='running',
                    started_utc=b.utc(),completed=historical_completed,storage_schema='stage-owned/v1')
         if pending is not None:
-            state.update(failed=plan['fault_continuation']['failed'],
+            accounting=plan.get('capacity_continuation') or plan['fault_continuation']
+            state.update(failed=accounting['failed'],
                          pending=list(pending),campaign_total=len(plan['scenes']))
         try:
             for row in plan['scenes']:
@@ -197,7 +206,7 @@ def main():
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=n.REPO,text=True).strip()!=p['repo_head']:raise RuntimeError('HEAD changed')
         if subprocess.check_output(['git','diff','HEAD','--binary'],cwd=n.REPO):raise RuntimeError('Tracked changes')
         runtime=n.REPO
-        if p.get('fault_continuation'):
+        if p.get('fault_continuation') or p.get('capacity_continuation'):
             runtime=Path(p['runtime_repo'])
             if subprocess.check_output(['git','rev-parse','HEAD'],cwd=runtime,text=True).strip()!=p['runtime_commit']:raise RuntimeError('Control runtime changed')
             if subprocess.check_output(['git','diff','HEAD','--binary'],cwd=runtime):raise RuntimeError('Control runtime dirty')
@@ -207,7 +216,7 @@ def main():
             if n.sha(n.REPO/rel)!=h:raise RuntimeError('Native implementation changed')
     code=1
     boundary_mode=plan.get('offload_remote',{}).get('transport')=='boundary-snapshot'
-    exit_path=(root/'control'/('fault-driver-exit-'+identity+'.json')) if plan.get('fault_continuation') else ((root/'control'/('boundary-driver-exit-'+identity+'.json')) if boundary_mode else root/'compact-driver-exit.json')
+    exit_path=(root/'control'/('capacity-driver-exit-'+identity+'.json')) if plan.get('capacity_continuation') else ((root/'control'/('fault-driver-exit-'+identity+'.json')) if plan.get('fault_continuation') else ((root/'control'/('boundary-driver-exit-'+identity+'.json')) if boundary_mode else root/'compact-driver-exit.json'))
     try:return_code=execute(plan,identity,check);code=return_code;return code
     finally:b.save(exit_path,dict(exit=code,utc=b.utc(),pid=os.getpid(),identity=identity))
 

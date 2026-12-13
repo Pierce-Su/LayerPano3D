@@ -135,6 +135,14 @@ class FaultTests(unittest.TestCase):
         state=dict(self.state,identity=identity,failed=self.plan['fault_continuation']['failed'],status='running')
         b.save(self.root/'state.json',state)
         self.assertEqual(f.catalog(self.root,path,identity)['completed'],self.complete)
+        next_row=self.rows[39];scene=Path(next_row['scene']);scene.mkdir(parents=True)
+        b.save(scene/'complete.json',dict(index=next_row['index'],identity=identity))
+        for i,stage in enumerate(r.n.STAGES):
+            dest=r.stage_path(scene,i);dest.mkdir();b.save(dest/'receipt.json',dict(identity=identity,stage=stage,exit=0))
+        state['completed']=self.complete+[next_row['index']];b.save(self.root/'state.json',state)
+        self.assertEqual(f.catalog(self.root,path,identity)['completed'],state['completed'])
+        bad=r.stage_path(scene,0)/'receipt.json';b.save(bad,dict(identity='unapproved',stage='panodepth',exit=0))
+        with self.assertRaises(RuntimeError):f.catalog(self.root,path,identity)
         state['completed']=self.complete+[568];b.save(self.root/'state.json',state)
         with self.assertRaises(RuntimeError):f.catalog(self.root,path,identity)
 

@@ -74,7 +74,9 @@ def run_stage(scene,i,row,plan,identity):
     dest=stage_path(scene,i)
     if dest.exists():
         receipt=json.loads((dest/'receipt.json').read_text())
-        if receipt['exit']!=0 or receipt['identity'] not in (identity,plan['parent_identity']):
+        allowed={identity,plan['parent_identity']}
+        if 'resume_identity' in plan:allowed.add(plan['resume_identity'])
+        if receipt['exit']!=0 or receipt['identity'] not in allowed:
             raise RuntimeError('Completed stage identity mismatch')
         for path,h in resolved(dest).values():c.stable(path,h)
         return False
@@ -118,6 +120,22 @@ def execute(plan,identity,check=None):
         try:
             for row in plan['scenes']:
                 scene=Path(row['scene']);scene.mkdir(parents=True,exist_ok=True)
+                # Offloaded scenes are verified as a whole, never replayed stage by
+                # stage or materialized into the generation tree. Opt-in sidecar;
+                # original non-offloaded behavior and immutable receipts unchanged.
+                if (scene/'.storage/offload.json').exists() or (scene/'.storage/offload.json').is_symlink():
+                    import offload_storage as offload
+                    state.update(index=row['index'],stage='offload-verification',updated_utc=b.utc())
+                    b.save(root/'state.json',state)
+                    if (control/'pause-request.json').exists():
+                        state.update(status='paused',reason='user-request',safe_boundary=True)
+                        b.save(root/'pause.json',state);return 75
+                    if check:check(plan)
+                    if n.sha(row['source'])!=row['identity']['source_sha256']:
+                        raise RuntimeError('Source changed')
+                    offload.verify_completed(scene,row,plan,identity,n.STAGES,plan.get('offload_mounts',{}))
+                    state['completed'].append(row['index'])
+                    continue
                 for i,stage in enumerate(n.STAGES):
                     state.update(index=row['index'],stage=stage,updated_utc=b.utc());b.save(root/'state.json',state)
                     if (control/'pause-request.json').exists():

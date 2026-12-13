@@ -66,6 +66,15 @@ class CompactTests(unittest.TestCase):
         self.stage(0,{'layering/rgb':b'x'})
         with patch.object(r.b,'run_model') as model:
             self.assertFalse(r.run_stage(self.scene,0,self.row,self.plan,'current'));model.assert_not_called()
+    def test_predecessor_receipt_requires_explicit_versioned_plan_binding(self):
+        stage = self.stage(0, {'layering/rgb': b'x'})
+        plan = dict(self.plan, parent_identity='older', resume_identity='parent')
+        with patch.object(r.b, 'run_model') as model:
+            self.assertFalse(r.run_stage(self.scene, 0, self.row, plan, 'new'))
+            model.assert_not_called()
+        del plan['resume_identity']
+        with self.assertRaises(RuntimeError): r.run_stage(self.scene, 0, self.row, plan, 'new')
+
     def test_validation_link_removed_on_failure(self):
         a=self.attempt();(a/'payload').mkdir();(a/'input-view/layering').mkdir(parents=True)
         with patch.object(r.n,'validate',side_effect=RuntimeError('bad')):

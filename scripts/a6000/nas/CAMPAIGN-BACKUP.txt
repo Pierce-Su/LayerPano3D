@@ -1,0 +1,77 @@
+Campaign white-direct backup — t_07c283e2
+
+This is the persistent completed-scene consumer, not the retired0003 physical
+exporter. GPU generation stays on9abcf26, PID32349, approved compact identity.
+No live generation edits, signals, automatic restart, or source deletion.
+
+Runtime:
+  source control /workspace/outputs/layerpano3d-backup-campaign-t_07c283e2-v1
+  white control /mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D/_provenance/batch70-65255216-t_07c283e2/campaign-direct-v1
+  white owner3244935, campaign_backup.py worker, holds campaign writer.lock
+  source command campaign_backup.py source, OpenSSH restrict+forced-command
+  private task key white LOCAL ~/.ssh/layerpano-t_07c283e2-campaign-v1
+  expiry20261220000000Z; revoke exact public-key authorization at queue closure
+
+Do not rerun deployment. attempt1-missing-manifest-parent preserves the initial
+exit1 before transfer, diagnosed and recovered with no live transfer/code owner.
+The reader freeze parent creation has a regression test. Generation untouched.
+
+The queue catalogs only compact-plan scene indices listed in state.completed,
+checks complete.json identity and no model partial, then freezes one immutable
+manifest per completed scene. It uses compact_storage.logical/canonical mappings
+and validates all legacy receipt hashes plus actual canonical SHA. Only surviving
+canonical payload files are transferred, plus scene logs, receipts, refs and all
+old-to-new .storage migration manifests. No stage-snapshot reconstruction.
+0003 is skipped based on the separately accepted storage-v2 backup. No pilots.
+Active stages are excluded. New completed scenes become candidates on next poll.
+
+The new key can only catalog this campaign, freeze completed manifests, and
+pull/verify numeric subsets of those frozen inventories. No shell/path input,
+forwarding, agent, pty, passwords, proxy, or public HTTP. Host pin comes from the
+canonical exact-instance alias; strict checking, private key only on white.
+Only small code/manifests/public metadata cross minipc; all bulk is white->Vast.
+
+Existing direct_pull/nas_stream transport is reused with exactly two adaptations:
+settings.key_path instead of the old key, settings.scene included in requests.
+Two disjoint streams, collision rehash before writing, samehash skip, different
+hash fails closed, no byte-offset partial reuse. Interrupted partials preserved.
+At success all source files are rehashed, all NAS files reopened/rehashed, then
+campaign worker independently reopens/rechecks them after subprocess exit.
+Only acceptance.json means independently verified scene, not progress or NAS du.
+
+Per-scene result/exit/acceptance and cleanup-candidates.json are under
+campaign-direct-v1/scenes/index_NNNN/. The worker immediately advances to the next
+completed scene; it does not revoke a key or wait for PM between scenes. Waiting
+for generation completion polls60s. Observed source pause/failure is retained as
+a source-boundary state; no launch/replay. A backup failure stops with receipt;
+inspect before any resume, keep failed receipts and partials, never auto-replay.
+Completed receipts are safe to recognize on an inspected replacement worker;
+a failed scene receipt intentionally blocks until diagnosed.
+
+cleanup-candidates.json is NOT permission to delete its whole file list. It
+contains evidence for PM review. Only exact verified source PAYLOAD paths may
+be approved for space reclamation; retain source controls, refs/receipts/migration
+maps required by the running driver's resume. No last copy before destination
+independent acceptance. Never touch current stage, models, input, environment,
+KEEP unique content, other campaigns, or any undiagnosed partial. No deletion
+was performed by these modules.
+
+campaign_watchdog adds queue owner/process, transfer progression/stall>600s,
+terminal/fault and each newly verified scene to the existing5m PM-only watcher.
+It always executes direct_watchdog, which always executes the compact GPU
+watchdog, including on transport errors. Independent sanitized observations
+persist under workspace/observations. New per-scene acceptance wakes SAME task
+for prompt cleanup review; the backup queue itself does not need waking.
+No unsolicited user Discord. Do not add a second cron or execution owner.
+
+CPU verification:
+  python -m unittest -v test_campaign_backup test_direct_pull test_nas_stream test_direct_watchdog test_backup_watchdog test_resume_direct test_watchdog_compact
+Includes auto-advance across two completed scene fixtures, current-stage and
+identity exclusion, manifest parent regression, exact key/scene request scope,
+no-shell negative, corruption/truncation/symlink/collision/escape and monitor
+unknown/always-GPU-continuation tests. Fixture success is not real scene success.
+
+Actual live0005 manifest:364 canonical+control files,4565684600B.
+Initial measured NAS growth0->63910886->411970833B, source readers77876/77877.
+These are partial transport observations, NOT completed-scene acceptance.
+Follow actual per-scene result/acceptance and current owner argv, not this text.

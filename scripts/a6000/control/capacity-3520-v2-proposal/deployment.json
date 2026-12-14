@@ -1,0 +1,29 @@
+{
+  "all_manifest_pins": 38,
+  "approved": false,
+  "argv": [
+    "/workspace/layerpano3d-a6000/venv/bin/python",
+    "-u",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v2/runtime/scripts/a6000/native_compact.py",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216",
+    "42cb6b8b08f9954ae9db24814420ace99f170790e939dcc7f0529f6821e867b0",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v2/plan.json"
+  ],
+  "base": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v2",
+  "candidate_bytes": 124106941107,
+  "candidate_files": 7074,
+  "candidate_scenes": 27,
+  "candidate_sha256": "adf9979e6696b730aca9aba95ea9230027180d673017ee7d2ea92e9b525de1ab",
+  "commit": "ab57ae5b0560109a594749b3a4d248b553723e5b",
+  "exit_path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-driver-exit-42cb6b8b08f9954ae9db24814420ace99f170790e939dcc7f0529f6821e867b0.json",
+  "final_NAS_snapshot": null,
+  "identity": "42cb6b8b08f9954ae9db24814420ace99f170790e939dcc7f0529f6821e867b0",
+  "installed_proof": false,
+  "plan_remote": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v2/plan.json",
+  "prior_pins_preserved": true,
+  "remote_mutations": 0,
+  "runtime": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v2/runtime",
+  "source_metadata_preflight": true,
+  "status": "PREPARED ONLY; final NAS fullhash/installed proof REQUIRED after exact GO",
+  "white_owner_unchanged": 3244935
+}

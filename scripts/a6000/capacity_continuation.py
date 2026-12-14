@@ -29,6 +29,9 @@ def read_archive(plan):
 
 
 def partition(plan, archive):
+    if plan['capacity_continuation'].get('schema') == 'serial-capacity/v1':
+        import serial_capacity
+        return serial_capacity.partition(plan, archive)
     old, state, terminal = archive['plan'], archive['state'], archive['exit']
     if (b.digest(old) != PREDECESSOR or plan['resume_identity'] != PREDECESSOR
             or state['identity'] != PREDECESSOR or terminal['identity'] != PREDECESSOR
@@ -72,12 +75,18 @@ def allowed_identities(plan, identity):
 
 
 def lineage(plan,identity,archive):
+    if plan['capacity_continuation'].get('schema') == 'serial-capacity/v1':
+        import serial_capacity
+        return serial_capacity.lineage(plan, identity, archive)
     partition(plan,archive)
     old = archive['plan']
     return {identity, PREDECESSOR, old['resume_identity'], old['parent_identity']}
 
 
 def verify_retained(plan, archive):
+    if plan['capacity_continuation'].get('schema') == 'serial-capacity/v1':
+        import serial_capacity
+        return serial_capacity.verify_retained(plan, archive)
     old = archive['plan']
     fault.verify_retained(old, fault.read_archive(old))
     root = Path(plan['output'])
@@ -126,6 +135,9 @@ def gate(root, plan, identity):
 
 def preflight(root,plan,archive):
     """Read-only candidate audit, also used by the actual launch gate."""
+    if plan['capacity_continuation'].get('schema') == 'serial-capacity/v1':
+        import serial_capacity
+        return serial_capacity.preflight(root, plan, archive)
     partition(plan,archive)
     state = load(root/'state.json')
     if state != archive['state']:
@@ -150,6 +162,9 @@ def catalog(batch, plan_path, identity):
 
 def catalog_data(batch,plan,identity,archive):
     """Same catalog verifier with an explicit in-memory candidate archive."""
+    if plan['capacity_continuation'].get('schema') == 'serial-capacity/v1':
+        import serial_capacity
+        return serial_capacity.catalog_data(batch, plan, identity, archive)
     historical, pending = partition(plan, archive)
     state = load(batch/'state.json')
     if state['identity'] == PREDECESSOR:

@@ -12,6 +12,10 @@ import time
 import offload_remote as remote
 
 PROTOCOL = 'controller-preverified-boundary/v1'
+# Cumulative serial-capacity snapshots contain many manifest responses; the
+# per-manifest request/response ceiling remains remote.LIMIT (2 MB). Keep the
+# aggregate bounded separately: the reviewed 38-pin campaign needs >2.9 MB.
+SNAPSHOT_LIMIT = 8_000_000
 
 
 def context(request, now=None):
@@ -98,7 +102,7 @@ def collect(argv, request, timeout=900):
                                     stderr=err, timeout=timeout, check=False)
         except (OSError, subprocess.TimeoutExpired) as exc:
             raise RuntimeError('Controller transport unavailable') from exc
-        if result.returncode or out.tell() > remote.LIMIT:
+        if result.returncode or out.tell() > SNAPSHOT_LIMIT:
             raise RuntimeError('Controller verification failed')
         out.seek(0)
         snapshot = json.load(out)

@@ -1,0 +1,122 @@
+{
+  "README.md": {
+    "bytes": 1042,
+    "sha256": "405bb2b4bd5837e09dbf0ef44aa7e4aa9a8f95c80f52841b7311fa05b74f2197"
+  },
+  "evidence/capacity-3520-execution-attest.log": {
+    "bytes": 122,
+    "sha256": "3a69b78be19a2f1433aa21617e9776d3e7e88cd1d82a74cbd9bf21b8d23f726d"
+  },
+  "evidence/capacity-3520-execution-boundary.log": {
+    "bytes": 40023,
+    "sha256": "886e85bf8d28b516c526aba6f265f33393aba9496e7f57cee7c15c80a12307dd"
+  },
+  "evidence/capacity-3520-execution-final-hashprocess.log": {
+    "bytes": 129,
+    "sha256": "893aae3c336e73fa7c790c6c4b79aa9546ccfff92394a46947920fa08184ebce"
+  },
+  "evidence/capacity-3520-execution-final.log": {
+    "bytes": 2241,
+    "sha256": "af0f8aac598b5e7d7d91456acf0eb6e04d2c634e8518de85d590b9ed725dd369"
+  },
+  "evidence/capacity-3520-execution-publication.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence/capacity-3520-execution-safety.log": {
+    "bytes": 120,
+    "sha256": "dfae5f0f3171c7998b37cada87b5fc671a2b2b1e8ab433dc33f47ba06c615cbb"
+  },
+  "evidence/capacity-3520-execution-sidecars.log": {
+    "bytes": 179,
+    "sha256": "4362f2e8f01fc7e3b1f44f613e6ba75a071e5a353520fcbe673f9a3b1d7ec5b2"
+  },
+  "evidence/capacity-3520-execution-sourcehash.log": {
+    "bytes": 5611,
+    "sha256": "b474b609b2882a4aca6d02221ab0d4e30bd0602144ebf4fbffcbcc0b3eb72e84"
+  },
+  "evidence/capacity-3520-execution-stage.log": {
+    "bytes": 880,
+    "sha256": "f7ef55f4ea3f4176b2dfa7376e0a12b5fc4c2f396bb166895a4219f41afecc7f"
+  },
+  "evidence/collector-owner.json": {
+    "bytes": 3333,
+    "sha256": "bd55b89ef1129ef979352d2f5201f293de35d86f6f5d06d366b4167e2721a6d1"
+  },
+  "evidence/collector-result.json": {
+    "bytes": 141,
+    "sha256": "c7eaff706e84261c7820dbd558c4e4a0881623b1e13275a2e0537e507fed40e1"
+  },
+  "evidence/collector-timing.jsonl": {
+    "bytes": 25818,
+    "sha256": "5c2ff191ed64e3149294bc15863acc8b24a0bb51396291af9dee96df6420c3fa"
+  },
+  "evidence/final-source.json": {
+    "bytes": 2240,
+    "sha256": "1fea341c37e052158ce90d5ee8303483e7e86f533b6e14787afc400bbe472007"
+  },
+  "evidence/fresh-source-hash.json": {
+    "bytes": 5610,
+    "sha256": "78b47918eacbbb015114a87b27320bcfc81dfe9769587bad30d3d641c361a804"
+  },
+  "evidence/hash-processes-1797244712.json": {
+    "bytes": 2285,
+    "sha256": "d702a853334213acdc8551a27bd78436932994df1e2b138fdf9a46a7a282b7d5"
+  },
+  "evidence/hash-processes-1797244908.json": {
+    "bytes": 1565,
+    "sha256": "73644d8def73a7286ae37b04171b4c007229ee9f1a39f0d942dcad525eda538b"
+  },
+  "evidence/hash-processes-1797245313.json": {
+    "bytes": 128,
+    "sha256": "0eb621d93efafdedec51ec42b8781959444c9cf310c8a508a6ac892e56baf49f"
+  },
+  "evidence/request.json": {
+    "bytes": 3125,
+    "sha256": "01795902fc4ba3c7ec88f3a96254466ea3890c997957eb10e1162db3e3c02c1e"
+  },
+  "evidence/sidecars.json": {
+    "bytes": 10714,
+    "sha256": "f4b28856f1fcd3bfb334b000c4fca9e7561072906960079ee461fab6ae770794"
+  },
+  "evidence/stage-freeze.json": {
+    "bytes": 542,
+    "sha256": "0ed6105a918c4113610f3c7dd14e9712c84e83d8330db403ade79f81fdaba9ab"
+  },
+  "evidence/staged.json": {
+    "bytes": 927,
+    "sha256": "3e417afa1fa8ee4e8dbe4b61ede63d9ec98e1e053b2f2719475fd5346728262d"
+  },
+  "evidence/summary.json": {
+    "bytes": 2616,
+    "sha256": "2eafe31d4dfa9d341fc34d1118810554ff71208e8cc3bb6d976172360bedbafb"
+  },
+  "evidence/white-accepted-metadata.json": {
+    "bytes": 19394,
+    "sha256": "8c5910597fd0303ca67f2aca582c9807859d31afb15240533fce98a238f4bfbd"
+  },
+  "execute3520.py": {
+    "bytes": 8108,
+    "sha256": "851012a668c41722f610c2ce7e30e725e5a508286ade61edab6ab27d92a72720"
+  },
+  "final3520_audit.py": {
+    "bytes": 2812,
+    "sha256": "65204e6ec7606d4db91366a11bd916b693e8ef6ab2501d6858cea8d56baceca0"
+  },
+  "hash3520_source.py": {
+    "bytes": 1723,
+    "sha256": "e360fd996598f83266c423fe55ef008fba998b96582b88600205ee9f444e7ea7"
+  },
+  "inspect3520_hash.py": {
+    "bytes": 1692,
+    "sha256": "cea3cad988db35fde76ad206a9d07d91ff9af2656340ccddaeb14128a487d486"
+  },
+  "publish3520_execution.py": {
+    "bytes": 7525,
+    "sha256": "77702233cfe3ceda63114f8515a32f6da4635dd6999353ec3c2539b544f30bd2"
+  },
+  "stage3520_metadata.py": {
+    "bytes": 4489,
+    "sha256": "89b4833e7c431b61b21027462b2a8c6f98e1435ff82e8ff8e9e8911aadd987e0"
+  }
+}

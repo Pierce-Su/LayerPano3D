@@ -1,0 +1,8 @@
+{
+  "archive.json": "859a683e11dad7d55d288700e54ea6b61e7868b2e876c9d2b12bd825d1d54d2e",
+  "backup-config.json": "50a7bb43741feaa0d0b84f255bfe590b9327c7453605861eb3f5dc79a68da8a2",
+  "deployment.json": "c44a10bc42cf2db25fe2178050288fc7edc66d05cef046092bec658b8cb09fa3",
+  "exact-cleanup-candidate.json": "adf9979e6696b730aca9aba95ea9230027180d673017ee7d2ea92e9b525de1ab",
+  "plan.json": "012ffd7d6152a3ebef2a0a2215c5f311d1a310794272d4a93ba4efaa78f05499",
+  "source-shim.py": "3cd9ecaab4eaf7c01a489f3b1cd009f805837e42ed0b4255d0c6e0897bcb04cc"
+}

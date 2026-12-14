@@ -1,0 +1,204 @@
+{
+  "utc": 1797244887.2610571,
+  "elapsed": 115.2886837630067,
+  "preflight_seconds": 9.02417403506115,
+  "scenes": [
+    {
+      "index": 194,
+      "files": 372,
+      "bytes": 4324237817,
+      "pin": "7d868bd063f8f3301b797ba0a8d3b1feeaedb24d2e0c74a6a452e822cd758cea",
+      "seconds": 3.499005466932431
+    },
+    {
+      "index": 200,
+      "files": 372,
+      "bytes": 4201892727,
+      "pin": "7267969b3c06600c29897cc78445ddff590b2660ae41c75d647cab9c665a6db7",
+      "seconds": 3.3755458659725264
+    },
+    {
+      "index": 251,
+      "files": 372,
+      "bytes": 4568690989,
+      "pin": "faeedbccb1c424db7a90104b4abff5492eee1906a126df195cd629397f6c3a79",
+      "seconds": 3.6263417640002444
+    },
+    {
+      "index": 264,
+      "files": 372,
+      "bytes": 6084843148,
+      "pin": "7e54e25b69eaa08bff0ade227d2114ee2d295d90e736b889c2304088f74e4a91",
+      "seconds": 4.7195587389869615
+    },
+    {
+      "index": 304,
+      "files": 372,
+      "bytes": 4779042725,
+      "pin": "f3e7137a10a6be663775716e68d2d7c6247ef45a00c6d74119d642e80781d40c",
+      "seconds": 3.7926954010035843
+    },
+    {
+      "index": 340,
+      "files": 372,
+      "bytes": 4651300603,
+      "pin": "330cdb1c4828f1d7369ebd3aefcd4d3e234b08413f94ce623d56edf2c9a83ad8",
+      "seconds": 3.7745249909348786
+    },
+    {
+      "index": 356,
+      "files": 372,
+      "bytes": 4758947652,
+      "pin": "8d8e6211362daa354ff0fa486e05c34b3ac8e3f2ea9cc84974aed6d9a76b7199",
+      "seconds": 3.8557424559257925
+    },
+    {
+      "index": 381,
+      "files": 372,
+      "bytes": 4580656020,
+      "pin": "9f27f6470a570eaf7294459404a0336123fc003fbb0099927c850b12461c622d",
+      "seconds": 3.7399603099329397
+    },
+    {
+      "index": 390,
+      "files": 372,
+      "bytes": 4593982899,
+      "pin": "f0d003eb662572e71e376432878285da39f467b56a7be7a91844ef8b5c414935",
+      "seconds": 3.8018213770119473
+    },
+    {
+      "index": 406,
+      "files": 372,
+      "bytes": 4231170560,
+      "pin": "7ab96b75b16213f5e6be2be82e08ce7d236ac1d083dde029a44953d863c4f449",
+      "seconds": 3.4096884669270366
+    },
+    {
+      "index": 411,
+      "files": 372,
+      "bytes": 4249389425,
+      "pin": "3efbd7efde5741f831942e5c838e5050e2fa35123e7e140930de748eb0678904",
+      "seconds": 3.506198482005857
+    },
+    {
+      "index": 436,
+      "files": 372,
+      "bytes": 4449200178,
+      "pin": "48924e575ff5195338ead93011ac9f2f2867fac7c474581dfacea3b41273d718",
+      "seconds": 3.9441496370127425
+    },
+    {
+      "index": 480,
+      "files": 372,
+      "bytes": 4268857937,
+      "pin": "62772765ecfebcf7e6a625881d29ee0cd533486c54a3bec4fae331118be0d726",
+      "seconds": 3.5743205479811877
+    },
+    {
+      "index": 484,
+      "files": 372,
+      "bytes": 4370972469,
+      "pin": "75ccc574437036d22dbe4219676ecff674b4e40c4c72426e8b79617e1c7466f0",
+      "seconds": 3.8571772759314626
+    },
+    {
+      "index": 492,
+      "files": 372,
+      "bytes": 4565256573,
+      "pin": "3ec465a62506ab12f71ea2c035bea704a8e80ca053dd9c30e2f2f8b09a74762c",
+      "seconds": 3.9025134560652077
+    },
+    {
+      "index": 534,
+      "files": 372,
+      "bytes": 4393109890,
+      "pin": "d3cb77149614e263848edb53259dd8b6b29b28d1ab0e5a06190fe4e0e69a5b52",
+      "seconds": 3.707628258038312
+    },
+    {
+      "index": 603,
+      "files": 372,
+      "bytes": 4268818397,
+      "pin": "16c578ff660bf17eb6596387de82aec9a7c5e42102214298ff8fd87feb59b1c0",
+      "seconds": 3.5855157220503315
+    },
+    {
+      "index": 605,
+      "files": 372,
+      "bytes": 5011402458,
+      "pin": "dfa8e62eae9e6e723c4306a535c2baa81df23f0f55f7d7c0947dbde0310ab0ea",
+      "seconds": 4.741310116951354
+    },
+    {
+      "index": 606,
+      "files": 372,
+      "bytes": 4245887905,
+      "pin": "fd91fc424e234a5722a42049c9e3852baee5fce5670dbb2a4409909bb5ef8533",
+      "seconds": 3.5778960129246116
+    },
+    {
+      "index": 614,
+      "files": 372,
+      "bytes": 4789084975,
+      "pin": "533f61a80af9293386bde796bb238010e2e643bb18a44e47da231d47be311d71",
+      "seconds": 4.579721644055098
+    },
+    {
+      "index": 615,
+      "files": 372,
+      "bytes": 4854939362,
+      "pin": "64f5cb2a171d37eb39a034d1052ba9d8527150577173822ca280b8739df6d9e0",
+      "seconds": 5.411480069975369
+    },
+    {
+      "index": 627,
+      "files": 372,
+      "bytes": 4562457229,
+      "pin": "dca1e4c6d8ab3ef8198250703b32d39e0533be9d9975a11635cc96482e5de8dd",
+      "seconds": 3.7588740920182317
+    },
+    {
+      "index": 702,
+      "files": 372,
+      "bytes": 4233679275,
+      "pin": "303e928e8a58f2b11576b6fff526622b09f4a8fa404c3d6712fcbd559e0de2cc",
+      "seconds": 4.774917463073507
+    },
+    {
+      "index": 736,
+      "files": 372,
+      "bytes": 5495154088,
+      "pin": "bb27041fc48e7c31c104a3944fff58bb981e775765dc6356af18e9edf32e08d1",
+      "seconds": 4.660086491028778
+    },
+    {
+      "index": 739,
+      "files": 372,
+      "bytes": 4914725659,
+      "pin": "636590c71196fda83aba84649680ae334fabfb63ed731f8e49333ec516c9106e",
+      "seconds": 3.9373980809468776
+    },
+    {
+      "index": 746,
+      "files": 372,
+      "bytes": 4274845335,
+      "pin": "66c855ca9a941edf41f4f84be891531c819769362074f3e0c889074505b06df4",
+      "seconds": 3.5002192409010604
+    },
+    {
+      "index": 766,
+      "files": 372,
+      "bytes": 4439850499,
+      "pin": "663f041b2dcb66413f933af10d2aca0bf3b6d0df8eb39b5cf8074456480bee87",
+      "seconds": 3.650067888898775
+    }
+  ],
+  "files": 10044,
+  "bytes": 124162396794,
+  "sizeSHA": true,
+  "batch_lock": true,
+  "failed_partial_retained": true,
+  "NAS_fresh": false,
+  "deleted": 0,
+  "launched": false
+}

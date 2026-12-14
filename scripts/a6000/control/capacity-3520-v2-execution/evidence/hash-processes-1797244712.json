@@ -1,0 +1,83 @@
+{
+  "utc": 1797244712.9296637,
+  "uptime": "1141619.49 19930673.39\n",
+  "clock_ticks": 100,
+  "processes": [
+    {
+      "pid": 3850487,
+      "parent_pid": 1,
+      "state": "D",
+      "utime_ticks": 4210,
+      "stime_ticks": 3372,
+      "start_ticks": 113879161,
+      "io": {
+        "rchar": 172264964125,
+        "wchar": 0,
+        "syscr": 81937,
+        "syscw": 0,
+        "read_bytes": 141070897152,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "open_campaign_files": [
+        {
+          "fd": "3",
+          "path": "/mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D/photorealistic/index_0200/stage_7_gs/payload/scene/gsplat_layer3.ply",
+          "fdinfo": "pos:\t624951296\nflags:\t02100000\nmnt_id:\t4301\nino:\t33242338\n"
+        }
+      ],
+      "argv_redacted": true
+    },
+    {
+      "pid": 3855338,
+      "parent_pid": 1,
+      "state": "D",
+      "utime_ticks": 3525,
+      "stime_ticks": 2685,
+      "start_ticks": 113924602,
+      "io": {
+        "rchar": 144096843695,
+        "wchar": 0,
+        "syscr": 68782,
+        "syscw": 0,
+        "read_bytes": 105784270848,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "open_campaign_files": [
+        {
+          "fd": "3",
+          "path": "/mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D/photorealistic/index_0627/stage_7_gs/payload/scene/gsplat_layer3.ply",
+          "fdinfo": "pos:\t452984832\nflags:\t02100000\nmnt_id:\t4301\nino:\t33334197\n"
+        }
+      ],
+      "argv_redacted": true
+    },
+    {
+      "pid": 3878055,
+      "parent_pid": 3878053,
+      "state": "D",
+      "utime_ticks": 238,
+      "stime_ticks": 205,
+      "start_ticks": 114134625,
+      "io": {
+        "rchar": 9171612289,
+        "wchar": 8191,
+        "syscr": 4938,
+        "syscw": 29,
+        "read_bytes": 9120952320,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "open_campaign_files": [
+        {
+          "fd": "3",
+          "path": "/mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D/photorealistic/index_0114/stage_6_traindata/payload/traindata/layer1/frames/rgb_21.png",
+          "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t4301\nino:\t33229993\n"
+        }
+      ],
+      "argv_redacted": true
+    }
+  ],
+  "signals": 0
+}

@@ -1,0 +1,673 @@
+{
+  "NAS_rehash": false,
+  "argv": "/usr/bin/python3 /mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D/_provenance/batch70-65255216-t_07c283e2/campaign-direct-v1/campaign_backup.py worker ",
+  "catalog": {
+    "completed": [
+      3,
+      5,
+      14,
+      30,
+      37,
+      88,
+      100,
+      106,
+      114,
+      160,
+      168,
+      177,
+      194,
+      200,
+      215,
+      216,
+      220,
+      251,
+      264,
+      299,
+      304,
+      312,
+      338,
+      340,
+      356,
+      381,
+      390,
+      406,
+      411,
+      434,
+      436,
+      480,
+      484,
+      492,
+      507,
+      532,
+      534,
+      541,
+      587,
+      603,
+      605,
+      606,
+      614,
+      615,
+      627,
+      647,
+      702,
+      717,
+      736,
+      739,
+      741,
+      746,
+      766,
+      800,
+      819,
+      831
+    ],
+    "failed": [
+      {
+        "index": 568,
+        "reason": "method_failed/no_retained_foreground"
+      }
+    ],
+    "identity": "352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c",
+    "index": 833,
+    "pending": [
+      833,
+      841,
+      876,
+      893,
+      920,
+      922,
+      926,
+      930,
+      940,
+      950,
+      953
+    ],
+    "predecessor_identity": "bc66d1e12552927a922105d531577aff404abdd08ae4d718cd2f61fc5a1bad77",
+    "stage": "gs",
+    "status": "paused",
+    "total": 68,
+    "utc": "2026-12-14T10:36:52.691337+00:00"
+  },
+  "manifests": {
+    "100": {
+      "acceptance": {
+        "bytes": 4424574404,
+        "cleanup_performed": false,
+        "files": 368,
+        "independent_destination_readback": true,
+        "index": 100,
+        "manifest_sha256": "6dee57427aaee88871e766e3b78192d6f044f3cd8f360765512aec43ff794105",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T15:07:44.290376+00:00"
+      },
+      "bytes": 4424574404,
+      "files": 368
+    },
+    "106": {
+      "acceptance": {
+        "bytes": 4341939440,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 106,
+        "manifest_sha256": "f63c214f3983590f1da89a7b54c0522ecc4ec4e211d4ed81c50cec50f77bfc6b",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T15:14:41.004987+00:00"
+      },
+      "bytes": 4341939440,
+      "files": 372
+    },
+    "114": {
+      "acceptance": {
+        "bytes": 4415335519,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 114,
+        "manifest_sha256": "8070ece70f2b4fed8d660134cd444db03665e018a473c0a03500264e1f5e06a6",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T15:30:28.117189+00:00"
+      },
+      "bytes": 4415335519,
+      "files": 372
+    },
+    "14": {
+      "acceptance": {
+        "bytes": 4135937777,
+        "cleanup_performed": false,
+        "files": 364,
+        "independent_destination_readback": true,
+        "index": 14,
+        "manifest_sha256": "331ba0e78d36b9e3f5af028c4695ffc35e63bf9215d7defdb07ef3d2e511aca7",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T14:25:53.152270+00:00"
+      },
+      "bytes": 4135937777,
+      "files": 364
+    },
+    "160": {
+      "acceptance": {
+        "bytes": 4434016914,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 160,
+        "manifest_sha256": "b1a4b341cf19dc88c4ba52593078954ddd15ef07dc103b2976bc0082080cd6e6",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T15:37:32.632027+00:00"
+      },
+      "bytes": 4434016914,
+      "files": 372
+    },
+    "168": {
+      "acceptance": {
+        "bytes": 4370345822,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 168,
+        "manifest_sha256": "dd612d830e8b0b6a9adc4af871ab92228eeeb0d1f61230390aa5bd533af92179",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T15:49:06.610889+00:00"
+      },
+      "bytes": 4370345822,
+      "files": 372
+    },
+    "177": {
+      "acceptance": {
+        "bytes": 4553199165,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 177,
+        "manifest_sha256": "ddc4fe47aef649d53569c74be9172f85fe04addc8455adc4931e371cc1bf79a3",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T15:57:11.995909+00:00"
+      },
+      "bytes": 4553199165,
+      "files": 372
+    },
+    "194": {
+      "acceptance": {
+        "bytes": 4324237817,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 194,
+        "manifest_sha256": "7d868bd063f8f3301b797ba0a8d3b1feeaedb24d2e0c74a6a452e822cd758cea",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T16:13:19.607638+00:00"
+      },
+      "bytes": 4324237817,
+      "files": 372
+    },
+    "200": {
+      "acceptance": {
+        "bytes": 4201892727,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 200,
+        "manifest_sha256": "7267969b3c06600c29897cc78445ddff590b2660ae41c75d647cab9c665a6db7",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T16:27:55.013676+00:00"
+      },
+      "bytes": 4201892727,
+      "files": 372
+    },
+    "251": {
+      "acceptance": {
+        "bytes": 4568690989,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 251,
+        "manifest_sha256": "faeedbccb1c424db7a90104b4abff5492eee1906a126df195cd629397f6c3a79",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T17:03:48.653260+00:00"
+      },
+      "bytes": 4568690989,
+      "files": 372
+    },
+    "264": {
+      "acceptance": {
+        "bytes": 6084843148,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 264,
+        "manifest_sha256": "7e54e25b69eaa08bff0ade227d2114ee2d295d90e736b889c2304088f74e4a91",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T17:13:00.124298+00:00"
+      },
+      "bytes": 6084843148,
+      "files": 372
+    },
+    "30": {
+      "acceptance": {
+        "bytes": 4306863305,
+        "cleanup_performed": false,
+        "files": 364,
+        "independent_destination_readback": true,
+        "index": 30,
+        "manifest_sha256": "b92b30c02ddbd36b0bd45ec26f2c629a6e345ff4cad4486034aa694571de3503",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T14:43:05.317382+00:00"
+      },
+      "bytes": 4306863305,
+      "files": 364
+    },
+    "304": {
+      "acceptance": {
+        "bytes": 4779042725,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 304,
+        "manifest_sha256": "f3e7137a10a6be663775716e68d2d7c6247ef45a00c6d74119d642e80781d40c",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T17:35:11.529391+00:00"
+      },
+      "bytes": 4779042725,
+      "files": 372
+    },
+    "340": {
+      "acceptance": {
+        "bytes": 4651300603,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 340,
+        "manifest_sha256": "330cdb1c4828f1d7369ebd3aefcd4d3e234b08413f94ce623d56edf2c9a83ad8",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T18:09:17.550496+00:00"
+      },
+      "bytes": 4651300603,
+      "files": 372
+    },
+    "356": {
+      "acceptance": {
+        "bytes": 4758947652,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 356,
+        "manifest_sha256": "8d8e6211362daa354ff0fa486e05c34b3ac8e3f2ea9cc84974aed6d9a76b7199",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T18:23:50.999041+00:00"
+      },
+      "bytes": 4758947652,
+      "files": 372
+    },
+    "37": {
+      "acceptance": {
+        "bytes": 4307877921,
+        "cleanup_performed": false,
+        "files": 364,
+        "independent_destination_readback": true,
+        "index": 37,
+        "manifest_sha256": "55c89419b9f5d6878edfd4dbe45882cb7592008979f70768d64b84c255afdb93",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T14:51:07.415794+00:00"
+      },
+      "bytes": 4307877921,
+      "files": 364
+    },
+    "381": {
+      "acceptance": {
+        "bytes": 4580656020,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 381,
+        "manifest_sha256": "9f27f6470a570eaf7294459404a0336123fc003fbb0099927c850b12461c622d",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T18:31:50.054217+00:00"
+      },
+      "bytes": 4580656020,
+      "files": 372
+    },
+    "390": {
+      "acceptance": {
+        "bytes": 4593982899,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 390,
+        "manifest_sha256": "f0d003eb662572e71e376432878285da39f467b56a7be7a91844ef8b5c414935",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T18:39:00.925812+00:00"
+      },
+      "bytes": 4593982899,
+      "files": 372
+    },
+    "406": {
+      "acceptance": {
+        "bytes": 4231170560,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 406,
+        "manifest_sha256": "7ab96b75b16213f5e6be2be82e08ce7d236ac1d083dde029a44953d863c4f449",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T18:45:49.460012+00:00"
+      },
+      "bytes": 4231170560,
+      "files": 372
+    },
+    "411": {
+      "acceptance": {
+        "bytes": 4249389425,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 411,
+        "manifest_sha256": "3efbd7efde5741f831942e5c838e5050e2fa35123e7e140930de748eb0678904",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T18:52:28.358163+00:00"
+      },
+      "bytes": 4249389425,
+      "files": 372
+    },
+    "436": {
+      "acceptance": {
+        "bytes": 4449200178,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 436,
+        "manifest_sha256": "48924e575ff5195338ead93011ac9f2f2867fac7c474581dfacea3b41273d718",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T19:15:14.893625+00:00"
+      },
+      "bytes": 4449200178,
+      "files": 372
+    },
+    "480": {
+      "acceptance": {
+        "bytes": 4268857937,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 480,
+        "manifest_sha256": "62772765ecfebcf7e6a625881d29ee0cd533486c54a3bec4fae331118be0d726",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T19:22:49.190978+00:00"
+      },
+      "bytes": 4268857937,
+      "files": 372
+    },
+    "484": {
+      "acceptance": {
+        "bytes": 4370972469,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 484,
+        "manifest_sha256": "75ccc574437036d22dbe4219676ecff674b4e40c4c72426e8b79617e1c7466f0",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T19:29:31.671984+00:00"
+      },
+      "bytes": 4370972469,
+      "files": 372
+    },
+    "492": {
+      "acceptance": {
+        "bytes": 4565256573,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 492,
+        "manifest_sha256": "3ec465a62506ab12f71ea2c035bea704a8e80ca053dd9c30e2f2f8b09a74762c",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T19:36:51.270460+00:00"
+      },
+      "bytes": 4565256573,
+      "files": 372
+    },
+    "5": {
+      "acceptance": {
+        "bytes": 4565684600,
+        "cleanup_performed": false,
+        "files": 364,
+        "independent_destination_readback": true,
+        "index": 5,
+        "manifest_sha256": "68f483d64a3fa584125e40f47c0fc6857a0e4c92e390bcd01777cfb0345f5b29",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T14:18:25.300035+00:00"
+      },
+      "bytes": 4565684600,
+      "files": 364
+    },
+    "534": {
+      "acceptance": {
+        "bytes": 4393109890,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 534,
+        "manifest_sha256": "d3cb77149614e263848edb53259dd8b6b29b28d1ab0e5a06190fe4e0e69a5b52",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T19:54:04.396794+00:00"
+      },
+      "bytes": 4393109890,
+      "files": 372
+    },
+    "603": {
+      "acceptance": {
+        "bytes": 4268818397,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 603,
+        "manifest_sha256": "16c578ff660bf17eb6596387de82aec9a7c5e42102214298ff8fd87feb59b1c0",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T20:12:29.068457+00:00"
+      },
+      "bytes": 4268818397,
+      "files": 372
+    },
+    "605": {
+      "acceptance": {
+        "bytes": 5011402458,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 605,
+        "manifest_sha256": "dfa8e62eae9e6e723c4306a535c2baa81df23f0f55f7d7c0947dbde0310ab0ea",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T20:19:09.766065+00:00"
+      },
+      "bytes": 5011402458,
+      "files": 372
+    },
+    "606": {
+      "acceptance": {
+        "bytes": 4245887905,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 606,
+        "manifest_sha256": "fd91fc424e234a5722a42049c9e3852baee5fce5670dbb2a4409909bb5ef8533",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T21:03:30.812029+00:00"
+      },
+      "bytes": 4245887905,
+      "files": 372
+    },
+    "614": {
+      "acceptance": {
+        "bytes": 4789084975,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 614,
+        "manifest_sha256": "533f61a80af9293386bde796bb238010e2e643bb18a44e47da231d47be311d71",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T21:55:58.829351+00:00"
+      },
+      "bytes": 4789084975,
+      "files": 372
+    },
+    "615": {
+      "acceptance": {
+        "bytes": 4854939362,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 615,
+        "manifest_sha256": "64f5cb2a171d37eb39a034d1052ba9d8527150577173822ca280b8739df6d9e0",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T22:48:07.786111+00:00"
+      },
+      "bytes": 4854939362,
+      "files": 372
+    },
+    "627": {
+      "acceptance": {
+        "bytes": 4562457229,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 627,
+        "manifest_sha256": "dca1e4c6d8ab3ef8198250703b32d39e0533be9d9975a11635cc96482e5de8dd",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-14T00:10:55.513165+00:00"
+      },
+      "bytes": 4562457229,
+      "files": 372
+    },
+    "702": {
+      "acceptance": {
+        "bytes": 4233679275,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 702,
+        "manifest_sha256": "303e928e8a58f2b11576b6fff526622b09f4a8fa404c3d6712fcbd559e0de2cc",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-14T02:39:46.324142+00:00"
+      },
+      "bytes": 4233679275,
+      "files": 372
+    },
+    "736": {
+      "acceptance": {
+        "bytes": 5495154088,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 736,
+        "manifest_sha256": "bb27041fc48e7c31c104a3944fff58bb981e775765dc6356af18e9edf32e08d1",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-14T04:22:21.314382+00:00"
+      },
+      "bytes": 5495154088,
+      "files": 372
+    },
+    "739": {
+      "acceptance": {
+        "bytes": 4914725659,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 739,
+        "manifest_sha256": "636590c71196fda83aba84649680ae334fabfb63ed731f8e49333ec516c9106e",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-14T05:13:52.690397+00:00"
+      },
+      "bytes": 4914725659,
+      "files": 372
+    },
+    "746": {
+      "acceptance": {
+        "bytes": 4274845335,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 746,
+        "manifest_sha256": "66c855ca9a941edf41f4f84be891531c819769362074f3e0c889074505b06df4",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-14T07:15:30.720601+00:00"
+      },
+      "bytes": 4274845335,
+      "files": 372
+    },
+    "766": {
+      "acceptance": {
+        "bytes": 4439850499,
+        "cleanup_performed": false,
+        "files": 372,
+        "independent_destination_readback": true,
+        "index": 766,
+        "manifest_sha256": "663f041b2dcb66413f933af10d2aca0bf3b6d0df8eb39b5cf8074456480bee87",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-14T07:49:02.729163+00:00"
+      },
+      "bytes": 4439850499,
+      "files": 372
+    },
+    "88": {
+      "acceptance": {
+        "bytes": 4504338422,
+        "cleanup_performed": false,
+        "files": 364,
+        "independent_destination_readback": true,
+        "index": 88,
+        "manifest_sha256": "8f850afc9adaeaaf6a9940ff9e9900fce1901db8de73be9ecb67ae05924f58b4",
+        "source_verified": true,
+        "status": "verified",
+        "utc": "2026-12-13T15:00:28.017680+00:00"
+      },
+      "bytes": 4504338422,
+      "files": 364
+    }
+  },
+  "owner": {
+    "argv": [
+      "/mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D/_provenance/batch70-65255216-t_07c283e2/campaign-direct-v1/campaign_backup.py",
+      "worker"
+    ],
+    "pid": 3244935,
+    "started_utc": "2026-12-13T14:07:57.392214+00:00"
+  },
+  "total_bytes": 172522510083,
+  "total_files": 14092,
+  "utc": 1797244612.9113498
+}

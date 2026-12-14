@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/workspace/layerpano3d-a6000/venv/bin/python",
+    "-u",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-bc66-v1/runtime/scripts/a6000/native_compact.py",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216",
+    "352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-bc66-v1/plan.json"
+  ],
+  "exit_path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-driver-exit-352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c.json",
+  "identity": "352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c",
+  "launch_path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-bc66-v1/launch.json",
+  "observer": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-bc66-v1/runtime/scripts/a6000/observe_fault.py",
+  "pid": 106935,
+  "plan": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-bc66-v1/plan.json",
+  "predecessor_exit": 75,
+  "predecessor_pid": 102947,
+  "process_prefix": "/workspace/layerpano3d-a6000/venv/bin/python -u /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-bc66-v1/runtime/scripts/a6000/native_compact.py /workspace/outputs/layerpano3d-vvt-batch70-65255216 352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-bc66-v1/plan.json ",
+  "runtime_commit": "70654f9994c06d0cece3c25222ecf1784aae58d5",
+  "utc": "2026-12-14T01:32:58.850923+00:00"
+}

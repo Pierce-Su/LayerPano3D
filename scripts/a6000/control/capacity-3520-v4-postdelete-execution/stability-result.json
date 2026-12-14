@@ -1,0 +1,19 @@
+{
+  "expires": 1797254468.2901142,
+  "source_finished": 1797252218.3310406,
+  "stability": {
+    "fields": [
+      "st_dev",
+      "st_ino",
+      "st_size",
+      "st_mtime_ns",
+      "st_ctime_ns"
+    ],
+    "files": 14092,
+    "finished": 1797252239.9933126,
+    "payload_sha256": "58a67befe1ebdfedca94e71f19a06eaefa717d28dadb060d2c1c02c0d8334fb3",
+    "started": 1797252226.8041763
+  },
+  "status": "ACTUAL_ALL38_STAT_OBTAINED_NEEDS_SOURCE_VALIDATION",
+  "utc": 1797252241.2437098
+}

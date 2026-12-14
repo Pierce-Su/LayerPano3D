@@ -1,0 +1,131 @@
+{
+  "utc": 1797252652.197943,
+  "files": {
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/state.json": {
+      "campaign_total": 68,
+      "completed": [
+        3,
+        5,
+        14,
+        30,
+        37,
+        88,
+        100,
+        106,
+        114,
+        160,
+        168,
+        177,
+        194,
+        200,
+        215,
+        216,
+        220,
+        251,
+        264,
+        299,
+        304,
+        312,
+        338,
+        340,
+        356,
+        381,
+        390,
+        406,
+        411,
+        434,
+        436,
+        480,
+        484,
+        492,
+        507,
+        532,
+        534,
+        541,
+        587,
+        603,
+        605,
+        606,
+        614,
+        615,
+        627,
+        647,
+        702,
+        717,
+        736,
+        739,
+        741,
+        746,
+        766,
+        800,
+        819,
+        831
+      ],
+      "failed": [
+        {
+          "index": 568,
+          "reason": "method_failed/no_retained_foreground"
+        }
+      ],
+      "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+      "index": 833,
+      "parent_identity": "851fbadb27c678bed962fd91fbaca6e6bc24ea3694762e8f20a18f3899be5a48",
+      "pending": [
+        833,
+        841,
+        876,
+        893,
+        920,
+        922,
+        926,
+        930,
+        940,
+        950,
+        953
+      ],
+      "pid": 135203,
+      "stage": "traindata",
+      "started_utc": "2026-12-14T12:50:44.404223+00:00",
+      "status": "running",
+      "storage_schema": "stage-owned/v1",
+      "updated_utc": "2026-12-14T12:50:51.332243+00:00"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-driver-exit-def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd.json": null,
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/launch-intent.json": {
+      "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+      "utc": "2026-12-14T12:49:41.280414+00:00",
+      "budget": {
+        "free_bytes": 144021311488,
+        "copy_bytes": 0,
+        "growth_bytes": 12884901888,
+        "reserve_bytes": 10000000000,
+        "utc": "2026-12-14T12:49:41.280115+00:00"
+      },
+      "ledger": {
+        "ledger_sha": "33c8d11bff487df4a0da0791f2a4eb4c7576d5efc36953c8d0c3b78f0d1851ea",
+        "files": 7074,
+        "bytes": 124106941107,
+        "cleanup": "ALREADY_EXECUTED"
+      },
+      "argv": [
+        "/workspace/layerpano3d-a6000/venv/bin/python",
+        "-u",
+        "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/native_compact.py",
+        "/workspace/outputs/layerpano3d-vvt-batch70-65255216",
+        "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+        "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json"
+      ]
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/boundary-launch-f66514fd9bb2e4c87f510a84d343622309ed322dfdc1d26d09874344839858c3.json": {
+      "consumed": 1797252590.0429344,
+      "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+      "launch_id": "f66514fd9bb2e4c87f510a84d343622309ed322dfdc1d26d09874344839858c3",
+      "nonce": "01843c952042d6e3339a6e458435cf1b04e84251b31a4e91f3159ca3a8cacc29",
+      "predecessor": "352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c"
+    }
+  },
+  "pid": 135203,
+  "argv": "/workspace/layerpano3d-a6000/venv/bin/python -u /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/native_compact.py /workspace/outputs/layerpano3d-vvt-batch70-65255216 def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json ",
+  "driver_log": "",
+  "gpu": ""
+}

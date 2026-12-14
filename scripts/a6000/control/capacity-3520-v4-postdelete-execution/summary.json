@@ -1,0 +1,286 @@
+{
+  "campaign_complete": false,
+  "cleanup": {
+    "cleanup_result_forged": false,
+    "ledger": {
+      "bytes": 124106941107,
+      "cleanup": "ALREADY_EXECUTED",
+      "files": 7074,
+      "ledger_sha": "33c8d11bff487df4a0da0791f2a4eb4c7576d5efc36953c8d0c3b78f0d1851ea"
+    },
+    "new_deleted_files": 0,
+    "replayed": false,
+    "status": "ALREADY_EXECUTED_IN_RUN628"
+  },
+  "derived_proof": {
+    "expires": 1797254468.2901142,
+    "fresh_source_finished": 1797252218.3310406,
+    "installed_snapshot_sha256": "a3bae6d267721e544773b45858a75428a072c279055df01c489520af715e0c79",
+    "issued": 1797247268.2901142,
+    "late_actual_all_file_stat": {
+      "fields": [
+        "st_dev",
+        "st_ino",
+        "st_size",
+        "st_mtime_ns",
+        "st_ctime_ns"
+      ],
+      "files": 14092,
+      "finished": 1797252239.9933126,
+      "payload_sha256": "58a67befe1ebdfedca94e71f19a06eaefa717d28dadb060d2c1c02c0d8334fb3",
+      "started": 1797252226.8041763
+    },
+    "new_fullhash_performed": false,
+    "parent_snapshot_sha256": "d955f98612ddf010e0d565f3e9196f4a80abe61d7a0e86a81e4d75e82296ffd5",
+    "timestamp_renewed": false
+  },
+  "execution_owner": "developer",
+  "launch": {
+    "argv": [
+      "/workspace/layerpano3d-a6000/venv/bin/python",
+      "-u",
+      "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/native_compact.py",
+      "/workspace/outputs/layerpano3d-vvt-batch70-65255216",
+      "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+      "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json"
+    ],
+    "exit_path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-driver-exit-def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd.json",
+    "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+    "pid": 135203,
+    "plan": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json",
+    "predecessor_exit": 75,
+    "predecessor_pid": 106935,
+    "process_prefix": "/workspace/layerpano3d-a6000/venv/bin/python -u /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/native_compact.py /workspace/outputs/layerpano3d-vvt-batch70-65255216 def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json ",
+    "utc": "2026-12-14T12:49:41.303190+00:00"
+  },
+  "local_observation_limitations": [
+    "Initial observer during preflight rejected historical state identity; raw observation confirmed advancing original launched PID, never replayed.",
+    "Second local observer serialization had duplicate log_tail keyword; corrected observer only, no remote runtime or workload change.",
+    "Initial white audit local filename collided with earlier run631 file after remote read-only audit; run636-exclusive evidence saved."
+  ],
+  "logical_exports": 15617,
+  "observation": {
+    "accounting": {
+      "all_success": false,
+      "completed": 56,
+      "failed": [
+        {
+          "index": 568,
+          "reason": "method_failed/no_retained_foreground"
+        }
+      ],
+      "pending": 11,
+      "predecessor": "352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c",
+      "total": 68
+    },
+    "active": [
+      {
+        "exit": null,
+        "job": {
+          "argv": [
+            "/workspace/layerpano3d-a6000/venv/bin/python",
+            "run_layerpano.py",
+            "--input_dir",
+            "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/stage_6_traindata/payload",
+            "--save_dir",
+            "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/payload"
+          ],
+          "cwd": "/workspace/LayerPano3D",
+          "pid": 135420,
+          "started_monotonic": 931580.120926728,
+          "started_utc": "2026-12-14T12:50:55.171942+00:00"
+        },
+        "log_bytes": 224036,
+        "log_tail": "<00:32, 44640.19it/s]\n 47%|\u2588\u2588\u2588\u2588\u258b     | 1273881/2704141 [00:33<00:32, 44617.70it/s]\n 47%|\u2588\u2588\u2588\u2588\u258b     | 1278352/2704141 [00:33<00:31, 44644.61it/s]\n 47%|\u2588\u2588\u2588\u2588\u258b     | 1282817/2704141 [00:34<00:31, 44567.90it/s]\n 48%|\u2588\u2588\u2588\u2588\u258a     | 1287274/2704141 [00:34<00:31, 44539.89it/s]\n 48%|\u2588\u2588\u2588\u2588\u258a     | 1291729/2704141 [00:34<00:31, 44497.11it/s]\n 48%|\u2588\u2588\u2588\u2588\u258a     | 1296179/2704141 [00:34<00:31, 44423.99it/s]\n 48%|\u2588\u2588\u2588\u2588\u258a     | 1300637/2704141 [00:34<00:31, 44470.38it/s]\n 48%|\u2588\u2588\u2588\u2588\u258a     | 1305115/2704141 [00:34<00:31, 44560.41it/s]\n 48%|\u2588\u2588\u2588\u2588\u258a     | 1309595/2704141 [00:34<00:31, 44630.14it/s]\n 49%|\u2588\u2588\u2588\u2588\u258a     | 1314095/2704141 [00:34<00:31, 44739.35it/s]\n 49%|\u2588\u2588\u2588\u2588\u2589     | 1318597/2704141 [00:34<00:30, 44821.87it/s]\n 49%|\u2588\u2588\u2588\u2588\u2589     | 1323080/2704141 [00:34<00:30, 44765.11it/s]\n 49%|\u2588\u2588\u2588\u2588\u2589     | 1327578/2704141 [00:35<00:30, 44828.97it/s]\n 49%|\u2588\u2588\u2588\u2588\u2589     | 1332064/2704141 [00:35<00:30, 44835.78it/s]\n 49%|\u2588\u2588\u2588\u2588\u2589     | 1336579/2704141 [00:35<00:30, 44928.90it/s]\n 50%|\u2588\u2588\u2588\u2588\u2589     | 1341072/2704141 [00:35<00:30, 44886.34it/s]\n 50%|\u2588\u2588\u2588\u2588\u2589     | 1345582/2704141 [00:35<00:30, 44947.72it/s]\n 50%|\u2588\u2588\u2588\u2588\u2589     | 1350077/2704141 [00:35<00:30, 44903.74it/s]\n 50%|\u2588\u2588\u2588\u2588\u2588     | 1354577/2704141 [00:35<00:30, 44931.83it/s]\n 50%|\u2588\u2588\u2588\u2588\u2588     | 1359071/2704141 [00:35<00:29, 44880.63it/s]\n 50%|\u2588\u2588\u2588\u2588\u2588     | 1363566/2704141 [00:35<00:29, 44899.76it/s]\n 51%|\u2588\u2588\u2588\u2588\u2588     | 1368080/2704141 [00:35<00:29, 44969.29it/s]\n 51%|\u2588\u2588\u2588\u2588\u2588     | 1372577/2704141 [00:36<00:29, 44821.84it/s]\n 51%|\u2588\u2588\u2588\u2588\u2588     | 1377060/2704141 [00:36<00:29, 44802.34it/s]\n 51%|\u2588\u2588\u2588\u2588\u2588     | 1381541/2704141 [00:36<00:29, 44770.21it/s]\n 51%|\u2588\u2588\u2588\u2588\u2588\u258f    | 1386057/2704141 [00:36<00:29, 44884.95it/s]\n 51%|\u2588\u2588\u2588\u2588\u2588\u258f    | 1390546/2704141 [00:36<00:29, 44821.18it/s]\n 52%|\u2588\u2588\u2588\u2588\u2588\u258f    | 1395029/2704141 [00:36<00:29, 44642.08it/s]\n 52%|\u2588\u2588\u2588\u2588\u2588\u258f    | 1399521/2704141 [00:36<00:29, 44722.47it/s]\n 52%|\u2588\u2588\u2588\u2588\u2588\u258f    | 1403994/2704141 [00:36<00:29, 44719.76it/s]\n 52%|\u2588\u2588\u2588\u2588\u2588\u258f    | 1408484/2704141 [00:36<00:28, 44772.06it/s]\n 52%|\u2588\u2588\u2588\u2588\u2588\u258f    | 1412962/2704141 [00:36<00:28, 44653.56it/s]\n 52%|\u2588\u2588\u2588\u2588\u2588\u258f    | 1417428/2704141 [00:37<00:28, 44651.55it/s]\n 53%|\u2588\u2588\u2588\u2588\u2588\u258e    | 1421933/2704141 [00:37<00:28, 44769.53it/s]\n 53%|\u2588\u2588\u2588\u2588\u2588\u258e    | 1426411/2704141 [00:37<00:28, 44760.47it/s]\n 53%|\u2588\u2588\u2588\u2588\u2588\u258e    | 1430896/2704141 [00:37<00:28, 44786.16it/s]\n 53%|\u2588\u2588\u2588\u2588\u2588\u258e    | 1435378/2704141 [00:37<00:28, 44793.98it/s]\n 53%|\u2588\u2588\u2588\u2588\u2588\u258e    | 1439864/2704141 [00:37<00:28, 44810.74it/s]\n 53%|\u2588\u2588\u2588\u2588\u2588\u258e    | 1444346/2704141 [00:37<00:28, 44763.74it/s]",
+        "path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83",
+        "process": {
+          "argv": "/workspace/layerpano3d-a6000/native/bin/time -v -o /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/time.txt /workspace/layerpano3d-a6000/venv/bin/python run_layerpano.py --input_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/stage_6_traindata/payload --save_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/payload ",
+          "pid": 135420,
+          "stat": "135420 (time) S 135203 135203 135203 0 -1 4194560 62 0 0 0 0 0 0 0 20 0 1 0 93158013 2760704 262 18446744073709551615 101488427626496 101488427632125 140731739072832 0 0 0 0 6 0 1 0 0 17 10 0 0 0 0 0 101488427645904 101488427647296 101489081659392 140731739076354 140731739076909 140731739076909 140731739082699 0\n"
+        },
+        "scene": "index_0833",
+        "warning": null
+      }
+    ],
+    "driver": {
+      "argv": "/workspace/layerpano3d-a6000/venv/bin/python -u /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/native_compact.py /workspace/outputs/layerpano3d-vvt-batch70-65255216 def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json ",
+      "pid": 135203,
+      "stat": "135203 (python) S 1 135203 135203 0 -1 4194560 585373 45259 0 1 5618 997 662 186 20 0 1 0 93150625 83824640 17632 18446744073709551615 97460797960192 97460807955769 140731324612304 0 0 0 0 16781312 2 1 0 0 17 42 0 0 0 0 0 97460841771008 97460841824688 97461292404736 140731324614606 140731324614997 140731324614997 140731324620747 0\n"
+    },
+    "driver_log": "",
+    "exit": null,
+    "free_bytes": 143350345728,
+    "gpu": "5288 MiB, 0 %\n",
+    "ledger": {
+      "bytes": 124106941107,
+      "cleanup": "ALREADY_EXECUTED",
+      "files": 7074,
+      "ledger_sha": "33c8d11bff487df4a0da0791f2a4eb4c7576d5efc36953c8d0c3b78f0d1851ea"
+    },
+    "models": [
+      {
+        "argv": "/workspace/layerpano3d-a6000/native/bin/time -v -o /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/time.txt /workspace/layerpano3d-a6000/venv/bin/python run_layerpano.py --input_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/stage_6_traindata/payload --save_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/payload ",
+        "pid": 135420
+      },
+      {
+        "argv": "/workspace/layerpano3d-a6000/venv/bin/python run_layerpano.py --input_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/stage_6_traindata/payload --save_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/payload ",
+        "pid": 135421
+      }
+    ],
+    "oneshot": {
+      "consumed": 1797252590.0429344,
+      "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+      "launch_id": "f66514fd9bb2e4c87f510a84d343622309ed322dfdc1d26d09874344839858c3",
+      "nonce": "01843c952042d6e3339a6e458435cf1b04e84251b31a4e91f3159ca3a8cacc29",
+      "predecessor": "352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c"
+    },
+    "snapshot_sha": "a3bae6d267721e544773b45858a75428a072c279055df01c489520af715e0c79",
+    "source_sha": "dfac829bd3976cf923e6c7391d2aede5756ccb0f2ef048eea3ff8cd4cd5b6368",
+    "state": {
+      "campaign_total": 68,
+      "completed": [
+        3,
+        5,
+        14,
+        30,
+        37,
+        88,
+        100,
+        106,
+        114,
+        160,
+        168,
+        177,
+        194,
+        200,
+        215,
+        216,
+        220,
+        251,
+        264,
+        299,
+        304,
+        312,
+        338,
+        340,
+        356,
+        381,
+        390,
+        406,
+        411,
+        434,
+        436,
+        480,
+        484,
+        492,
+        507,
+        532,
+        534,
+        541,
+        587,
+        603,
+        605,
+        606,
+        614,
+        615,
+        627,
+        647,
+        702,
+        717,
+        736,
+        739,
+        741,
+        746,
+        766,
+        800,
+        819,
+        831
+      ],
+      "failed": [
+        {
+          "index": 568,
+          "reason": "method_failed/no_retained_foreground"
+        }
+      ],
+      "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+      "index": 833,
+      "parent_identity": "851fbadb27c678bed962fd91fbaca6e6bc24ea3694762e8f20a18f3899be5a48",
+      "pending": [
+        833,
+        841,
+        876,
+        893,
+        920,
+        922,
+        926,
+        930,
+        940,
+        950,
+        953
+      ],
+      "pid": 135203,
+      "stage": "gs",
+      "started_utc": "2026-12-14T12:50:44.404223+00:00",
+      "status": "running",
+      "storage_schema": "stage-owned/v1",
+      "updated_utc": "2026-12-14T12:50:53.977429+00:00"
+    },
+    "utc": "2026-12-14T12:55:35.654084+00:00"
+  },
+  "pins": 38,
+  "plan_identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+  "prefix0833": [
+    "panodepth",
+    "autolayering",
+    "layerdata",
+    "sr",
+    "traindata"
+  ],
+  "retained_controls": 2862,
+  "retained_events": 108,
+  "runtime_commit": "88ac4e2ce9f9fa87d97c525cc0ad659ff46af944",
+  "safety": {
+    "failed0568_preserved": true,
+    "keys_unchanged": true,
+    "max_successes": 67,
+    "native_unchanged": true,
+    "pins_unchanged": true,
+    "retries": 0,
+    "signals": 0,
+    "white_original_pid": 3244935
+  },
+  "status": "GENUINE_ONE_0833_GS_SUCCESSOR_RUNNING",
+  "task": "t_07c283e2",
+  "tests_unique_passed": 192,
+  "watcher": {
+    "binding_readback": {
+      "argv": [
+        "/workspace/layerpano3d-a6000/venv/bin/python",
+        "-u",
+        "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/native_compact.py",
+        "/workspace/outputs/layerpano3d-vvt-batch70-65255216",
+        "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+        "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json"
+      ],
+      "exit_path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-driver-exit-def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd.json",
+      "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+      "launch_path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/launch.json",
+      "observer": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/observe_fault.py",
+      "pid": 135203,
+      "plan": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json",
+      "predecessor_exit": 75,
+      "predecessor_pid": 106935,
+      "process_prefix": "/workspace/layerpano3d-a6000/venv/bin/python -u /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/native_compact.py /workspace/outputs/layerpano3d-vvt-batch70-65255216 def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json ",
+      "runtime_commit": "88ac4e2ce9f9fa87d97c525cc0ad659ff46af944",
+      "utc": "2026-12-14T12:49:41.303190+00:00"
+    },
+    "deliver": "bot-chat:project-manager",
+    "enabled": true,
+    "job_id": "d7bb140d46e5",
+    "new_watcher_created": false,
+    "no_agent": true,
+    "production_entrypoint_exit": 0,
+    "production_stdout_bytes": 0,
+    "schedule": "every 5m"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "utc": "2026-12-14T12:52:16.440879+00:00",
+  "state": {
+    "campaign_total": 68,
+    "completed": [
+      3,
+      5,
+      14,
+      30,
+      37,
+      88,
+      100,
+      106,
+      114,
+      160,
+      168,
+      177,
+      194,
+      200,
+      215,
+      216,
+      220,
+      251,
+      264,
+      299,
+      304,
+      312,
+      338,
+      340,
+      356,
+      381,
+      390,
+      406,
+      411,
+      434,
+      436,
+      480,
+      484,
+      492,
+      507,
+      532,
+      534,
+      541,
+      587,
+      603,
+      605,
+      606,
+      614,
+      615,
+      627,
+      647,
+      702,
+      717,
+      736,
+      739,
+      741,
+      746,
+      766,
+      800,
+      819,
+      831
+    ],
+    "failed": [
+      {
+        "index": 568,
+        "reason": "method_failed/no_retained_foreground"
+      }
+    ],
+    "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+    "index": 833,
+    "parent_identity": "851fbadb27c678bed962fd91fbaca6e6bc24ea3694762e8f20a18f3899be5a48",
+    "pending": [
+      833,
+      841,
+      876,
+      893,
+      920,
+      922,
+      926,
+      930,
+      940,
+      950,
+      953
+    ],
+    "pid": 135203,
+    "stage": "gs",
+    "started_utc": "2026-12-14T12:50:44.404223+00:00",
+    "status": "running",
+    "storage_schema": "stage-owned/v1",
+    "updated_utc": "2026-12-14T12:50:53.977429+00:00"
+  },
+  "driver": {
+    "pid": 135203,
+    "argv": "/workspace/layerpano3d-a6000/venv/bin/python -u /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/native_compact.py /workspace/outputs/layerpano3d-vvt-batch70-65255216 def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd /workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json ",
+    "stat": "135203 (python) S 1 135203 135203 0 -1 4194560 585373 45259 0 1 5605 988 662 186 20 0 1 0 93150625 83824640 17632 18446744073709551615 97460797960192 97460807955769 140731324612304 0 0 0 0 16781312 2 1 0 0 17 43 0 0 0 0 0 97460841771008 97460841824688 97461292404736 140731324614606 140731324614997 140731324614997 140731324620747 0\n"
+  },
+  "exit": null,
+  "accounting": {
+    "total": 68,
+    "completed": 56,
+    "failed": [
+      {
+        "index": 568,
+        "reason": "method_failed/no_retained_foreground"
+      }
+    ],
+    "pending": 11,
+    "all_success": false,
+    "predecessor": "352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c"
+  },
+  "free_bytes": 144021172224,
+  "gpu": "4534 MiB, 99 %\n",
+  "active": [
+    {
+      "path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83",
+      "job": {
+        "argv": [
+          "/workspace/layerpano3d-a6000/venv/bin/python",
+          "run_layerpano.py",
+          "--input_dir",
+          "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/stage_6_traindata/payload",
+          "--save_dir",
+          "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/payload"
+        ],
+        "cwd": "/workspace/LayerPano3D",
+        "pid": 135420,
+        "started_monotonic": 931580.120926728,
+        "started_utc": "2026-12-14T12:50:55.171942+00:00"
+      },
+      "process": {
+        "pid": 135420,
+        "argv": "/workspace/layerpano3d-a6000/native/bin/time -v -o /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/time.txt /workspace/layerpano3d-a6000/venv/bin/python run_layerpano.py --input_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/stage_6_traindata/payload --save_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/payload ",
+        "stat": "135420 (time) S 135203 135203 135203 0 -1 4194560 62 0 0 0 0 0 0 0 20 0 1 0 93158013 2760704 262 18446744073709551615 101488427626496 101488427632125 140731739072832 0 0 0 0 6 0 1 0 0 17 10 0 0 0 0 0 101488427645904 101488427647296 101489081659392 140731739076354 140731739076909 140731739076909 140731739082699 0\n"
+      },
+      "log_tail": "       | 322/3001 [00:15<02:11, 20.34it/s]\u001b[A\n\n 11%|\u2588         | 325/3001 [00:15<02:11, 20.37it/s]\u001b[A\n\n 11%|\u2588         | 328/3001 [00:16<02:13, 19.99it/s]\u001b[A\nTraining progress:  11%|\u2588         | 320/3001 [00:16<02:11, 20.33it/s, Loss=0.02157, Points=2454004]\nTraining progress:  11%|\u2588         | 330/3001 [00:16<02:12, 20.17it/s, Loss=0.02157, Points=2454004]\n\n 11%|\u2588         | 331/3001 [00:16<02:14, 19.83it/s]\u001b[A\n\n 11%|\u2588         | 334/3001 [00:16<02:13, 20.01it/s]\u001b[A\n\n 11%|\u2588         | 337/3001 [00:16<02:10, 20.39it/s]\u001b[A\nTraining progress:  11%|\u2588         | 330/3001 [00:16<02:12, 20.17it/s, Loss=0.01429, Points=2454004]\nTraining progress:  11%|\u2588\u258f        | 340/3001 [00:16<02:11, 20.23it/s, Loss=0.01429, Points=2454004]\n\n 11%|\u2588\u258f        | 340/3001 [00:16<02:11, 20.24it/s]\u001b[A\n\n 11%|\u2588\u258f        | 343/3001 [00:16<02:11, 20.22it/s]\u001b[A\n\n 12%|\u2588\u258f        | 346/3001 [00:17<02:11, 20.16it/s]\u001b[A\n\n 12%|\u2588\u258f        | 349/3001 [00:17<02:10, 20.38it/s]\u001b[A\nTraining progress:  11%|\u2588\u258f        | 340/3001 [00:17<02:11, 20.23it/s, Loss=0.01267, Points=2454004]\nTraining progress:  12%|\u2588\u258f        | 350/3001 [00:17<02:10, 20.29it/s, Loss=0.01267, Points=2454004]\n\n 12%|\u2588\u258f        | 352/3001 [00:17<02:10, 20.33it/s]\u001b[A\n\n 12%|\u2588\u258f        | 355/3001 [00:17<02:09, 20.49it/s]\u001b[A\n\n 12%|\u2588\u258f        | 358/3001 [00:17<02:08, 20.63it/s]\u001b[A\nTraining progress:  12%|\u2588\u258f        | 350/3001 [00:17<02:10, 20.29it/s, Loss=0.01656, Points=2454004]\nTraining progress:  12%|\u2588\u258f        | 360/3001 [00:17<02:09, 20.42it/s, Loss=0.01656, Points=2454004]\n\n 12%|\u2588\u258f        | 361/3001 [00:17<02:08, 20.57it/s]\u001b[A\n\n 12%|\u2588\u258f        | 364/3001 [00:17<02:08, 20.49it/s]\u001b[A\n\n 12%|\u2588\u258f        | 367/3001 [00:18<02:07, 20.62it/s]\u001b[A\nTraining progress:  12%|\u2588\u258f        | 360/3001 [00:18<02:09, 20.42it/s, Loss=0.01135, Points=2454004]\nTraining progress:  12%|\u2588\u258f        | 370/3001 [00:18<02:09, 20.38it/s, Loss=0.01135, Points=2454004]\n\n 12%|\u2588\u258f        | 370/3001 [00:18<02:08, 20.45it/s]\u001b[A\n\n 12%|\u2588\u258f        | 373/3001 [00:18<02:09, 20.25it/s]\u001b[A\n\n 13%|\u2588\u258e        | 376/3001 [00:18<02:08, 20.50it/s]\u001b[A\n\n 13%|\u2588\u258e        | 379/3001 [00:18<02:07, 20.62it/s]\u001b[A\nTraining progress:  12%|\u2588\u258f        | 370/3001 [00:18<02:09, 20.38it/s, Loss=0.00779, Points=2454004]\nTraining progress:  13%|\u2588\u258e        | 380/3001 [00:18<02:08, 20.44it/s, Loss=0.00779, Points=2454004]\n\n 13%|\u2588\u258e        | 382/3001 [00:18<02:06, 20.72it/s]\u001b[A\n\n 13%|\u2588\u258e        | 385/3001 [00:18<02:07, 20.51it/s]\u001b[A",
+      "warning": null,
+      "exit": null,
+      "scene": "index_0833",
+      "log_bytes": 56063
+    }
+  ],
+  "models": [
+    {
+      "pid": 135420,
+      "argv": "/workspace/layerpano3d-a6000/native/bin/time -v -o /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/time.txt /workspace/layerpano3d-a6000/venv/bin/python run_layerpano.py --input_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/stage_6_traindata/payload --save_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/payload "
+    },
+    {
+      "pid": 135421,
+      "argv": "/workspace/layerpano3d-a6000/venv/bin/python run_layerpano.py --input_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/stage_6_traindata/payload --save_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/payload "
+    }
+  ],
+  "ledger": {
+    "ledger_sha": "33c8d11bff487df4a0da0791f2a4eb4c7576d5efc36953c8d0c3b78f0d1851ea",
+    "files": 7074,
+    "bytes": 124106941107,
+    "cleanup": "ALREADY_EXECUTED"
+  },
+  "oneshot": {
+    "consumed": 1797252590.0429344,
+    "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+    "launch_id": "f66514fd9bb2e4c87f510a84d343622309ed322dfdc1d26d09874344839858c3",
+    "nonce": "01843c952042d6e3339a6e458435cf1b04e84251b31a4e91f3159ca3a8cacc29",
+    "predecessor": "352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c"
+  },
+  "snapshot_sha": "a3bae6d267721e544773b45858a75428a072c279055df01c489520af715e0c79",
+  "source_sha": "dfac829bd3976cf923e6c7391d2aede5756ccb0f2ef048eea3ff8cd4cd5b6368",
+  "driver_log": ""
+}

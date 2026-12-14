@@ -77,7 +77,52 @@ def original_fault(plan):
     return cap.read_archive(plan)['plan']
 
 
-def verify_controls(root, archive, current_archive=None):
+def verify_superseded_migration(scene, data, plan=None):
+    """Verify historical equivalence against local bytes or approved NAS exports.
+
+    Only the serial historical-pointer gate uses this interpretation. Migration
+    writers and local-byte consumers retain their original local-only checks.
+    """
+    import compact_storage as c
+    import offload_storage as off
+    if data.get('scene') != str(scene):
+        raise RuntimeError('Superseded migration scene changed')
+    if plan is None or not (scene / off.RECORD).exists():
+        return c.verify(scene, data)
+    rows = [row for row in plan['scenes'] if Path(row['scene']) == scene]
+    if len(rows) != 1:
+        raise RuntimeError('Superseded migration scene not in current plan')
+    config = plan.get('offload_remote')
+    if config is None:
+        raise RuntimeError('Superseded migration requires explicit NAS proof')
+    identity = b.digest(plan)
+    config = dict(config, plan_identity=identity,
+                  manifest_pins=list(plan.get('offload_manifests', {}).values()))
+    exports = off.verify_completed(scene, rows[0], plan, identity, n.STAGES, {}, config)
+    record, entries = off.load_record(scene)
+    backed = {str(Path(e['source']).relative_to(scene)): e for e in entries}
+    for e in data.get('preserved_extras', []):
+        off.checked(c.safe(scene, e['path']), e['size'], e['sha256'])
+    for stage, sha in data['receipts'].items():
+        if n.sha(c.safe(scene, stage + '/receipt.json')) != sha:
+            raise RuntimeError('Superseded migration receipt changed')
+    for e in data['entries']:
+        local = c.safe(scene, e['canonical'])
+        entry = backed.get(e['canonical'])
+        exported = exports.get(e['stage'] + '/' + e['logical'])
+        expected_uri = (record['namespace'] + '/' + entry['destination_relative']) if entry else None
+        if (not entry or entry['bytes'] != e['size'] or entry['sha256'] != e['sha256']
+                or not exported or exported['original_canonical'] != e['canonical']
+                or exported['size'] != e['size'] or exported['sha256'] != e['sha256']
+                or exported['manifest_sha256'] != record['manifest_sha256']
+                or exported['uri'] != expected_uri or e['uri'] != local.as_uri()):
+            raise RuntimeError('Superseded migration NAS equivalence changed')
+        if local.exists():
+            off.checked(local, e['size'], e['sha256'])
+    return True
+
+
+def verify_controls(root, archive, current_archive=None, plan=None):
     import compact_storage as c
     for rel, sha in archive['retained_controls'].items():
         path = c.safe(root, rel)
@@ -98,7 +143,7 @@ def verify_controls(root, archive, current_archive=None):
         migration = c.safe(scene, pointer['migration'])
         if n.sha(migration) != pointer['equivalence_sha256']:
             raise RuntimeError('Superseded storage pointer migration changed')
-        c.verify(scene, json.loads(migration.read_text()))
+        verify_superseded_migration(scene, json.loads(migration.read_text()), plan)
 
 
 def verify_retained(plan, archive):
@@ -113,7 +158,7 @@ def verify_retained(plan, archive):
     cursor = archive['plan']
     while True:
         item = cap.read_archive(cursor)
-        verify_controls(root, item, archive)
+        verify_controls(root, item, archive, plan)
         if cursor['capacity_continuation'].get('schema') != SCHEMA:
             break
         cursor = item['plan']

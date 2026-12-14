@@ -76,6 +76,11 @@ def validate(snapshot, expected, plan_identity, pins, now=None):
     """Expected launch context is supplied by the new immutable plan, not JSON."""
     request = snapshot['request']
     now = context(request, now)
+    if 'parent_proof' in expected:
+        import capacity_3520_derived as derived
+        derived.validate(snapshot, expected, now)
+    elif 'proof_lineage' in snapshot:
+        raise RuntimeError('Unpinned derived proof lineage')
     if (snapshot.get('protocol') != PROTOCOL or request['plan_identity'] != plan_identity
             or request.get('freshness_policy') != expected.get('freshness_policy')
             or request['nonce'] != expected['nonce'] or request['launch_id'] != expected['launch_id']

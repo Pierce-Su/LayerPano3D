@@ -1,0 +1,17 @@
+--- a/scripts/a6000/campaign_watchdog_runtime.py
++++ b/scripts/a6000/campaign_watchdog_runtime.py
+@@ -17 +17 @@
+-    alive='campaign_backup.py worker' in (data.get('owner_argv') or '')
++    alive=data.get('owner_matches_binding', 'campaign_backup.py worker' in (data.get('owner_argv') or ''))
+@@ -28 +28,7 @@
+-    result=subprocess.run(WHITE+['/usr/bin/python3 -c '+shlex.quote(pack(WHITE_CODE))],capture_output=True,text=True,timeout=90)
++    binding=ROOT/'campaign-successor-watch-binding.json'
++    if binding.exists():
++        config=json.loads(binding.read_text())
++        command=shlex.join(['/usr/bin/python3',config['observer'],config['plan'],config['binding']])
++    else:
++        command='/usr/bin/python3 -c '+shlex.quote(pack(WHITE_CODE))
++    result=subprocess.run(WHITE+[command],capture_output=True,text=True,timeout=90)
+@@ -48 +54 @@
+-        print('ACTION PM: new per-scene source/NAS sizeSHA + independent acceptance and cleanup-candidates available under campaign-direct-v1/scenes/index_NNNN. Queue auto-continues. Request exact verified SOURCE PAYLOAD cleanup review promptly; never delete unverified/current partial or source controls. Keep same campaign key until queue closure then revoke.')
++        print('ACTION PM: new per-scene source/NAS sizeSHA + independent acceptance available under campaign-direct-v1-successor0920-v1/scenes/index_NNNN (new receipts) or original campaign-direct-v1 (inherited59). Queue auto-continues. No cleanup permission is implied; request exact verified SOURCE PAYLOAD cleanup review separately, preserving controls/partials. Keep same campaign key until verified closure.')

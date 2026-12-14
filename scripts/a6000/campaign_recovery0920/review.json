@@ -1,0 +1,40 @@
+{
+  "approved_for_deployment": false,
+  "exact59_local_replay_epoch": 1797271035.5694716,
+  "fresh_white_gate": "NOT completed; TCP connect timeout255; MUST repeat before any GO/launch",
+  "plan_sha256": "df8eb67e8addae0a28435fbd86eb8af7df9e86cdafbfa3a3e6413dff7d082565",
+  "runtime_hashes": {
+    "direct_pull.py": "7b2d9724ce279dd53b4592a68e3d282bc54d5a6edf84556f099a506092383b1a",
+    "nas_stream.py": "d896b69c791719cb16f28a1dbe6bef7aaf21930aa03248f64e042f04e7cab09e",
+    "observe.py": "27fac7971c4402f682320d7e6e77c0b3f4373d332617827c1d473ebb9517838d",
+    "successor.py": "14d7f90ace6bbe6a0a905a2b5ffd38a3536dc9af0f105a4b0b9e71233cbb170e"
+  },
+  "source_protocol_pins": {
+    "epoch": 1797271035.2005665,
+    "files": {
+      "/workspace/outputs/layerpano3d-backup-campaign-t_07c283e2-v1/campaign_backup.pre-fault.py": {
+        "bytes": 9383,
+        "sha256": "e1b15c034395a28a177d759fe8102fe16e530fbcf3ce52003547dd6562cfcd5b"
+      },
+      "/workspace/outputs/layerpano3d-backup-campaign-t_07c283e2-v1/campaign_backup.py": {
+        "bytes": 639,
+        "sha256": "dfac829bd3976cf923e6c7391d2aede5756ccb0f2ef048eea3ff8cd4cd5b6368"
+      },
+      "/workspace/outputs/layerpano3d-backup-campaign-t_07c283e2-v1/nas_stream.py": {
+        "bytes": 5846,
+        "sha256": "d896b69c791719cb16f28a1dbe6bef7aaf21930aa03248f64e042f04e7cab09e"
+      },
+      "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/backup-config.json": {
+        "bytes": 442,
+        "sha256": "c95938757b8a28c6e8e77c410abf05a1dc30b10aad5639601b6283806658c070"
+      },
+      "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/backup_capacity_source.py": {
+        "bytes": 1118,
+        "sha256": "80241d5029ee88944c96a803e6a727e77e626fcf58139d9c80212165440e2c80"
+      }
+    }
+  },
+  "tests": "39 CPU unittest cases PASS; actual pinned driver + supervisor-death lock integration",
+  "watchdog_original_sha256": "2d34d1a94003c4da93c49eede8696ad95b4b0fa383c51cb7a73946041340045c",
+  "watchdog_patch_sha256": "602dccd71073c52fc53f5e548fee2d22bbb7f03f94625d23d0c10f404f6772f0"
+}

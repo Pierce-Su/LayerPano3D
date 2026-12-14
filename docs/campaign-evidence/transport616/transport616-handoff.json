@@ -1,0 +1,68 @@
+{
+  "task_id": "t_07c283e2",
+  "campaign_complete": false,
+  "kind": "read-only transport recovery",
+  "identity": "352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c",
+  "driver_pid": 106935,
+  "driver_exit": null,
+  "state": "running",
+  "index": 736,
+  "stage": "gs",
+  "completed": 48,
+  "method_failed": [
+    568
+  ],
+  "pending": 19,
+  "maximum_successes": 67,
+  "free_bytes": 51502989312,
+  "last_observation_epoch": 1797220898.9276822,
+  "model_pid": 113866,
+  "model_argv": "/workspace/layerpano3d-a6000/venv/bin/python run_layerpano.py --input_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0736/stage_6_traindata/payload --save_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0736/.stage_7_gs.partial-c1898c995b394fa6992dd0a3d897f066/payload ",
+  "gpu_compute": "113866, /workspace/layerpano3d-a6000/venv/bin/python, 10030 MiB\n",
+  "log_progress": [
+    {
+      "path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0736/.stage_7_gs.partial-c1898c995b394fa6992dd0a3d897f066/stdout.log",
+      "first_bytes": 424168,
+      "last_bytes": 448603,
+      "growth_bytes": 24435,
+      "first_mtime": 1797220868.0795257,
+      "last_mtime": 1797220898.831666
+    }
+  ],
+  "backup_pid": 3244935,
+  "backup_exit": null,
+  "backup_state": "waiting-completed-scene",
+  "backup_campaign_verified": 47,
+  "backup_prior_verified": [
+    3
+  ],
+  "real_original_credential_catalog_mixed0647": "PASS",
+  "frozen0005_manifest_sha256": "68f483d64a3fa584125e40f47c0fc6857a0e4c92e390bcd01777cfb0345f5b29",
+  "monitor_prior_fault": {
+    "utc": "20261214T035738Z",
+    "category": "transport-exit",
+    "returncode": 255,
+    "workload_outcome": "unknown",
+    "target_instance": 65255216,
+    "current_driver": 106935,
+    "retired_driver": 32349
+  },
+  "diagnosis": "Prior255 transport failure no longer reproduces. Exact existing watchdog entrypoint exit0 and source/white reads pass; original underlying transport cause not captured/unknown. Not a pipeline failure.",
+  "watchdog": {
+    "job_id": "d7bb140d46e5",
+    "schedule": "every5m",
+    "enabled": true,
+    "deliver": "bot-chat:project-manager",
+    "no_agent": true,
+    "entrypoint_exit": 0,
+    "gateway_active": true,
+    "new_jobs": 0
+  },
+  "remote_runtime_changes": 0,
+  "new_launches": 0,
+  "restarts": 0,
+  "signals": 0,
+  "deletions": 0,
+  "additional_cleanup": "HOLD",
+  "wake": "PM unblocks SAME Developer on106935 natural capacity75/fault/exhaustion/lostowner or3244935 terminal/stall/observation failure. Never replay previous launches or consumed snapshots."
+}

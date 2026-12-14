@@ -77,12 +77,28 @@ def original_fault(plan):
     return cap.read_archive(plan)['plan']
 
 
-def verify_controls(root, archive):
+def verify_controls(root, archive, current_archive=None):
+    import compact_storage as c
     for rel, sha in archive['retained_controls'].items():
-        # c.safe rejects traversal/symlink ancestors, including a changed scene.
-        import compact_storage as c
-        if n.sha(c.safe(root, rel)) != sha:
-            raise RuntimeError('Serial capacity retained control changed')
+        path = c.safe(root, rel)
+        if n.sha(path) == sha:
+            continue
+        # c.migrate legitimately advances this derived pointer after each new
+        # stage. Only a once-pending scene may supersede it, and ONLY with the
+        # exact new pointer pinned by the current boundary archive. All original
+        # migration records/receipts/artifacts remain independently SHA-pinned.
+        allowed = {str(Path(row['scene']).relative_to(root)/'storage-index.json')
+                   for row in archive['plan']['scenes']
+                   if row['index'] in archive['state']['pending']}
+        new_sha = (current_archive or {}).get('retained_controls', {}).get(rel)
+        if rel not in allowed or not new_sha or n.sha(path) != new_sha:
+            raise RuntimeError('Serial capacity retained control changed: ' + rel)
+        pointer = json.loads(path.read_text())
+        scene = path.parent
+        migration = c.safe(scene, pointer['migration'])
+        if n.sha(migration) != pointer['equivalence_sha256']:
+            raise RuntimeError('Superseded storage pointer migration changed')
+        c.verify(scene, json.loads(migration.read_text()))
 
 
 def verify_retained(plan, archive):
@@ -97,7 +113,7 @@ def verify_retained(plan, archive):
     cursor = archive['plan']
     while True:
         item = cap.read_archive(cursor)
-        verify_controls(root, item)
+        verify_controls(root, item, archive)
         if cursor['capacity_continuation'].get('schema') != SCHEMA:
             break
         cursor = item['plan']

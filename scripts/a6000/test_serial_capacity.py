@@ -14,13 +14,19 @@ class SerialTests(unittest.TestCase):
         self.old=copy.deepcopy(self.cp)
         # Fixture advances0627 successfully; next index0628 stands for0647.
         self.old['offload_remote'].update(namespace='ssh://white/nas',nonce='old',launch_id='old',snapshot='old')
-        self.old_id=b.digest(self.old)
         row=next(row for row in self.rows if row['index']==627)
+        r.c.migrate(Path(row['scene']))
+        pointer=Path(row['scene'])/'storage-index.json'
+        self.ca['retained_controls'][str(pointer.relative_to(self.root))]=r.n.sha(pointer)
+        b.save(Path(self.old['capacity_continuation']['archive']),self.ca)
+        self.old['capacity_continuation']['archive_sha256']=r.n.sha(self.old['capacity_continuation']['archive'])
+        self.old_id=b.digest(self.old)
         for i in range(5,8):
             p=r.stage_path(Path(row['scene']),i);(p/'payload').mkdir(parents=True)
             (p/'payload/file').write_bytes(b'original')
             b.save(p/'receipt.json',dict(stage=r.n.STAGES[i],identity=self.old_id,exit=0,files=r.n.inventory(p/'payload')))
         b.save(Path(row['scene'])/'complete.json',dict(index=627,identity=self.old_id))
+        r.c.migrate(Path(row['scene']))
         self.sc=self.completed+[627];self.sp=self.remaining[1:]
         row=next(row for row in self.rows if row['index']==self.sp[0])
         for i in range(5):
@@ -30,8 +36,7 @@ class SerialTests(unittest.TestCase):
         state=dict(self.paused,identity=self.old_id,index=self.sp[0],completed=self.sc,pending=self.sp)
         terminal=dict(identity=self.old_id,pid=state['pid'],exit=75)
         b.save(self.root/'state.json',state);b.save(self.root/'control/next-exit.json',terminal)
-        controls={str(p.relative_to(self.root)):r.n.sha(p) for p in self.root.glob('LayerPano3D/photorealistic/index_*/*/receipt.json')}
-        controls.update({str(p.relative_to(self.root)):r.n.sha(p) for p in self.root.glob('LayerPano3D/photorealistic/index_*/complete.json')})
+        controls={str(p.relative_to(self.root)):r.n.sha(p) for p in self.root.glob('LayerPano3D/photorealistic/index_*/**/*.json') if 'payload' not in p.parts}
         self.sa=dict(plan=self.old,state=state,exit=terminal,retained_controls=controls,
                      pending_stage_prefix={str(self.sp[0]):list(r.n.STAGES[:5])},
                      offload_manifests={'5':'a'*64,'14':'b'*64},predecessor_exit='control/next-exit.json')
@@ -128,6 +133,16 @@ class SerialTests(unittest.TestCase):
         plan['capacity_continuation']['archive']=str(self.root/'not-installed/archive.json')
         self.assertEqual(cap.preflight(self.root,plan,self.sa),(self.sc,self.sp))
         self.assertFalse(Path(plan['capacity_continuation']['archive']).exists())
+
+    def test_actual_migration_pointer_superseded_only_by_pinned_current_bytes(self):
+        rel=next(k for k in self.ca['retained_controls'] if k.endswith('index_0627/storage-index.json'))
+        self.assertNotEqual(self.ca['retained_controls'][rel],self.sa['retained_controls'][rel])
+        self.assertEqual(cap.preflight(self.root,self.cp,self.sa),(self.sc,self.sp))
+        bad=copy.deepcopy(self.sa);bad['retained_controls'][rel]='0'*64
+        with self.assertRaises(RuntimeError):s.verify_controls(self.root,self.ca,bad)
+        path=self.root/rel;original=path.read_bytes();path.write_text('{}')
+        with self.assertRaises(RuntimeError):cap.preflight(self.root,self.cp,self.sa)
+        path.write_bytes(original)
 
     def test_new_fault_failclosed(self):
         with patch.object(r,'run_stage',side_effect=RuntimeError('new fault')),patch('offload_storage.verify_completed',return_value={}),patch('offload_boundary.gate',return_value=self.cp['offload_remote']):

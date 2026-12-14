@@ -24,6 +24,13 @@ still consumes a launch once. Unexpected partials, model writer/GPU occupancy,
 changed historical controls, failed tree or pending inputs fail closed.
 
 Catalog handling retains exact SHA-pinned historical complete/receipt controls.
+It is an accounting/receipt-lineage catalog, NOT a repeated full failed-tree or
+payload-integrity attestation. Full0568 tree/diagnostic and all retained controls
+are rehashed at each actual preflight/launch gate. Current boundary control hashes
+supersede an ancestor's storage-index.json ONLY for that ancestor's once-pending
+scene: the new exact pointer must be pinned in the fresh archive and its referenced
+migration/equivalence/receipts/canonical bytes must verify. Ancestor archives and
+immutable migration records are never rewritten or silently ignored.
 A newly completed scene must have the new identity; any older stage receipts
 must be the exact archived prefix bytes, not merely an allowed ancestor identity.
 This covers mixed0647 completion without weakening original0627 provenance.

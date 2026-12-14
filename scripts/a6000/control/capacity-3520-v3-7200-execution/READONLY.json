@@ -1,0 +1,868 @@
+{
+  "complete": [
+    3,
+    5,
+    14,
+    30,
+    37,
+    88,
+    100,
+    106,
+    114,
+    160,
+    168,
+    177,
+    194,
+    200,
+    215,
+    216,
+    220,
+    251,
+    264,
+    299,
+    304,
+    312,
+    338,
+    340,
+    356,
+    381,
+    390,
+    406,
+    411,
+    434,
+    436,
+    480,
+    484,
+    492,
+    507,
+    532,
+    534,
+    541,
+    587,
+    603,
+    605,
+    606,
+    614,
+    615,
+    627,
+    647,
+    702,
+    717,
+    736,
+    739,
+    741,
+    746,
+    766,
+    800,
+    819,
+    831
+  ],
+  "deleted": 0,
+  "free_bytes": 20292460544,
+  "launched": false,
+  "pending": [
+    833,
+    841,
+    876,
+    893,
+    920,
+    922,
+    926,
+    930,
+    940,
+    950,
+    953
+  ],
+  "protections": {
+    "dependencies": [],
+    "fds": [
+      {
+        "fd": "69",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0194/stage_7_gs/payload/scene/events.out.tfevents.1797111253.e3573b050662.43390.0"
+      },
+      {
+        "fd": "72",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0194/stage_7_gs/payload/scene/events.out.tfevents.1797111520.e3573b050662.43390.1"
+      },
+      {
+        "fd": "73",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0194/stage_7_gs/payload/scene/events.out.tfevents.1797111697.e3573b050662.43390.2"
+      },
+      {
+        "fd": "74",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0194/stage_7_gs/payload/scene/events.out.tfevents.1797111878.e3573b050662.43390.3"
+      },
+      {
+        "fd": "75",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0200/stage_7_gs/payload/scene/events.out.tfevents.1797114182.e3573b050662.45018.0"
+      },
+      {
+        "fd": "76",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0200/stage_7_gs/payload/scene/events.out.tfevents.1797114438.e3573b050662.45018.1"
+      },
+      {
+        "fd": "77",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0200/stage_7_gs/payload/scene/events.out.tfevents.1797114613.e3573b050662.45018.2"
+      },
+      {
+        "fd": "78",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0200/stage_7_gs/payload/scene/events.out.tfevents.1797114784.e3573b050662.45018.3"
+      },
+      {
+        "fd": "92",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0251/stage_7_gs/payload/scene/events.out.tfevents.1797123811.e3573b050662.51488.0"
+      },
+      {
+        "fd": "93",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0251/stage_7_gs/payload/scene/events.out.tfevents.1797124077.e3573b050662.51488.1"
+      },
+      {
+        "fd": "94",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0251/stage_7_gs/payload/scene/events.out.tfevents.1797124264.e3573b050662.51488.2"
+      },
+      {
+        "fd": "99",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0251/stage_7_gs/payload/scene/events.out.tfevents.1797124449.e3573b050662.51488.3"
+      },
+      {
+        "fd": "100",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0264/stage_7_gs/payload/scene/events.out.tfevents.1797126751.e3573b050662.53119.0"
+      },
+      {
+        "fd": "101",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0264/stage_7_gs/payload/scene/events.out.tfevents.1797127099.e3573b050662.53119.1"
+      },
+      {
+        "fd": "102",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0264/stage_7_gs/payload/scene/events.out.tfevents.1797127366.e3573b050662.53119.2"
+      },
+      {
+        "fd": "103",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0264/stage_7_gs/payload/scene/events.out.tfevents.1797127656.e3573b050662.53119.3"
+      },
+      {
+        "fd": "108",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0304/stage_7_gs/payload/scene/events.out.tfevents.1797132959.e3573b050662.56397.0"
+      },
+      {
+        "fd": "109",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0304/stage_7_gs/payload/scene/events.out.tfevents.1797133252.e3573b050662.56397.1"
+      },
+      {
+        "fd": "110",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0304/stage_7_gs/payload/scene/events.out.tfevents.1797133453.e3573b050662.56397.2"
+      },
+      {
+        "fd": "111",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0304/stage_7_gs/payload/scene/events.out.tfevents.1797133663.e3573b050662.56397.3"
+      },
+      {
+        "fd": "119",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0340/stage_7_gs/payload/scene/events.out.tfevents.1797141112.e3573b050662.61239.0"
+      },
+      {
+        "fd": "120",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0340/stage_7_gs/payload/scene/events.out.tfevents.1797141389.e3573b050662.61239.1"
+      },
+      {
+        "fd": "121",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0340/stage_7_gs/payload/scene/events.out.tfevents.1797141583.e3573b050662.61239.2"
+      },
+      {
+        "fd": "122",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0340/stage_7_gs/payload/scene/events.out.tfevents.1797141772.e3573b050662.61239.3"
+      },
+      {
+        "fd": "123",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0356/stage_7_gs/payload/scene/events.out.tfevents.1797144118.e3573b050662.62888.0"
+      },
+      {
+        "fd": "124",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0356/stage_7_gs/payload/scene/events.out.tfevents.1797144380.e3573b050662.62888.1"
+      },
+      {
+        "fd": "125",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0356/stage_7_gs/payload/scene/events.out.tfevents.1797144571.e3573b050662.62888.2"
+      },
+      {
+        "fd": "126",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0356/stage_7_gs/payload/scene/events.out.tfevents.1797144759.e3573b050662.62888.3"
+      },
+      {
+        "fd": "127",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0381/stage_7_gs/payload/scene/events.out.tfevents.1797147239.e3573b050662.64529.0"
+      },
+      {
+        "fd": "128",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0381/stage_7_gs/payload/scene/events.out.tfevents.1797147512.e3573b050662.64529.1"
+      },
+      {
+        "fd": "129",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0381/stage_7_gs/payload/scene/events.out.tfevents.1797147698.e3573b050662.64529.2"
+      },
+      {
+        "fd": "130",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0381/stage_7_gs/payload/scene/events.out.tfevents.1797147886.e3573b050662.64529.3"
+      },
+      {
+        "fd": "131",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0390/stage_7_gs/payload/scene/events.out.tfevents.1797150264.e3573b050662.66158.0"
+      },
+      {
+        "fd": "132",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0390/stage_7_gs/payload/scene/events.out.tfevents.1797150530.e3573b050662.66158.1"
+      },
+      {
+        "fd": "133",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0390/stage_7_gs/payload/scene/events.out.tfevents.1797150715.e3573b050662.66158.2"
+      },
+      {
+        "fd": "134",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0390/stage_7_gs/payload/scene/events.out.tfevents.1797150901.e3573b050662.66158.3"
+      },
+      {
+        "fd": "135",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0406/stage_7_gs/payload/scene/events.out.tfevents.1797153198.e3573b050662.67792.0"
+      },
+      {
+        "fd": "136",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0406/stage_7_gs/payload/scene/events.out.tfevents.1797153462.e3573b050662.67792.1"
+      },
+      {
+        "fd": "137",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0406/stage_7_gs/payload/scene/events.out.tfevents.1797153645.e3573b050662.67792.2"
+      },
+      {
+        "fd": "138",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0406/stage_7_gs/payload/scene/events.out.tfevents.1797153827.e3573b050662.67792.3"
+      },
+      {
+        "fd": "139",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0411/stage_7_gs/payload/scene/events.out.tfevents.1797156177.e3573b050662.69401.0"
+      },
+      {
+        "fd": "140",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0411/stage_7_gs/payload/scene/events.out.tfevents.1797156432.e3573b050662.69401.1"
+      },
+      {
+        "fd": "141",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0411/stage_7_gs/payload/scene/events.out.tfevents.1797156613.e3573b050662.69401.2"
+      },
+      {
+        "fd": "142",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0411/stage_7_gs/payload/scene/events.out.tfevents.1797156789.e3573b050662.69401.3"
+      },
+      {
+        "fd": "147",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0436/stage_7_gs/payload/scene/events.out.tfevents.1797162219.e3573b050662.72652.0"
+      },
+      {
+        "fd": "148",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0436/stage_7_gs/payload/scene/events.out.tfevents.1797162479.e3573b050662.72652.1"
+      },
+      {
+        "fd": "149",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0436/stage_7_gs/payload/scene/events.out.tfevents.1797162660.e3573b050662.72652.2"
+      },
+      {
+        "fd": "150",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0436/stage_7_gs/payload/scene/events.out.tfevents.1797162846.e3573b050662.72652.3"
+      },
+      {
+        "fd": "151",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0480/stage_7_gs/payload/scene/events.out.tfevents.1797165154.e3573b050662.74385.0"
+      },
+      {
+        "fd": "152",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0480/stage_7_gs/payload/scene/events.out.tfevents.1797165413.e3573b050662.74385.1"
+      },
+      {
+        "fd": "153",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0480/stage_7_gs/payload/scene/events.out.tfevents.1797165595.e3573b050662.74385.2"
+      },
+      {
+        "fd": "154",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0480/stage_7_gs/payload/scene/events.out.tfevents.1797165774.e3573b050662.74385.3"
+      },
+      {
+        "fd": "155",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0484/stage_7_gs/payload/scene/events.out.tfevents.1797168073.e3573b050662.76012.0"
+      },
+      {
+        "fd": "156",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0484/stage_7_gs/payload/scene/events.out.tfevents.1797168328.e3573b050662.76012.1"
+      },
+      {
+        "fd": "157",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0484/stage_7_gs/payload/scene/events.out.tfevents.1797168511.e3573b050662.76012.2"
+      },
+      {
+        "fd": "158",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0484/stage_7_gs/payload/scene/events.out.tfevents.1797168693.e3573b050662.76012.3"
+      },
+      {
+        "fd": "159",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0492/stage_7_gs/payload/scene/events.out.tfevents.1797171045.e3573b050662.77925.0"
+      },
+      {
+        "fd": "160",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0492/stage_7_gs/payload/scene/events.out.tfevents.1797171315.e3573b050662.77925.1"
+      },
+      {
+        "fd": "161",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0492/stage_7_gs/payload/scene/events.out.tfevents.1797171500.e3573b050662.77925.2"
+      },
+      {
+        "fd": "162",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0492/stage_7_gs/payload/scene/events.out.tfevents.1797171691.e3573b050662.77925.3"
+      },
+      {
+        "fd": "168",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0534/stage_7_gs/payload/scene/events.out.tfevents.1797177861.e3573b050662.84287.0"
+      },
+      {
+        "fd": "169",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0534/stage_7_gs/payload/scene/events.out.tfevents.1797178100.e3573b050662.84287.1"
+      },
+      {
+        "fd": "170",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0534/stage_7_gs/payload/scene/events.out.tfevents.1797178267.e3573b050662.84287.2"
+      },
+      {
+        "fd": "171",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0534/stage_7_gs/payload/scene/events.out.tfevents.1797178452.e3573b050662.84287.3"
+      },
+      {
+        "fd": "177",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0603/stage_7_gs/payload/scene/events.out.tfevents.1797188109.e3573b050662.91380.0"
+      },
+      {
+        "fd": "178",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0603/stage_7_gs/payload/scene/events.out.tfevents.1797188343.e3573b050662.91380.1"
+      },
+      {
+        "fd": "179",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0603/stage_7_gs/payload/scene/events.out.tfevents.1797188503.e3573b050662.91380.2"
+      },
+      {
+        "fd": "180",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0603/stage_7_gs/payload/scene/events.out.tfevents.1797188701.e3573b050662.91380.3"
+      },
+      {
+        "fd": "181",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0605/stage_7_gs/payload/scene/events.out.tfevents.1797191076.e3573b050662.93403.0"
+      },
+      {
+        "fd": "182",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0605/stage_7_gs/payload/scene/events.out.tfevents.1797191361.e3573b050662.93403.1"
+      },
+      {
+        "fd": "183",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0605/stage_7_gs/payload/scene/events.out.tfevents.1797191615.e3573b050662.93403.2"
+      },
+      {
+        "fd": "184",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0605/stage_7_gs/payload/scene/events.out.tfevents.1797191855.e3573b050662.93403.3"
+      },
+      {
+        "fd": "185",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0606/stage_7_gs/payload/scene/events.out.tfevents.1797194436.e3573b050662.95621.0"
+      },
+      {
+        "fd": "186",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0606/stage_7_gs/payload/scene/events.out.tfevents.1797194686.e3573b050662.95621.1"
+      },
+      {
+        "fd": "187",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0606/stage_7_gs/payload/scene/events.out.tfevents.1797194855.e3573b050662.95621.2"
+      },
+      {
+        "fd": "188",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0606/stage_7_gs/payload/scene/events.out.tfevents.1797195051.e3573b050662.95621.3"
+      },
+      {
+        "fd": "189",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0614/stage_7_gs/payload/scene/events.out.tfevents.1797197427.e3573b050662.97833.0"
+      },
+      {
+        "fd": "190",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0614/stage_7_gs/payload/scene/events.out.tfevents.1797197670.e3573b050662.97833.1"
+      },
+      {
+        "fd": "191",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0614/stage_7_gs/payload/scene/events.out.tfevents.1797197878.e3573b050662.97833.2"
+      },
+      {
+        "fd": "192",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0614/stage_7_gs/payload/scene/events.out.tfevents.1797198089.e3573b050662.97833.3"
+      },
+      {
+        "fd": "193",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0615/stage_7_gs/payload/scene/events.out.tfevents.1797200488.e3573b050662.100032.0"
+      },
+      {
+        "fd": "194",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0615/stage_7_gs/payload/scene/events.out.tfevents.1797200767.e3573b050662.100032.1"
+      },
+      {
+        "fd": "195",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0615/stage_7_gs/payload/scene/events.out.tfevents.1797200965.e3573b050662.100032.2"
+      },
+      {
+        "fd": "196",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0615/stage_7_gs/payload/scene/events.out.tfevents.1797201175.e3573b050662.100032.3"
+      },
+      {
+        "fd": "197",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0627/stage_7_gs/payload/scene/events.out.tfevents.1797205546.e3573b050662.103103.0"
+      },
+      {
+        "fd": "198",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0627/stage_7_gs/payload/scene/events.out.tfevents.1797205820.e3573b050662.103103.1"
+      },
+      {
+        "fd": "199",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0627/stage_7_gs/payload/scene/events.out.tfevents.1797206011.e3573b050662.103103.2"
+      },
+      {
+        "fd": "200",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0627/stage_7_gs/payload/scene/events.out.tfevents.1797206214.e3573b050662.103103.3"
+      },
+      {
+        "fd": "203",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0702/stage_7_gs/payload/scene/events.out.tfevents.1797214638.e3573b050662.109507.0"
+      },
+      {
+        "fd": "204",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0702/stage_7_gs/payload/scene/events.out.tfevents.1797214875.e3573b050662.109507.1"
+      },
+      {
+        "fd": "205",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0702/stage_7_gs/payload/scene/events.out.tfevents.1797215058.e3573b050662.109507.2"
+      },
+      {
+        "fd": "206",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0702/stage_7_gs/payload/scene/events.out.tfevents.1797215238.e3573b050662.109507.3"
+      },
+      {
+        "fd": "211",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0736/stage_7_gs/payload/scene/events.out.tfevents.1797220357.e3573b050662.113866.0"
+      },
+      {
+        "fd": "212",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0736/stage_7_gs/payload/scene/events.out.tfevents.1797220665.e3573b050662.113866.1"
+      },
+      {
+        "fd": "213",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0736/stage_7_gs/payload/scene/events.out.tfevents.1797220888.e3573b050662.113866.2"
+      },
+      {
+        "fd": "214",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0736/stage_7_gs/payload/scene/events.out.tfevents.1797221135.e3573b050662.113866.3"
+      },
+      {
+        "fd": "215",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0739/stage_7_gs/payload/scene/events.out.tfevents.1797223512.e3573b050662.116136.0"
+      },
+      {
+        "fd": "216",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0739/stage_7_gs/payload/scene/events.out.tfevents.1797223783.e3573b050662.116136.1"
+      },
+      {
+        "fd": "217",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0739/stage_7_gs/payload/scene/events.out.tfevents.1797223984.e3573b050662.116136.2"
+      },
+      {
+        "fd": "218",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0739/stage_7_gs/payload/scene/events.out.tfevents.1797224196.e3573b050662.116136.3"
+      },
+      {
+        "fd": "223",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0746/stage_7_gs/payload/scene/events.out.tfevents.1797229430.e3573b050662.120216.0"
+      },
+      {
+        "fd": "224",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0746/stage_7_gs/payload/scene/events.out.tfevents.1797229662.e3573b050662.120216.1"
+      },
+      {
+        "fd": "225",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0746/stage_7_gs/payload/scene/events.out.tfevents.1797229829.e3573b050662.120216.2"
+      },
+      {
+        "fd": "226",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0746/stage_7_gs/payload/scene/events.out.tfevents.1797230015.e3573b050662.120216.3"
+      },
+      {
+        "fd": "227",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0766/stage_7_gs/payload/scene/events.out.tfevents.1797232335.e3573b050662.122155.0"
+      },
+      {
+        "fd": "228",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0766/stage_7_gs/payload/scene/events.out.tfevents.1797232577.e3573b050662.122155.1"
+      },
+      {
+        "fd": "229",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0766/stage_7_gs/payload/scene/events.out.tfevents.1797232767.e3573b050662.122155.2"
+      },
+      {
+        "fd": "230",
+        "mode": 0,
+        "pid": 1650,
+        "target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0766/stage_7_gs/payload/scene/events.out.tfevents.1797232960.e3573b050662.122155.3"
+      }
+    ],
+    "keep": []
+  },
+  "retained": {
+    "194": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "200": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "251": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "264": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "304": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "340": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "356": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "381": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "390": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "406": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "411": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "436": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "480": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "484": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "492": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "534": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "603": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "605": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "606": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "614": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "615": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "627": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "702": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "736": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "739": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "746": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    },
+    "766": {
+      "controls": 106,
+      "events": 4,
+      "files": 374
+    }
+  },
+  "utc": 1797247543.0460086
+}

@@ -1,0 +1,379 @@
+{
+  "utc": 1797249936.8247073,
+  "ledger_sha": "33c8d11bff487df4a0da0791f2a4eb4c7576d5efc36953c8d0c3b78f0d1851ea",
+  "intents": 7074,
+  "deleted": 7074,
+  "deleted_bytes": 124106941107,
+  "all_exact_absent": true,
+  "old_migration_conflicts": [
+    {
+      "index": 194,
+      "pointer_sha": "8d3b2eed965551c0c84800a02d60a4645fba759bc43d62f68817b41cc43b6268",
+      "migration_sha": "b81f908fb0209e55a9dd428538f16c205bb4458c9a97e481de5fa36df381e660",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "bf568c70091ca891663e03e6c3177e6021a21fe37cb6be4b6e9add6af81c064d",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 200,
+      "pointer_sha": "1d729b5b67a56edc5ad69fe12c4b6a4a0267c83e4d73f47782aa7a950844d70b",
+      "migration_sha": "3a41785ebb4ba3733d31fd0c958bebb5fd14dec4231756e25801edcf16d478dc",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "2724713108e4a1f3ab54a3c102b8907817a8adab31cd73d42cea9a70e713b7f5",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 251,
+      "pointer_sha": "3d01717f7f50e3dbe0e6b427f8029d9848f582c176acf6b1056b4f2c58951b72",
+      "migration_sha": "74f4467ba5ce0f7dd8cdc0704fbd9ab93f3e6efb93064d35e5505bf709db3c53",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "ace089d89c2d838719a5685051d4c22bf06caa76bb458a73410aee0872664fc8",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 264,
+      "pointer_sha": "ceb3864eb03d2ceb68d3783f7c7623cb045de4837a251c1a3ed200a743f98fee",
+      "migration_sha": "d0a535afda1457f729999f9201af44f71b25c6cf6ac226ab504799fa54ab4b78",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "2ed5bb37c7926df68c08f43d68fff30ed24a45353adcc3e9e37766fb06dafa70",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 304,
+      "pointer_sha": "a60506deafb9a0debd08e72f66747a25991f3ef0c4fe30a0762184377764d043",
+      "migration_sha": "78d1d981da9eb33fcc9294a88cd841dbd3c1aa40f3a4c25df27b59f46ecdf418",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "fb99eda16506f7c126053c296857af85023be363b3389ae545c3589549bc9869",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 340,
+      "pointer_sha": "034fe082db1b3888699d9e140e06c8f691894b08c52f8f77a73704a696a8aa29",
+      "migration_sha": "b82a03126866a882a9fadacbbfb6d7843ba8a811f26361d79606876442de5309",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "11f3e834c9921b3f53b845f3099885b2a2786dbef2d0b7b89b72ea9b7c35d8a3",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 356,
+      "pointer_sha": "fc4cd4a2e9809ef7125efc56326d806cfa2dece95544c57e27da4b00798abd81",
+      "migration_sha": "90dca935496688a2fc8cdb223a8369a6a2bbb72b57db7d7b1a0b761009166d43",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "324a912d03540aa06e8cc920f8aa7431c3d3eecd43f251b3e6bf44adbf512f47",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 381,
+      "pointer_sha": "5c3841b2e2934a28f2259334a1de8200db9e650e950dddde43a81f6fdfd60dae",
+      "migration_sha": "d86850860c7fdc48126ebaf36ae31b9e948be44bd8d0e08467384e7bdc98aaa9",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "30885859384254a8548f8251ea422e1793b95da987004df369262a12c0d02577",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 390,
+      "pointer_sha": "5045dbdb02f417edfee8e4668e15bd7db6585c4b5652cd47f9c2ad8ceb1806f1",
+      "migration_sha": "2d4b7a89f53088df17530121901ea50f3b6212070e6811782a2a8bd0e486d15f",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "270a828b9f03c0283a01748e6f8bc6e7d7ecf35a7a5ec8cd19ab28057628eb69",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 406,
+      "pointer_sha": "007c0cce09ea8041658d7ee300e69a8a6701818b096e159d6e77d21de3d96f30",
+      "migration_sha": "96445f302bb611e009bbb643e2cefde10e1a756fe994e08aed7dc5fb4b4e16b8",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "f31b1ef48559efd68dfa7a23fd8274f67f507845691518c6e5d38c259ef5903a",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 411,
+      "pointer_sha": "995bb794c811cd7551c700b646725f192d0eee281168f42359b0e558cff991c3",
+      "migration_sha": "6a338cd1d420e9d0128183fe51900ddcbf59d275102be630a6db85444f0cc55d",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "527029d2e702af6cd42ddc45644ba99863c1f06a7105597ee4b5464763f20baf",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 436,
+      "pointer_sha": "04a52d8691ad8acd1a2a2671ca91a89a5ac7dcf956c91fec910b4dcf1422d403",
+      "migration_sha": "9e84574b2d9033bb4bbbfd31226d4b5fe247a04ec5274f204259d8eb2a5bf8ad",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "2879b9400926bc0b9d6fcc6f7c4dafd7aa57a268b69db5fe12ac1eddc58bc963",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 480,
+      "pointer_sha": "7d88732b900f14f04e35f359b771093747a432932873f0cdbf9db08a1f3c9242",
+      "migration_sha": "1f0cae47dd6b44e8a3df0396d5150307cd73ff0d8a24bc9996846664151a2c9b",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "622f58923a59db19f822c62940ae92cfe114c450a048db9f1472ba256de6a11b",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 484,
+      "pointer_sha": "a4641ad316061981514ab89d71dfbb8f790d89d150a4d1b344dc1dcd04def674",
+      "migration_sha": "361d6d8059aeeb4577bc67a433433fdf1a121babab63d174150d415b5d4d8b67",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "3911546aefc6de912c2d48c77fb80d06afaf9bf6d3afc66c2f1ee89ca68408fb",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 492,
+      "pointer_sha": "c3d52f21db8bba774bdcd2f2953f420015a93d1a572718c2b095e6b77c7deb1b",
+      "migration_sha": "ed82413db159c567a6a54a687d595d2dbc49dbe59725751dfb21d08faaa649df",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "f826120831cec66c2f39c461945433481b155f8aac3cea1231f1c1cebe4e2de4",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 534,
+      "pointer_sha": "3576e8afafe57dbd744a9478ab610948657e4fffb22d419b308cb33f65967686",
+      "migration_sha": "d54773a661fc54f0bb7d44454177506f049173b76deba8936ae0826953a8bc2e",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "8aed0777f6d98d8ac1c7ee035060c359b290cd64f419a2fa92be3ebf19ecd8b7",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 603,
+      "pointer_sha": "64295b38cf33712eea71a9ba15e3c58c41237c50e373c1962be0132a573b2cdd",
+      "migration_sha": "d098ec201066c4e490c8acf17489014156ea4a33468fba516cb10e04b96f125a",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "12a3ffc84ca79f2d967e35808fb20ca3a0ef9b0129d8817163e3b2e02755d4e7",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 605,
+      "pointer_sha": "3c7402bce79abe3d791d482b55c06693c32e155b840518caed317251d4fe7e87",
+      "migration_sha": "466be3c3a51c8809cb4279ab8c2d64271919e09f0764e33be878f615ea16afbf",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "0ae8200087723822caef6fa62dbaffd942ca0cada9c28826baf6281edd2576d2",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 606,
+      "pointer_sha": "e4c34714ca2e57354285f1432f7afce208ec1ff3e4b21d7724ad0bb41ce5b076",
+      "migration_sha": "7def4631d351fab4cb50f19621714ffafac39fa480299f738485bde8af8be705",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "7f26eb4b18b45a74c6a66202f217c9002477898ddf04fc2f6ebf87751278b573",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 614,
+      "pointer_sha": "537ae2a1996f96da774f2eea3d19fbf2fcad3e13683ae28437812db59dd2456e",
+      "migration_sha": "530d4a4bb156ad1433369a2b8ed7d7d6f9d7afe9ff876030a4610078b6c8a8dd",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "db5efff2a2f3eb093405460252dba36bb6cad83ee4f8f13747d85a249480b995",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 615,
+      "pointer_sha": "e074bdf2d3d67435bec600a6439f37db877d699f1935361b02751690c85fe692",
+      "migration_sha": "71bdba398584e98f34d12d80e199040ad35c3fbf9c6dc0c205e4b75c9aa8612c",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "39fca2b0714d6c84b34b2f750518a7f4c996cee4586dbdbeb099e29d5955e662",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 627,
+      "pointer_sha": "619dd43569d5fa1c0408110d0c6141d2f237f8ff4d350e11648457e1cc516bcf",
+      "migration_sha": "6e3726ad855f6995dfeedfe0f0d25915d6f4c0f4bad4b3019ccc796554d72aac",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "e555969445cc3143cf678977ca0bc9800e7ce1f519d51a68fc64c187867132e0",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 702,
+      "pointer_sha": "7767dae64529a84c06a2d79d98c73f731894e7d4ef5271005c49763e831aff6c",
+      "migration_sha": "748487bd479fd04604916142292788d8886cdbc3bbdc33b31ff62cd991bb03e1",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "42f6453b9332dec3d6e82007ab1b4036fd00414f65f72a4900a28ef3294a9097",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 736,
+      "pointer_sha": "c1993f752eacd8e5a4f8e14b779c9b6c1058566a479f0f5f6b0fc88d71a2fd8f",
+      "migration_sha": "a4b478c92a493632053622fa8f4fab7e7173f67a6825014207cafd94676554fb",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "e1441d25d2653fc259682cd56f50c816de9abbed8e6182421f8bb798fa7948d4",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 739,
+      "pointer_sha": "e977e235cfd518be3a9f04dcbc1eba4aa7cf13d776d5cc44fcfbaf5224c2d7a9",
+      "migration_sha": "c82a1f75469ee3500f8fc434704b35f4809a88766be4252c727ffca9f6fb72cd",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "52071b7483afb29928049f405102b5832e6d305fadb06d8329107d73bf5fa4d8",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 746,
+      "pointer_sha": "1e0f0b938f828d1d9e8c03b8e4fa287735bdaf1a06629b7cd408d7071a5ed37d",
+      "migration_sha": "3afdf89e0997250e009e46defc3ee52eb28e354df395fd7aa84bf62910f3e9ab",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "9ab83cf915fb363ba22a035fb255fda58ba13ccd5e09e7bac61d1d4dcf548f61",
+          "size": 16777344
+        }
+      ]
+    },
+    {
+      "index": 766,
+      "pointer_sha": "89468473d406493523d79650c5ecb614bfccddaf2bbdade47d14e05eefc982ad",
+      "migration_sha": "ec6046f303d5522313369d753dcb3c1f70dec8f93c3e41c86a0120e87e3abc71",
+      "missing_canonical": 302,
+      "example": [
+        {
+          "canonical": "stage_2_panodepth/payload/layering/depth.npy",
+          "sha256": "ef1ed59b2fe2de23532ad454bf691428f8b42cdd361344dd4414fb58dd35fa04",
+          "size": 16777344
+        }
+      ]
+    }
+  ],
+  "preflight_error": {
+    "type": "RuntimeError",
+    "message": "Not a regular owned file: /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0627/stage_2_panodepth/payload/layering/depth.npy"
+  },
+  "source_shim_sha": "a3a3e2d6206a5d02c429d329aa608429fe6df5fc7d2285b1e553ddc777677ac4",
+  "free_bytes": 144408936448,
+  "budget": {
+    "free_bytes": 144408936448,
+    "copy_bytes": 0,
+    "growth_bytes": 12884901888,
+    "reserve_bytes": 10000000000,
+    "utc": "2026-12-14T12:05:36.824690+00:00"
+  },
+  "cleanup_result": false,
+  "launch_intent": false,
+  "launch": false,
+  "one_shot": false,
+  "remote_mutations": 0
+}

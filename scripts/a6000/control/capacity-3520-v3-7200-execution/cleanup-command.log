@@ -1,0 +1,46 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+AI agents: READ /etc/vast-agents-guide.md (also linked as ./AGENTS.md) before acting on or describing this instance: it is the operating guide. ('vast-capabilities' shows live state only, not the guide.)
+Traceback (most recent call last):
+  File "<stdin>", line 114, in <module>
+  File "<stdin>", line 28, in preflight
+  File "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/runtime/scripts/a6000/capacity_continuation.py", line 140, in preflight
+    return serial_capacity.preflight(root, plan, archive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/runtime/scripts/a6000/serial_capacity.py", line 143, in preflight
+    verify_retained(plan, archive)
+  File "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/runtime/scripts/a6000/serial_capacity.py", line 116, in verify_retained
+    verify_controls(root, item, archive)
+  File "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/runtime/scripts/a6000/serial_capacity.py", line 101, in verify_controls
+    c.verify(scene, json.loads(migration.read_text()))
+  File "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/runtime/scripts/a6000/compact_storage.py", line 121, in verify
+    info = stable(safe(scene,e['canonical']),e['sha256'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/runtime/scripts/a6000/compact_storage.py", line 22, in stable
+    raise RuntimeError('Not a regular owned file: ' + str(p))
+RuntimeError: Not a regular owned file: /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0627/stage_2_panodepth/payload/layering/depth.npy
+
+
+Traceback (most recent call last):
+  File "/home/pierce/.hermes/kanban/workspaces/t_07c283e2/execute628.py", line 245, in <module>
+    {'inspect':inspect,'source':freshsource,'install':install,'activate':activate,'cleanup':cleanup,'launch':launch,'white':lambda:whiteproof('white-readback')}[sys.argv[1]]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/pierce/.hermes/kanban/workspaces/t_07c283e2/execute628.py", line 181, in cleanup
+     return run(COMMON+f'''with (root/'.batch.lock').open('r') as lock:
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);installed();preflight();snapshot_check();exports();verify_original()
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<27 lines>...
+     print('CLEANED='+json.dumps(result))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''','CLEANED')
+    ^^^^^^^^^^^^^^
+  File "/home/pierce/.hermes/kanban/workspaces/t_07c283e2/execute628.py", line 23, in run
+    x=source(code,label+'=');save(label+'.json',x);print(label,json.dumps(x),flush=True);return x
+  File "/home/pierce/.hermes/kanban/workspaces/t_07c283e2/capacity_v2_prepare.py", line 31, in source
+    result.check_returncode();raw=result.stdout
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/pierce/.hermes/tools/python-3.14.7+20260901-linux-x64/lib/python3.14/subprocess.py", line 509, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+                             self.stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/ssh', '-F', '/dev/null', '-T', '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes', '-o', 'ForwardAgent=no', '-o', 'PasswordAuthentication=no', '-o', 'KbdInteractiveAuthentication=no', '-o', 'PreferredAuthentications=publickey', '-o', 'StrictHostKeyChecking=accept-new', '-o', 'GlobalKnownHostsFile=/dev/null', '-o', 'UpdateHostKeys=no', '-o', 'VerifyHostKeyDNS=no', '-o', 'CheckHostIP=no', '-o', 'UserKnownHostsFile=/home/pierce/.ssh/vast-minipc/known_hosts', '-o', 'HostKeyAlias=vast-instance-65255216', '-o', 'IdentityAgent=/home/pierce/.ssh/vast-minipc/agent.sock', '-o', 'ConnectTimeout=10', '-o', 'ConnectionAttempts=1', '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=2', '-o', 'ClearAllForwardings=yes', '-o', 'PermitLocalCommand=no', '-o', 'ControlMaster=no', '-o', 'ControlPath=none', '-o', 'ProxyCommand=none', '-o', 'ProxyJump=none', '-i', '/home/pierce/.ssh/vast-minipc/id_ed25519_vast_minipc', '-p', '50525', '-l', 'root', '70.27.210.7', "'python3' -"]' returned non-zero exit status 1.

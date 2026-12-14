@@ -1,0 +1,110 @@
+{
+  "README.txt": {
+    "bytes": 6975,
+    "sha256": "dfd9944985ac641351103e0f34fe5856b583eefc55d83f790f87d99728a3027a"
+  },
+  "archive.json": {
+    "bytes": 8457824,
+    "sha256": "859a683e11dad7d55d288700e54ea6b61e7868b2e876c9d2b12bd825d1d54d2e"
+  },
+  "audit_window626_white.py": {
+    "bytes": 3052,
+    "sha256": "cb8df9a5ec72259646364d8b474b8aeef07d29777849409b34111fc26a3d5713"
+  },
+  "backup-config.json": {
+    "bytes": 435,
+    "sha256": "9c197c339cfd64634154691220db1a8a64cd2b83b337b048be3d861d5d99f366"
+  },
+  "budget-selection.json": {
+    "bytes": 675,
+    "sha256": "5423cf2be7dd00ba649112381ad072089b32d92cf3bc7c06d230a4f7ac66e915"
+  },
+  "collect_window626.py": {
+    "bytes": 6359,
+    "sha256": "7c0874ecb72042a17e0e8680053d85e8bdbbe9527181adc6eccfe097a044fe81"
+  },
+  "deployment.json": {
+    "bytes": 1714,
+    "sha256": "713644443d8023014085073580efb7b939be13009501615cdd929f78f6ebf302"
+  },
+  "evidence/window626-controller-fixture.json": {
+    "bytes": 344,
+    "sha256": "f51cd38a12139f2a365f5b696654b40f0d09bcdde3eba45ac44ac27f43c79190"
+  },
+  "evidence/window626-controller-fixture.log": {
+    "bytes": 345,
+    "sha256": "450a38b780d43608346fe5fbe2140b58906b7470a122a591d9fe3216b042a034"
+  },
+  "evidence/window626-preparation.log": {
+    "bytes": 1715,
+    "sha256": "895361e7435ad91fed1fd9f2f83b3bd69f315624cc149b72abebb7c6cc0a8fd1"
+  },
+  "evidence/window626-regressions.log": {
+    "bytes": 27798,
+    "sha256": "b6b639a6ff19b3ac2d33b5c7f73f958868aeca02987af9eb0841c931ebff121c"
+  },
+  "evidence/window626-size-bound.json": {
+    "bytes": 207,
+    "sha256": "4f4813d319d8d54a42d431f1febe6d1c9782a72a165866c65a80312e00484401"
+  },
+  "evidence/window626-white-audit.json": {
+    "bytes": 15515,
+    "sha256": "716b03d66e4b630d0b8c52af34709070078254b4e49533fbec5c8bb0744c4512"
+  },
+  "evidence/window626-white-audit.log": {
+    "bytes": 437,
+    "sha256": "7c87674b9700779d29aa9c0fab165e532a9034e5fe2472cf3ca71e98eafd61a0"
+  },
+  "exact-cleanup-candidate.json": {
+    "bytes": 2983666,
+    "sha256": "c0a88563ed1cfc8ed2e0f3ad78cb1d022c1ad3a3a36012e69851b2809c226b1e"
+  },
+  "freeze.json": {
+    "bytes": 932,
+    "sha256": "0df4c859deda3217bfb3bac21e93e02df38f37fe6e59012124cbf011315067f0"
+  },
+  "package_window626.py": {
+    "bytes": 4292,
+    "sha256": "1852167da01d27b2a238b14756346050eea4464bbce1d3770eced3851b8f3e47"
+  },
+  "plan.json": {
+    "bytes": 383536,
+    "sha256": "00cec8d6594f780d0be203b96e78db352e17ef383fb74f43a01384f1d9d5bf9b"
+  },
+  "prepare_window626.py": {
+    "bytes": 6540,
+    "sha256": "3740cbd022c26c4027a1ae148189cf1ef804b6d38dc639c94ad491abf2bb4501"
+  },
+  "size_window626.py": {
+    "bytes": 1736,
+    "sha256": "824e01bd19097f26309baa043bf98096a5d9c484fef8fee1cdc8dbbc7d6fe8f7"
+  },
+  "source-manifests.json": {
+    "bytes": 8265747,
+    "sha256": "0c011fdd49516a0b1b08504679e721e6397e347d9adb06357ace5933a3578ee8"
+  },
+  "source-path-safety.json": {
+    "bytes": 29098,
+    "sha256": "3a8d99ebe1e4d07f9c9fc1d7ac4824c319446ea6449a8e3b3c94eb8d7e94d696"
+  },
+  "source-shim.py": {
+    "bytes": 627,
+    "sha256": "a3a3e2d6206a5d02c429d329aa608429fe6df5fc7d2285b1e553ddc777677ac4"
+  },
+  "stage_window626.py": {
+    "bytes": 1313,
+    "sha256": "6e3ebb7590ccf1d1332b720e83669d4c53adce281886d8144487968462b1fa60"
+  },
+  "staged-v2-reconciliation.json": {
+    "bytes": 1238,
+    "sha256": "af7d3782322d7f7fe394d863815c9acfa2432867634586bea297c11438ffdd17"
+  },
+  "summary.json": {
+    "bytes": 3258,
+    "sha256": "058df42e9f419971b92a06a817ce25e83441f1a461b863b97258849a0e635d91"
+  },
+  "test_window626_controller.py": {
+    "bytes": 2163,
+    "sha256": "c94153c0ae19b74d1c3d4cab336105e7d80ae6a3b13ed71caef4714599a7c8ba"
+  }
+}

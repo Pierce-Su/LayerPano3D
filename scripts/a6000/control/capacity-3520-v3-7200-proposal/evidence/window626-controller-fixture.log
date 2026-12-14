@@ -1,0 +1,20 @@
+[
+  {
+    "action": "collect",
+    "returncode": 0,
+    "manifests": 38,
+    "files": 760,
+    "stdout_bytes": 256890,
+    "events": 78,
+    "request_unchanged": true
+  },
+  {
+    "action": "stability",
+    "returncode": 0,
+    "manifests": 38,
+    "files": 760,
+    "stdout_bytes": 256890,
+    "events": 40,
+    "request_unchanged": true
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "utc": 1797246562.3153553,
+  "files": 14092,
+  "metadata_stat_upper_bytes": 5715776,
+  "aggregate_limit": 8000000,
+  "scalar_reserve_bytes": 16384,
+  "stat_integer_width": 20,
+  "NAS_hash_proof": false
+}

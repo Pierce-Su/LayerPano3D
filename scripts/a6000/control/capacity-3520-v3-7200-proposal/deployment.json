@@ -1,0 +1,29 @@
+{
+  "all_manifest_pins": 38,
+  "approved": false,
+  "argv": [
+    "/workspace/layerpano3d-a6000/venv/bin/python",
+    "-u",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/runtime/scripts/a6000/native_compact.py",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216",
+    "5a03657e0a5d4b547144881098f0e949d67443c971185b5ac8d73deb6b103433",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/plan.json"
+  ],
+  "base": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200",
+  "candidate_bytes": 124106941107,
+  "candidate_files": 7074,
+  "candidate_sha256": "c0a88563ed1cfc8ed2e0f3ad78cb1d022c1ad3a3a36012e69851b2809c226b1e",
+  "commit": "d14fb5283f8533d357d7d1976913d8200733a10c",
+  "exit_path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-driver-exit-5a03657e0a5d4b547144881098f0e949d67443c971185b5ac8d73deb6b103433.json",
+  "freshness_policy": "layerpano-t_07c283e2-3520-to-0833-7200/v1",
+  "identity": "5a03657e0a5d4b547144881098f0e949d67443c971185b5ac8d73deb6b103433",
+  "old_sidecars_reuse_only": true,
+  "old_staged_base": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v2",
+  "original_candidate_sha256": "adf9979e6696b730aca9aba95ea9230027180d673017ee7d2ea92e9b525de1ab",
+  "plan_remote": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/plan.json",
+  "remote_mutations": 0,
+  "runtime": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/runtime",
+  "status": "REVIEW REQUIRED before stage/collect/delete/launch",
+  "white_owner_unchanged": 3244935,
+  "window_seconds": 7200
+}

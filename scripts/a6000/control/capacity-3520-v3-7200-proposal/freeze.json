@@ -1,0 +1,12 @@
+{
+  "archive.json": "859a683e11dad7d55d288700e54ea6b61e7868b2e876c9d2b12bd825d1d54d2e",
+  "backup-config.json": "9c197c339cfd64634154691220db1a8a64cd2b83b337b048be3d861d5d99f366",
+  "budget-selection.json": "5423cf2be7dd00ba649112381ad072089b32d92cf3bc7c06d230a4f7ac66e915",
+  "deployment.json": "713644443d8023014085073580efb7b939be13009501615cdd929f78f6ebf302",
+  "exact-cleanup-candidate.json": "c0a88563ed1cfc8ed2e0f3ad78cb1d022c1ad3a3a36012e69851b2809c226b1e",
+  "plan.json": "00cec8d6594f780d0be203b96e78db352e17ef383fb74f43a01384f1d9d5bf9b",
+  "source-manifests.json": "0c011fdd49516a0b1b08504679e721e6397e347d9adb06357ace5933a3578ee8",
+  "source-path-safety.json": "3a8d99ebe1e4d07f9c9fc1d7ac4824c319446ea6449a8e3b3c94eb8d7e94d696",
+  "source-shim.py": "a3a3e2d6206a5d02c429d329aa608429fe6df5fc7d2285b1e553ddc777677ac4",
+  "staged-v2-reconciliation.json": "af7d3782322d7f7fe394d863815c9acfa2432867634586bea297c11438ffdd17"
+}

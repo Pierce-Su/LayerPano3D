@@ -43,7 +43,7 @@ def stable(path):
     return dict(bytes=after.st_size, sha256=h.hexdigest())
 
 
-def serve(request, config):
+def serve(request, config, hash_file=None):
     """config is server-owned; client cannot nominate roots or manifest files."""
     if set(request) != {'protocol', 'manifest_sha256', 'paths'} or request['protocol'] != PROTOCOL:
         raise RuntimeError('Unsupported request')
@@ -60,7 +60,7 @@ def serve(request, config):
     result = []
     for rel in paths:
         expected = by_path[rel]  # not in manifest => reject, never arbitrary read
-        actual = stable(safe(config['data_root'], rel))
+        actual = (stable if hash_file is None else hash_file)(safe(config['data_root'], rel))
         if actual != dict(bytes=expected['bytes'], sha256=expected['sha256']):
             raise RuntimeError('Remote bytes mismatch')
         result.append(dict(destination_relative=rel, **actual))

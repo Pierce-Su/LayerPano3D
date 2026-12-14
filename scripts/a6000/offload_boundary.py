@@ -20,7 +20,10 @@ SNAPSHOT_LIMIT = 8_000_000
 
 def context(request, now=None):
     now = time.time() if now is None else now
-    if set(request) != {'protocol', 'nonce', 'launch_id', 'plan_identity', 'issued', 'expires', 'manifests'}:
+    keys = {'protocol', 'nonce', 'launch_id', 'plan_identity', 'issued', 'expires', 'manifests'}
+    if 'freshness_policy' in request:
+        keys.add('freshness_policy')
+    if set(request) != keys:
         raise RuntimeError('Invalid boundary request')
     if request['protocol'] != PROTOCOL:
         raise RuntimeError('Invalid boundary protocol')
@@ -30,7 +33,8 @@ def context(request, now=None):
     for key in ('issued', 'expires'):
         if type(request[key]) not in (int, float) or not math.isfinite(request[key]):
             raise RuntimeError('Invalid boundary time')
-    if not request['issued'] <= now <= request['expires'] or not 0 < request['expires']-request['issued'] <= 900:
+    maximum = window_seconds(request)
+    if not request['issued'] <= now <= request['expires'] or not 0 < request['expires']-request['issued'] <= maximum:
         raise RuntimeError('Expired or future boundary request')
     pins = request['manifests']
     if not isinstance(pins, list) or not pins or len(set(pins)) != len(pins):
@@ -40,9 +44,19 @@ def context(request, now=None):
     return now
 
 
+def window_seconds(request):
+    if 'freshness_policy' not in request:
+        return 900
+    import capacity_3520_window as campaign
+    return campaign.limit(request)
+
+
 def attest(request, server):
     """Run on white: reopen exact manifests/acceptance AND hash every NAS entry."""
     context(request)
+    if 'freshness_policy' in request:
+        import capacity_3520_window as campaign
+        return campaign.attest(request, server)
     responses = {}
     started = time.time()
     for pin in request['manifests']:
@@ -63,12 +77,16 @@ def validate(snapshot, expected, plan_identity, pins, now=None):
     request = snapshot['request']
     now = context(request, now)
     if (snapshot.get('protocol') != PROTOCOL or request['plan_identity'] != plan_identity
+            or request.get('freshness_policy') != expected.get('freshness_policy')
             or request['nonce'] != expected['nonce'] or request['launch_id'] != expected['launch_id']
             or set(request['manifests']) != set(pins)
             or set(snapshot['responses']) != set(pins)):
         raise RuntimeError('Boundary launch/plan/manifest mismatch')
     if not request['issued'] <= snapshot['started'] <= snapshot['finished'] <= now <= request['expires']:
         raise RuntimeError('Boundary verification time mismatch')
+    if 'freshness_policy' in request:
+        import capacity_3520_window as campaign
+        campaign.validate(snapshot, now)
     return snapshot
 
 
@@ -94,7 +112,7 @@ def collect(argv, request, timeout=900):
     import tempfile
     context(request)
     if (not isinstance(argv, list) or not argv or any(not isinstance(s, str) for s in argv)
-            or type(timeout) not in (int, float) or not 0 < timeout <= 900):
+            or type(timeout) not in (int, float) or not 0 < timeout <= window_seconds(request)):
         raise RuntimeError('Invalid controller transport')
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
         try:
@@ -129,6 +147,9 @@ def gate(root, plan, identity):
     """
     config = dict(plan['offload_remote'], plan_identity=identity,
                   manifest_pins=list(plan['offload_manifests'].values()))
+    if 'freshness_policy' in config:
+        import capacity_3520_window as campaign
+        campaign.check_plan(plan)
     snapshot = json.loads(remote.safe(str(Path(config['snapshot']).parent), Path(config['snapshot']).name).read_text())
     validate(snapshot, config, identity, config['manifest_pins'])
     state = json.loads((root/'state.json').read_text())

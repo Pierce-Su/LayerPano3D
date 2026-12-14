@@ -1,0 +1,26 @@
+{
+  "observation-1797253073037758356.json": {
+    "bytes": 10106,
+    "sha256": "d5c92cfe57aec7496419a419335331f8247a5544a40ea1a90bd1827d36b7c35b"
+  },
+  "persist636_followup.py": {
+    "bytes": 760,
+    "sha256": "fdc964aec31ac2f2d08f0efbb494d7877992b10de4097d98c632a8e5922307dc"
+  },
+  "run636-final-verification.log": {
+    "bytes": 2629,
+    "sha256": "2e264ff404283081dfff33abc81cb47eb3d137a864c6cab846478482fccfdb2f"
+  },
+  "run636-observation-followup.log": {
+    "bytes": 10107,
+    "sha256": "d9ee4d7a6d3a12f6404ad7930dedadc3daefdb8bbbf1715d40a51d09467e2823"
+  },
+  "run636-watchdog-followup.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verify636.py": {
+    "bytes": 1624,
+    "sha256": "486e8b9dc4305e27a06a82be9c87f30d1151e1d55778b291cd5128ff83ed99da"
+  }
+}

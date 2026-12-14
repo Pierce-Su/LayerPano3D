@@ -1,0 +1,38 @@
+{
+  "inventory_files": 38,
+  "zip_files": 39,
+  "zip_crc": "PASS",
+  "head": "65a15be3d94e521591650551cddd0eba0a86076e",
+  "remote_exact": true,
+  "binding_verified": true,
+  "observation_utc": "2026-12-14T12:57:52.783981+00:00",
+  "completed": 56,
+  "pending": 11,
+  "failed": [
+    {
+      "index": 568,
+      "reason": "method_failed/no_retained_foreground"
+    }
+  ],
+  "stage": "gs",
+  "index": 833,
+  "free_bytes": 142676983808,
+  "gpu": "4930 MiB, 0 %\n",
+  "models": [
+    {
+      "argv": "/workspace/layerpano3d-a6000/native/bin/time -v -o /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/time.txt /workspace/layerpano3d-a6000/venv/bin/python run_layerpano.py --input_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/stage_6_traindata/payload --save_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/payload ",
+      "pid": 135420
+    },
+    {
+      "argv": "/workspace/layerpano3d-a6000/venv/bin/python run_layerpano.py --input_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/stage_6_traindata/payload --save_dir /workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0833/.stage_7_gs.partial-c6015aeeee8d49348e0ff32867746c83/payload ",
+      "pid": 135421
+    }
+  ],
+  "active": [
+    {
+      "scene": "index_0833",
+      "log_bytes": 340294,
+      "log_tail": "\n 76%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c  | 744103/979333 [00:07<00:02, 101063.93it/s]\n 77%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b  | 754210/979333 [00:07<00:02, 101055.23it/s]\n 78%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a  | 764316/979333 [00:07<00:02, 100904.38it/s]\n 79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 774407/979333 [00:07<00:02, 100817.87it/s]\n 80%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 784489/979333 [00:07<00:01, 100721.64it/s]\n 81%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 794562/979333 [00:07<00:01, 100454.98it/s]\n 82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 804608/979333 [00:08<00:01, 100383.07it/s]\n 83%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e | 814675/979333 [00:08<00:01, 100467.66it/s]\n 84%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 824722/979333 [00:08<00:01, 100466.38it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 834791/979333 [00:08<00:01, 100532.26it/s]"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "batch": "/workspace/outputs/layerpano3d-vvt-batch70-65255216",
+  "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+  "plan": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json",
+  "predecessor_module_sha256": "e1b15c034395a28a177d759fe8102fe16e530fbcf3ce52003547dd6562cfcd5b",
+  "source_root": "/workspace/outputs/layerpano3d-backup-campaign-t_07c283e2-v1"
+}

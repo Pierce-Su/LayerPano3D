@@ -1,0 +1,7 @@
+{
+  "runtime": "88ac4e2ce9f9fa87d97c525cc0ad659ff46af944",
+  "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+  "base": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete",
+  "expires": 1797254468.2901142,
+  "plan_sha": "f128cef0a4dfa22e4c932a8bfebc828166c14b9b2dfa8d4be9458d7e54a04578"
+}

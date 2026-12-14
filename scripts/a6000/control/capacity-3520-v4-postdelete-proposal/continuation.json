@@ -1,0 +1,24 @@
+{
+  "actual_deleted_bytes": 124106941107,
+  "actual_deleted_files": 7074,
+  "cleanup_allowed": false,
+  "delete_phase": "FORBIDDEN",
+  "new_cleanup_result_must_not_be_forged": true,
+  "new_plan_identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+  "original_cleanup_command": "python execute628.py cleanup",
+  "original_cleanup_result_exists": false,
+  "original_command_exit": 1,
+  "original_predecessor": "352032b855f2011308f237de668036cfad8da481dd5454807d4bbb7f7049f69c",
+  "parent_proof": {
+    "candidate": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/exact-cleanup-candidate.json",
+    "candidate_sha256": "c0a88563ed1cfc8ed2e0f3ad78cb1d022c1ad3a3a36012e69851b2809c226b1e",
+    "ledger": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/deletion-ledger.jsonl",
+    "ledger_sha256": "33c8d11bff487df4a0da0791f2a4eb4c7576d5efc36953c8d0c3b78f0d1851ea",
+    "parent_identity": "5a03657e0a5d4b547144881098f0e949d67443c971185b5ac8d73deb6b103433",
+    "schema": "layerpano-3520-postdelete-derived/v1",
+    "snapshot": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/snapshot.json",
+    "snapshot_sha256": "d955f98612ddf010e0d565f3e9196f4a80abe61d7a0e86a81e4d75e82296ffd5",
+    "status": "ALREADY_EXECUTED"
+  },
+  "status": "ALREADY_EXECUTED"
+}

@@ -1,0 +1,33 @@
+/home/pierce/.hermes/kanban/workspaces/t_07c283e2/run631-parent-readback-1797251266696651279.json
+{
+  "utc": 1797251266.5238729,
+  "status": "PARENT_AND_FINAL_LEDGER_READBACK_PASS",
+  "files": 7074,
+  "bytes": 124106941107,
+  "newpath_absent": true,
+  "parent_identity": "5a03657e0a5d4b547144881098f0e949d67443c971185b5ac8d73deb6b103433",
+  "parent_snapshot_sha": "d955f98612ddf010e0d565f3e9196f4a80abe61d7a0e86a81e4d75e82296ffd5",
+  "ledger_sha": "33c8d11bff487df4a0da0791f2a4eb4c7576d5efc36953c8d0c3b78f0d1851ea",
+  "issued": 1797247268.2901142,
+  "expires": 1797254468.2901142,
+  "delete_replayed": false,
+  "launched": false,
+  "remote_mutations": 0
+}
+{
+  "utc": 1797251272.3273866,
+  "owner": {
+    "pid": 3244935,
+    "argv": [
+      "/mnt/NAS/E3DQA_project/assets/vv_t/LayerPano3D/_provenance/batch70-65255216-t_07c283e2/campaign-direct-v1/campaign_backup.py",
+      "worker"
+    ],
+    "started_utc": "2026-12-13T14:07:57.392214+00:00"
+  },
+  "files": 14092,
+  "bytes": 172522510083,
+  "hash_processes": [],
+  "stat_samples": 38,
+  "full_NAS_sizeSHA": false,
+  "remote_mutations": 0
+}

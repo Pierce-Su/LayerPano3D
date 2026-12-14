@@ -1,0 +1,37 @@
+{
+  "approved": false,
+  "argv": [
+    "/workspace/layerpano3d-a6000/venv/bin/python",
+    "-u",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime/scripts/a6000/native_compact.py",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216",
+    "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json"
+  ],
+  "base": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete",
+  "candidate_bytes": 124106941107,
+  "candidate_files": 7074,
+  "cleanup": "ALREADY_EXECUTED; NEVER REPLAY",
+  "commit": "88ac4e2ce9f9fa87d97c525cc0ad659ff46af944",
+  "data_changed": false,
+  "exit_path": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-driver-exit-def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd.json",
+  "expires": 1797254468.2901142,
+  "identity": "def1697c916e7deb3ed1d83e499c69bb0d91ac5d4407b9ef1f364b805b0ad1fd",
+  "old_staged_base": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200",
+  "original_issued": 1797247268.2901142,
+  "parent_proof": {
+    "candidate": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/exact-cleanup-candidate.json",
+    "candidate_sha256": "c0a88563ed1cfc8ed2e0f3ad78cb1d022c1ad3a3a36012e69851b2809c226b1e",
+    "ledger": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/deletion-ledger.jsonl",
+    "ledger_sha256": "33c8d11bff487df4a0da0791f2a4eb4c7576d5efc36953c8d0c3b78f0d1851ea",
+    "parent_identity": "5a03657e0a5d4b547144881098f0e949d67443c971185b5ac8d73deb6b103433",
+    "schema": "layerpano-3520-postdelete-derived/v1",
+    "snapshot": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v3-7200/snapshot.json",
+    "snapshot_sha256": "d955f98612ddf010e0d565f3e9196f4a80abe61d7a0e86a81e4d75e82296ffd5",
+    "status": "ALREADY_EXECUTED"
+  },
+  "pins_changed": false,
+  "plan_remote": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/plan.json",
+  "runtime": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/control/capacity-3520-v4-postdelete/runtime",
+  "status": "FOCUSED REVIEW REQUIRED"
+}

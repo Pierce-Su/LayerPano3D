@@ -1,0 +1,15 @@
+{
+  "bytes": 124106941107,
+  "delete_replayed": false,
+  "expires": 1797254468.2901142,
+  "files": 7074,
+  "issued": 1797247268.2901142,
+  "launched": false,
+  "ledger_sha": "33c8d11bff487df4a0da0791f2a4eb4c7576d5efc36953c8d0c3b78f0d1851ea",
+  "newpath_absent": true,
+  "parent_identity": "5a03657e0a5d4b547144881098f0e949d67443c971185b5ac8d73deb6b103433",
+  "parent_snapshot_sha": "d955f98612ddf010e0d565f3e9196f4a80abe61d7a0e86a81e4d75e82296ffd5",
+  "remote_mutations": 0,
+  "status": "PARENT_AND_FINAL_LEDGER_READBACK_PASS",
+  "utc": 1797251266.5238729
+}

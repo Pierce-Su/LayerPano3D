@@ -1,0 +1,14 @@
+{
+  "schema": "agent-manual-mountain-v1",
+  "author": "developer agent visual annotation; NOT model segmentation or human approval",
+  "source_rgb_sha256": "cc3badc9a1eacf0ab72af898de79fbf16688fe6e63b91fda474f3b6f71757f4a",
+  "image_size_wh": [2048, 1024],
+  "coordinate_system": "original ERP pixels, x right, y down; inclusive Pillow polygon vertices",
+  "selection": "Conservative visible cliffs and upper grass slopes only. Deliberately omit foreground grass, small distant hills, waterfall/mist and uncertain boundary strips. Lower polygon edge partly cuts inside land: incomplete auxiliary mask, not a full mountain segmentation.",
+  "rule": "Union the two hand-traced polygons, then exclude every pixel already assigned to sand2/sky1/water3. Do not fill any other unassigned pixels. No depth threshold or depth flattening.",
+  "polygons": [
+    {"name": "left_cliff_upper_slope", "vertices": [[0,134],[38,132],[83,135],[130,145],[185,151],[230,164],[282,173],[325,194],[375,206],[411,226],[433,218],[471,235],[505,250],[523,277],[545,293],[569,326],[585,346],[628,357],[670,374],[718,395],[750,411],[770,438],[807,444],[839,468],[864,493],[875,514],[810,519],[747,523],[678,525],[602,532],[568,548],[538,542],[503,530],[467,520],[430,517],[401,505],[370,501],[340,494],[312,484],[277,480],[248,477],[218,484],[186,485],[155,477],[125,468],[97,459],[72,465],[42,486],[0,499]]},
+    {"name": "right_cliff_upper_slope", "vertices": [[1603,128],[1640,121],[1695,116],[1743,117],[1786,111],[1815,109],[1875,113],[1930,120],[1980,123],[2047,134],[2047,496],[2005,487],[1975,492],[1947,509],[1925,514],[1910,490],[1891,463],[1870,441],[1840,420],[1808,408],[1768,402],[1734,405],[1704,417],[1674,433],[1648,448],[1629,446],[1625,399],[1621,346],[1618,292],[1613,239],[1608,186]]}
+  ],
+  "seam_policy": "Both cliff polygons touch the ERP edges with similar skyline heights. Their intentionally incomplete lower edges need not match pixel-perfectly. Explicitly inspect wrap in yaw180 and raw/smooth edge diagnostics."
+}

@@ -148,7 +148,6 @@ def main(execute=False):
     finally:
         state['ended_utc']=utc();b.save(ROOT/'state.json',state)
         b.save(ROOT/'driver-exit.json',dict(exit=code,utc=utc(),pid=os.getpid()))
-        subprocess.run(['tmux','wait-for','-S',EVENT],check=False)
     return code
 
 

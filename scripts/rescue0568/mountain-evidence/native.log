@@ -1,0 +1,4 @@
+Sorted Panoptic: [('AGENT_MANUAL_cliff_upper_slope', 4), ('sand', 2)]
+Sorted Panoptic Depth Levels: [15919.035132780411, 50655.94490590123]
+==================== Kmeans in 2 clusters
+KMeans: [1, 0]

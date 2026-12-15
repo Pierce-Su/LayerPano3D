@@ -1,0 +1,26 @@
+{
+  "actual_child_os_exit": 0,
+  "command": [
+    "/workspace/layerpano3d-a6000/venv/bin/python",
+    "/workspace/rescue-sand-mountain-0568-checkout-t_96fe6f92/scripts/rescue0568/verify_mountain.py",
+    "--native-child"
+  ],
+  "utc": "2026-12-15T07:06:24.218958+00:00",
+  "verification": "fresh-process exact-mask/native-tail replay; no inference; identical native raw/smooth mask SHA",
+  "images_decoded": 40,
+  "qa": [
+    {
+      "folder": "rgb_spherical_check",
+      "views": 10,
+      "hashes_valid": true
+    },
+    {
+      "folder": "distinct-overlay_spherical_check",
+      "views": 10,
+      "hashes_valid": true
+    }
+  ],
+  "original_tree_unchanged": true,
+  "source_sha_valid": true,
+  "masked_depth_exact": true
+}

@@ -1,0 +1,36 @@
+{
+  "pid": 156984,
+  "utc": "2026-12-15T07:00:39.521915+00:00",
+  "argv": [
+    "scripts/rescue0568/mountain.py"
+  ],
+  "code_commit": "01254840923d57a11062638ba6877adda784ca94",
+  "command": "source /workspace/layerpano3d-a6000/env.sh; python scripts/rescue0568/mountain.py",
+  "source_receipt": {
+    "/workspace/inputs/layerpano3d-t_137e52b7/generation-output-t_137e52b7/LayerPano3D/photorealistic/index_0568/stage_1_t2p/rgb.png": {
+      "source_uri": "vast://65255216/workspace/inputs/layerpano3d-t_137e52b7/generation-output-t_137e52b7/LayerPano3D/photorealistic/index_0568/stage_1_t2p/rgb.png",
+      "sha256": "cc3badc9a1eacf0ab72af898de79fbf16688fe6e63b91fda474f3b6f71757f4a",
+      "bytes": 1744562
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/depth.npy": {
+      "source_uri": "vast://65255216/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/depth.npy",
+      "sha256": "a87e2f4afdd094b4d94a31eab376c07395efc4ee2871b5a911ed6edb1a611d76",
+      "bytes": 16777344
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth_pred.png": {
+      "source_uri": "vast://65255216/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth_pred.png",
+      "sha256": "782953956f69146ce6d0599959a3f220bbf6f530629a920898a81ce618d876c4",
+      "bytes": 919703
+    },
+    "/workspace/rescue-sand-0568-checkout-t_90e5c7bb/gen_autolayering.py": {
+      "source_uri": "vast://65255216/workspace/rescue-sand-0568-checkout-t_90e5c7bb/gen_autolayering.py",
+      "sha256": "81696fd6c82c4ebb9f2ac16c0f66bafe23a5ea6133bbc8b74ae4d86c084faf14",
+      "bytes": 13021
+    }
+  },
+  "cache_sha": "e6225aaead6645b3cec26c6c7fe479367030c5e95219d0d16cdded170ffdd726",
+  "annotation_sha": "9ae6aed0353bfea2ef3d0f1a157e8bd7c7ed7b9b0682645efee38c12f6a84f3e",
+  "native_sha": "81696fd6c82c4ebb9f2ac16c0f66bafe23a5ea6133bbc8b74ae4d86c084faf14",
+  "seed": 42,
+  "scope": "auxiliary agent-manual polygons + cached native AST tail, NOT full native stage3"
+}

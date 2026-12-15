@@ -1,0 +1,167 @@
+{
+  "metrics": {
+    "sand": {
+      "raw_pixels": 451227,
+      "smooth_pixels": 502778,
+      "raw_class_pixels": {
+        "0": 0,
+        "1": 0,
+        "2": 451227,
+        "3": 0
+      },
+      "smooth_class_pixels": {
+        "0": 33720,
+        "1": 0,
+        "2": 449050,
+        "3": 20008
+      },
+      "panodepth": {
+        "pixels": 451227,
+        "min": 0.2,
+        "max": 0.8279876709274842,
+        "mean": 0.28614745962770777,
+        "std": 0.10428419201067224,
+        "quantiles": {
+          "p0": 0.2,
+          "p25": 0.21446303779743028,
+          "p50": 0.24743016867064718,
+          "p75": 0.322882821740551,
+          "p100": 0.8279876709274842
+        },
+        "native_statistic": 0.3124062946087031,
+        "unique_values": 344271
+      },
+      "native_ordering_depth": {
+        "pixels": 451227,
+        "min": 5304.0,
+        "max": 65535.0,
+        "mean": 45334.10499593331,
+        "std": 11914.70232037763,
+        "quantiles": {
+          "p0": 5304.0,
+          "p25": 38283.0,
+          "p50": 46591.0,
+          "p75": 54607.0,
+          "p100": 65535.0
+        },
+        "native_statistic": 50655.94490590123,
+        "unique_values": 54820
+      },
+      "raw_seam_xor_pixels": 3,
+      "smooth_seam_xor_pixels": 143
+    },
+    "mountain": {
+      "raw_pixels": 353516,
+      "smooth_pixels": 414299,
+      "raw_class_pixels": {
+        "0": 353516,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "smooth_class_pixels": {
+        "0": 402134,
+        "1": 3298,
+        "2": 3058,
+        "3": 5809
+      },
+      "panodepth": {
+        "pixels": 353516,
+        "min": 0.4841500558566823,
+        "max": 0.8966460556852281,
+        "mean": 0.635986141811337,
+        "std": 0.0899170151960316,
+        "quantiles": {
+          "p0": 0.4841500558566823,
+          "p25": 0.5659925126891141,
+          "p50": 0.6110661845241554,
+          "p75": 0.6871695144791479,
+          "p100": 0.8966460556852281
+        },
+        "native_statistic": 0.6669785145411948,
+        "unique_values": 341301
+      },
+      "native_ordering_depth": {
+        "pixels": 353516,
+        "min": 2781.0,
+        "max": 21636.0,
+        "mean": 13675.364206994875,
+        "std": 4634.077291543213,
+        "quantiles": {
+          "p0": 2781.0,
+          "p25": 9924.0,
+          "p50": 15470.0,
+          "p75": 17410.0,
+          "p100": 21636.0
+        },
+        "native_statistic": 15919.035132780411,
+        "unique_values": 18083
+      },
+      "raw_seam_xor_pixels": 3,
+      "smooth_seam_xor_pixels": 393
+    }
+  },
+  "polygon_pixels": 354359,
+  "polygon_excluded_known_classes": {
+    "1": 0,
+    "2": 192,
+    "3": 651
+  },
+  "raw_overlap": 0,
+  "smooth_overlap": 7603,
+  "native_layers": [
+    {
+      "path": "/workspace/outputs/rescue-sand-mountain-0568-t_96fe6f92/native/layer0/layer0_mask.png",
+      "pixels": 451227,
+      "membership": {
+        "sand": 451227,
+        "mountain": 0
+      },
+      "sha256": "936ec530ae81a51c44ae31d265fc8717a6c9143d2e0807070b2694face5baf15"
+    },
+    {
+      "path": "/workspace/outputs/rescue-sand-mountain-0568-t_96fe6f92/native/layer1/layer1_mask.png",
+      "pixels": 353516,
+      "membership": {
+        "sand": 0,
+        "mountain": 353516
+      },
+      "sha256": "69608de824ba83b72136e21b0064546517a0f01ae255a32f9c396a0bb35cd2a7"
+    }
+  ],
+  "sorted_panoptic": [
+    [
+      "AGENT_MANUAL_cliff_upper_slope",
+      4
+    ],
+    [
+      "sand",
+      2
+    ]
+  ],
+  "panoptic_depths": [
+    50655.94490590123,
+    15919.035132780411
+  ],
+  "native_cluster_centers": [
+    50655.94490590123,
+    15919.03513278041
+  ],
+  "native_cluster_labels": [
+    0,
+    1
+  ],
+  "original_and_sand_tree_unchanged": true,
+  "depth_finite": true,
+  "depth_values_unchanged": true,
+  "annotation_source": "agent-manual conservative incomplete polygons; exclusion by existing known labels",
+  "ordering_convention": "native depth_pred higher=nearer (DepthAnything relative inverse depth); sorted ascending then reverse layer indices; statistic mean of sorted values after bottom quartile removed",
+  "limitations": [
+    "semantic masks do not guarantee disjoint depth distributions",
+    "native smooth is unconstrained and not wrap-aware",
+    "no downstream/valid3D claim",
+    "manual score1 is adapter metadata, NOT model confidence"
+  ],
+  "seconds": 18.329101085662842,
+  "exit": 0
+}

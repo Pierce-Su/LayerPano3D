@@ -1,0 +1,12 @@
+{
+  "reviewer": "developer agent visual inspection (not human approval)",
+  "utc": 1797317323.9324915,
+  "images": {
+    "preflight-rgb-depth-sand.jpg": "f554bd777b1d284c288f9352199c439b9f04e370c03ca8625adc06754954a320",
+    "baseline-vs-rescue.jpg": "540257425b7c43d55ea69399c47ec9e244f1469b22692e6118771bfa342daf34",
+    "native-smoothing-caveat.jpg": "dd2d4dc09358bf0e197711b84d425361b46153a6392b56937f48380beb5a2caf"
+  },
+  "verdict": "Bounded filter repair demonstrated; downstream scientific validity NOT established",
+  "observed": "Raw mask plausibly follows dark-sand foreground shore; excludes lake interior/sky. Cliffs/grass/most rocks absent. Native smoothed mask has visible added rim toward water/grass; known neighboring unassigned/water coverage is NOT a semantic reassignment. No full spherical or 3D QA.",
+  "limits": "One fixed realization, no threshold/class sweep. Original method_failed unchanged. No downstream stages authorized or executed."
+}

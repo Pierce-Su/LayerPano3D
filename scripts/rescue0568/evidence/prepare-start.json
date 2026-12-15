@@ -1,0 +1,206 @@
+{
+  "pid": 155810,
+  "utc": 1797317044.848547,
+  "argv": [
+    "scripts/rescue0568/experiment.py",
+    "prepare"
+  ],
+  "seed": 42,
+  "checkpoint": {
+    "/workspace/layerpano3d-a6000/hf/hub/models--shi-labs--oneformer_coco_swin_large/snapshots/3a263017ca5c75adbea145f25f81b118243d4394/config.json": {
+      "bytes": 82597,
+      "sha256": "d808e377cd3c405b3612ca3868df30126f3139aaa24d02c8f7019ea1f8cfe133"
+    },
+    "/workspace/layerpano3d-a6000/hf/hub/models--shi-labs--oneformer_coco_swin_large/snapshots/3a263017ca5c75adbea145f25f81b118243d4394/merges.txt": {
+      "bytes": 524619,
+      "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+    },
+    "/workspace/layerpano3d-a6000/hf/hub/models--shi-labs--oneformer_coco_swin_large/snapshots/3a263017ca5c75adbea145f25f81b118243d4394/preprocessor_config.json": {
+      "bytes": 6822,
+      "sha256": "b3fbbcf41080857fbb94ebc8206ffe60469684942536a5fa2781ec544c0a2c3d"
+    },
+    "/workspace/layerpano3d-a6000/hf/hub/models--shi-labs--oneformer_coco_swin_large/snapshots/3a263017ca5c75adbea145f25f81b118243d4394/pytorch_model.bin": {
+      "bytes": 879397581,
+      "sha256": "36d01ceb971e9b3824bf35de022cd3148aad0c928f6365302db492a4cff6bf2b"
+    },
+    "/workspace/layerpano3d-a6000/hf/hub/models--shi-labs--oneformer_coco_swin_large/snapshots/3a263017ca5c75adbea145f25f81b118243d4394/special_tokens_map.json": {
+      "bytes": 472,
+      "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac"
+    },
+    "/workspace/layerpano3d-a6000/hf/hub/models--shi-labs--oneformer_coco_swin_large/snapshots/3a263017ca5c75adbea145f25f81b118243d4394/tokenizer_config.json": {
+      "bytes": 806,
+      "sha256": "7787ca0ee071c10ff18de14137e65918c22761cf0f431e8b9ac63bc324ad6de2"
+    },
+    "/workspace/layerpano3d-a6000/hf/hub/models--shi-labs--oneformer_coco_swin_large/snapshots/3a263017ca5c75adbea145f25f81b118243d4394/vocab.json": {
+      "bytes": 1059962,
+      "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    }
+  },
+  "sources": {
+    "/workspace/inputs/layerpano3d-t_137e52b7/generation-output-t_137e52b7/LayerPano3D/photorealistic/index_0568/stage_1_t2p/rgb.png": {
+      "source_uri": "vast://65255216/workspace/inputs/layerpano3d-t_137e52b7/generation-output-t_137e52b7/LayerPano3D/photorealistic/index_0568/stage_1_t2p/rgb.png",
+      "sha256": "cc3badc9a1eacf0ab72af898de79fbf16688fe6e63b91fda474f3b6f71757f4a",
+      "bytes": 1744562
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/depth.npy": {
+      "source_uri": "vast://65255216/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/depth.npy",
+      "sha256": "a87e2f4afdd094b4d94a31eab376c07395efc4ee2871b5a911ed6edb1a611d76",
+      "bytes": 16777344
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth_pred.png": {
+      "source_uri": "vast://65255216/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth_pred.png",
+      "sha256": "782953956f69146ce6d0599959a3f220bbf6f530629a920898a81ce618d876c4",
+      "bytes": 919703
+    },
+    "/workspace/rescue-sand-0568-checkout-t_90e5c7bb/gen_autolayering.py": {
+      "source_uri": "vast://65255216/workspace/rescue-sand-0568-checkout-t_90e5c7bb/gen_autolayering.py",
+      "sha256": "81696fd6c82c4ebb9f2ac16c0f66bafe23a5ea6133bbc8b74ae4d86c084faf14",
+      "bytes": 13021
+    }
+  },
+  "historical_before": {
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/disk.jsonl": {
+      "bytes": 337,
+      "sha256": "654da2bbc222445ddea26c513f3f628af3eb34c1e27e39e38881069f6a5122ed"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/exit.json": {
+      "bytes": 341,
+      "sha256": "5ee11651c6fbdedf6ebb941fcfe709b690feda41a0a90998912b37450cc0212a"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/gpu.csv": {
+      "bytes": 879,
+      "sha256": "369965454354f64a10b8df3cf04532ae2e83127a0aa2cb6303ce959b48c5b2ab"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/job.json": {
+      "bytes": 464,
+      "sha256": "ad8ebf5b43d45be02584db6aeb1ba0c9510a1d5720823e525e7f681f005a8626"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/launch-intent.json": {
+      "bytes": 454,
+      "sha256": "c268127cbd4e8f0676aef265d3781bc68eac269702d7bef2095d4d1359bd6d77"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth.npy": {
+      "bytes": 16777344,
+      "sha256": "a87e2f4afdd094b4d94a31eab376c07395efc4ee2871b5a911ed6edb1a611d76"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth.png": {
+      "bytes": 1777896,
+      "sha256": "2701f253d8ae27946cf469c9e52aca6704086eb044e80b088e950111518be22f"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth_pred.png": {
+      "bytes": 919703,
+      "sha256": "782953956f69146ce6d0599959a3f220bbf6f530629a920898a81ce618d876c4"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth_rgb.png": {
+      "bytes": 168668,
+      "sha256": "ea507df4e3b818d94793af68f6ad2d25f236bc20ad3eb523433a66f4e30ed7c1"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/pcd_rgb.ply": {
+      "bytes": 31457461,
+      "sha256": "b131c7c384ca001cdfd8926749e9b36d0eb4087c1344c03af7027e0d4acf52c7"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/rgb.png": {
+      "bytes": 1744562,
+      "sha256": "cc3badc9a1eacf0ab72af898de79fbf16688fe6e63b91fda474f3b6f71757f4a"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/prepared.json": {
+      "bytes": 2414,
+      "sha256": "747c65cec7b7519de9dad5c4cfe8c24160370d2711fc6145e9cdd82f064492d3"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/space-precopy.json": {
+      "bytes": 164,
+      "sha256": "d11712b6964a2f7f4ce529792cecff61a9cabed07955c6d289dd2923ff690e67"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/space-prelaunch.json": {
+      "bytes": 157,
+      "sha256": "330ec72e8e5ca5c82483d54bfd6d593c8835d1d3a6a9fbca059cfc45d77711cc"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/stdout.log": {
+      "bytes": 2578,
+      "sha256": "e2a3b6bab5c47d9a84eceb51f08fd27dc110103ba069fadf70c6aa67266093f1"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/time.txt": {
+      "bytes": 992,
+      "sha256": "fd7c6b42391b626c884e1bd436a2a769bd9645d66a44ffe015ba001f00664a3c"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.storage/migration-3e5106ee0701596a103549fd1bbde56da7cc350d8b1d4b200d11bfe56c168bed.json": {
+      "bytes": 2802,
+      "sha256": "21c9a0a1fe332b43b5a7d3f2a09277a5c392fc7008fe96558450bc1444fb0059"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/artifacts.json": {
+      "bytes": 1992,
+      "sha256": "7ec59681ed4211bd5ad84ee666eea606f294d188d59ec54b56eb4ea72eccf428"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/disk.jsonl": {
+      "bytes": 659,
+      "sha256": "4e75fd34070d522894b818502cb54ab55e52bac61088ebc4a7cf40f3cd6f7c2b"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/exit.json": {
+      "bytes": 343,
+      "sha256": "8bc3a54bd09cb0e330a85b6672cdfa85de4925d0eb322ac5987850d28f9ff4cc"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/gpu.csv": {
+      "bytes": 1935,
+      "sha256": "13a3bceb062767e8aa635ebfe4257dd2ea5a45ba93945894ddf5af6c7bf4c905"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/job.json": {
+      "bytes": 621,
+      "sha256": "82eead4f5ba96a0d283f9c693216ff09b83d8f2fc65bcb0ad03c39af7078dc30"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/launch-intent.json": {
+      "bytes": 611,
+      "sha256": "9462de15159d2c6050f8944ba24eff14b1edffc66a1d563aaafcad868339ae9c"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/depth.npy": {
+      "bytes": 16777344,
+      "sha256": "a87e2f4afdd094b4d94a31eab376c07395efc4ee2871b5a911ed6edb1a611d76"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/depth.png": {
+      "bytes": 1777896,
+      "sha256": "2701f253d8ae27946cf469c9e52aca6704086eb044e80b088e950111518be22f"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/depth_rgb.png": {
+      "bytes": 168668,
+      "sha256": "ea507df4e3b818d94793af68f6ad2d25f236bc20ad3eb523433a66f4e30ed7c1"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/pcd_rgb.ply": {
+      "bytes": 31457461,
+      "sha256": "b131c7c384ca001cdfd8926749e9b36d0eb4087c1344c03af7027e0d4acf52c7"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/rgb.png": {
+      "bytes": 1744562,
+      "sha256": "cc3badc9a1eacf0ab72af898de79fbf16688fe6e63b91fda474f3b6f71757f4a"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/prepared.json": {
+      "bytes": 589,
+      "sha256": "f15e2109618cabc27f0368591a4746e43eb02f6c9ecf3969d974ab34f14f613a"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/receipt.json": {
+      "bytes": 994,
+      "sha256": "a5b139eec4bbc87a4406d68a6a6f3768d3be96159206e44744fd844975e6a7bf"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/space-precopy.json": {
+      "bytes": 157,
+      "sha256": "39ccfcff34c7ca33f422c0f664c9ecdefeb62834ffb422ff0547e0f57cd6053e"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/space-prelaunch.json": {
+      "bytes": 157,
+      "sha256": "90c95d4c5585ab1aba2b9d30c3e51991ba91cbebe3e173e518240e72159269d3"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/stdout.log": {
+      "bytes": 33153,
+      "sha256": "c124f696da9813b9924a503d264784183bd5edc20bb713e9a18dfa35e66b4eb4"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/time.txt": {
+      "bytes": 1135,
+      "sha256": "72060bdaf25382821d0c89d5c78faf4c85e4079d470eb9b4e44c03af3e14582d"
+    },
+    "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/storage-index.json": {
+      "bytes": 363,
+      "sha256": "ae3d3e05dc7b9ae1d217171d03631fcc933be9d80c80ccf6dae3e938acc510a2"
+    }
+  },
+  "native_sha": "81696fd6c82c4ebb9f2ac16c0f66bafe23a5ea6133bbc8b74ae4d86c084faf14",
+  "code_sha": "9f1c081bb21fffc17bdefcd056c868dfa9bd4014fb3cacc91c48a81d08508786",
+  "limitation": "New fixed-seed diagnostic, not historical prediction recovery."
+}

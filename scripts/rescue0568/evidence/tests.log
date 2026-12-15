@@ -1,0 +1,16 @@
+test_execute_real_native_tail_fixture (test_experiment.Contract) ... Zero Instance Detected!!!!!
+Sorted Panoptic: [('sand', 1)]
+Sorted Panoptic Depth Levels: [2749.5]
+==================== Kmeans in 1 clusters
+KMeans: [0]
+ok
+test_invalid_labels_rejected (test_experiment.Contract) ... ok
+test_native_pin (test_experiment.Contract) ... ok
+test_no_downstream (test_experiment.Contract) ... ok
+test_only_sand_removed (test_experiment.Contract) ... ok
+test_tail_preserved (test_experiment.Contract) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.072s
+
+OK

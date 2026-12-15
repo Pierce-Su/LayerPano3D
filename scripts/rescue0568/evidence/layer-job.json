@@ -1,0 +1,10 @@
+{
+  "pid": 155879,
+  "argv": [
+    "/bin/bash",
+    "-lc",
+    "source /workspace/layerpano3d-a6000/env.sh; export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1; exec /workspace/layerpano3d-a6000/venv/bin/python scripts/rescue0568/experiment.py layer"
+  ],
+  "utc": 1797317108.390542,
+  "commit": "1d131a09c44f57dc8ca5393a95d3a328683ab1d1"
+}

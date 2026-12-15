@@ -1,0 +1,154 @@
+{
+  "utc": 1797317182.2638776,
+  "historical_0568_unchanged": true,
+  "model_all_files_match_prior_diagnostic": true,
+  "raw_pixels": 451227,
+  "raw_coverage_percent": 21.51618003845215,
+  "unassigned_pixels": 765362,
+  "unassigned_percent": 36.495304107666016,
+  "smooth_pixels": 502778,
+  "smooth_coverage_percent": 23.974323272705078,
+  "smooth_added_pixels": 53728,
+  "smooth_removed_raw_pixels": 2177,
+  "smooth_unassigned_pixels": 33720,
+  "smooth_sky_pixels": 0,
+  "smooth_water_pixels": 20008,
+  "postprocess_signature": "(self, outputs, threshold: float = 0.5, mask_threshold: float = 0.5, overlap_mask_area_threshold: float = 0.8, label_ids_to_fuse: Optional[Set[int]] = None, target_sizes: Optional[List[Tuple[int, int]]] = None) -> List[Dict]",
+  "decoded_images": [
+    {
+      "path": "sand_mask.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "L",
+      "sha256": "936ec530ae81a51c44ae31d265fc8717a6c9143d2e0807070b2694face5baf15",
+      "source_symlink": false
+    },
+    {
+      "path": "preflight-rgb-depth-sand.jpg",
+      "size": [
+        1024,
+        560
+      ],
+      "mode": "RGB",
+      "sha256": "f554bd777b1d284c288f9352199c439b9f04e370c03ca8625adc06754954a320",
+      "source_symlink": false
+    },
+    {
+      "path": "baseline-vs-rescue.jpg",
+      "size": [
+        1024,
+        560
+      ],
+      "mode": "RGB",
+      "sha256": "540257425b7c43d55ea69399c47ec9e244f1469b22692e6118771bfa342daf34",
+      "source_symlink": false
+    },
+    {
+      "path": "baseline/rgb.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "cc3badc9a1eacf0ab72af898de79fbf16688fe6e63b91fda474f3b6f71757f4a",
+      "source_symlink": true
+    },
+    {
+      "path": "baseline/depth_pred.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "I;16",
+      "sha256": "782953956f69146ce6d0599959a3f220bbf6f530629a920898a81ce618d876c4",
+      "source_symlink": true
+    },
+    {
+      "path": "rescue/rgb.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "cc3badc9a1eacf0ab72af898de79fbf16688fe6e63b91fda474f3b6f71757f4a",
+      "source_symlink": true
+    },
+    {
+      "path": "rescue/depth_pred.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "I;16",
+      "sha256": "782953956f69146ce6d0599959a3f220bbf6f530629a920898a81ce618d876c4",
+      "source_symlink": true
+    },
+    {
+      "path": "rescue/layer_mask_visualization.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "420d1ca39a818deff5686d6ac9722c9f403d62ea8d5f017f8cacbe275405fad8",
+      "source_symlink": false
+    },
+    {
+      "path": "rescue/layer0/layer0_mask.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "L",
+      "sha256": "936ec530ae81a51c44ae31d265fc8717a6c9143d2e0807070b2694face5baf15",
+      "source_symlink": false
+    },
+    {
+      "path": "rescue/layer0/layer0_mask_smooth.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "L",
+      "sha256": "89a68f642957889cc0855fc5abbfbefca5841a206b18611c317f43717ab523f1",
+      "source_symlink": false
+    }
+  ],
+  "depth": [
+    {
+      "path": "rescue/depth.npy",
+      "finite": true,
+      "min": 0.2,
+      "max": 1.0,
+      "sha256": "a87e2f4afdd094b4d94a31eab376c07395efc4ee2871b5a911ed6edb1a611d76",
+      "source": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/depth.npy"
+    },
+    {
+      "path": "rescue/depth_pred.png",
+      "finite": true,
+      "min": 0.0,
+      "max": 65535.0,
+      "sha256": "782953956f69146ce6d0599959a3f220bbf6f530629a920898a81ce618d876c4",
+      "source": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth_pred.png"
+    },
+    {
+      "path": "baseline/depth.npy",
+      "finite": true,
+      "min": 0.2,
+      "max": 1.0,
+      "sha256": "a87e2f4afdd094b4d94a31eab376c07395efc4ee2871b5a911ed6edb1a611d76",
+      "source": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/depth.npy"
+    },
+    {
+      "path": "baseline/depth_pred.png",
+      "finite": true,
+      "min": 0.0,
+      "max": 65535.0,
+      "sha256": "782953956f69146ce6d0599959a3f220bbf6f530629a920898a81ce618d876c4",
+      "source": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth_pred.png"
+    }
+  ],
+  "caveat": "Native smoothing can include neighboring unassigned/background pixels; raw layer is EXACT sand mask. No new unassigned class assignment or smoothing change."
+}

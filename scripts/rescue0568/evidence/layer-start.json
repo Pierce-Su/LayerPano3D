@@ -1,0 +1,49 @@
+{
+  "pid": 155879,
+  "utc": 1797317110.664459,
+  "argv": [
+    "scripts/rescue0568/experiment.py",
+    "layer"
+  ],
+  "seed": 42,
+  "baseline_bg": [
+    87,
+    96,
+    97,
+    98,
+    99,
+    100,
+    102,
+    103,
+    105,
+    106,
+    113,
+    122,
+    123,
+    125,
+    126,
+    132,
+    119,
+    88
+  ],
+  "rescue_bg": [
+    87,
+    96,
+    97,
+    98,
+    99,
+    100,
+    103,
+    105,
+    106,
+    113,
+    122,
+    123,
+    125,
+    126,
+    132,
+    119,
+    88
+  ],
+  "semantic_diff": "Only remove sand102 from outdoor bg list; reuse identical cached segmentation and original native depth_pred; execute unchanged native tail."
+}

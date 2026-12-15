@@ -1,0 +1,9 @@
+{
+  "prepare_wall_seconds": 14.967350721359253,
+  "layer_wall_seconds": 8.236745834350586,
+  "layer_start_utc": "2026-12-15T06:45:08.390542+00:00",
+  "layer_end_utc": "2026-12-15T06:45:16.627288+00:00",
+  "runtime_commit": "1d131a09c44f57dc8ca5393a95d3a328683ab1d1",
+  "task": "t_90e5c7bb",
+  "original_status": "method_failed/no_retained_foreground (unchanged)"
+}

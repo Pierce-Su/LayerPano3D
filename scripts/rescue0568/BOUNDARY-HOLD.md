@@ -1,4 +1,6 @@
-# 0568 boundary task — HOLD；先澄清 raw / smooth / base 資料流
+# 0568 boundary task — 歷史 HOLD；現已由 full-rescue 決策取代
+
+更新：user messages1582296691065749528 / 1582296906347053067 由 PM 傳達後，解除本文件當時的 HOLD；凍結現有不完整雙 mask 與 native smooth，不執行 boundary 候選，不修 polygons，改在同卡執行一次原生後段 manual-assisted rescue。以下保留 source 查核與當時決策作歷史記錄，不是現行禁止後段授權。新執行工具為 full_rescue.py。
 
 Task t_118fbaaf。使用者新指正 message1582296164475080798 經 PM 轉達後，在下一邏輯 boundary 停止；尚未執行本卡 smoothing runner、沒有新 candidate，沒有 inpaint / SR / GS / render，沒有發 signal 或覆寫既有產出。此前「保守 partial 可試」不是使用者接受此山體範圍。
 

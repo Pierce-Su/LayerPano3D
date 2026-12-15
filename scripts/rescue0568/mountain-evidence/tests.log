@@ -1,0 +1,20 @@
+Zero Instance Detected!!!!!
+Sorted Panoptic: [('sand', 1)]
+Sorted Panoptic Depth Levels: [2749.5]
+==================== Kmeans in 1 clusters
+KMeans: [0]
+test_execute_real_native_tail_fixture (test_experiment.Contract) ... ok
+test_invalid_labels_rejected (test_experiment.Contract) ... ok
+test_native_pin (test_experiment.Contract) ... ok
+test_no_downstream (test_experiment.Contract) ... ok
+test_only_sand_removed (test_experiment.Contract) ... ok
+test_tail_preserved (test_experiment.Contract) ... ok
+test_exclusion_is_not_unassigned_fill (test_mountain.MountainTests) ... ok
+test_nan_rejected (test_mountain.MountainTests) ... ok
+test_native_statistic_not_flat_depth (test_mountain.MountainTests) ... ok
+test_polygon_bounds_and_seam (test_mountain.MountainTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.130s
+
+OK

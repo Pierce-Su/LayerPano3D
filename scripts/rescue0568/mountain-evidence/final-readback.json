@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-15T07:11:30.929948+00:00",
+  "tests_exit": 0,
+  "tests_summary": "test_execute_real_native_tail_fixture (test_experiment.Contract) ... ok\ntest_invalid_labels_rejected (test_experiment.Contract) ... ok\ntest_native_pin (test_experiment.Contract) ... ok\ntest_no_downstream (test_experiment.Contract) ... ok\ntest_only_sand_removed (test_experiment.Contract) ... ok\ntest_tail_preserved (test_experiment.Contract) ... ok\ntest_exclusion_is_not_unassigned_fill (test_mountain.MountainTests) ... ok\ntest_nan_rejected (test_mountain.MountainTests) ... ok\ntest_native_statistic_not_flat_depth (test_mountain.MountainTests) ... ok\ntest_polygon_bounds_and_seam (test_mountain.MountainTests) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 2.130s\n\nOK\n",
+  "production_head": "9abcf26e98933a38b18367d164e764ea798474db",
+  "production_tracked_clean": true,
+  "gpu_compute_apps": "",
+  "batch_lock_available": true,
+  "verifier_sha": "669995dba3e16928ee4d254a6f1f342d347dd0b301c64578e8a67d8670f314c2",
+  "readme_sha": "46e3c77d1bdd97894c6f23bc15ee08a36e08226b64812293b2fb64507eb3369f",
+  "published_commit": "de2178327bc852d2d181e8f89321fe3a4eeb645e"
+}

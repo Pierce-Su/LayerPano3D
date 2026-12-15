@@ -1,0 +1,352 @@
+{
+  "start.json": {
+    "bytes": 2341,
+    "sha256": "a4fb15169c406a27ac44e4ee37d2bc8ccf758dff3634d36ca2f82e42c169cf2e",
+    "symlink_target": null
+  },
+  "annotation.json": {
+    "bytes": 5279,
+    "sha256": "f5cd9562185684f5b5a6f0b34216e895bb4d9e8e4696888939b798c76e9090f2",
+    "symlink_target": null
+  },
+  "sand-raw.png": {
+    "bytes": 5675,
+    "sha256": "936ec530ae81a51c44ae31d265fc8717a6c9143d2e0807070b2694face5baf15",
+    "symlink_target": null
+  },
+  "sand-smooth.png": {
+    "bytes": 5504,
+    "sha256": "89a68f642957889cc0855fc5abbfbefca5841a206b18611c317f43717ab523f1",
+    "symlink_target": null
+  },
+  "sand-depth.npy": {
+    "bytes": 16777344,
+    "sha256": "2bd75b24c19251716435fdf15abb88b0470b90563a0628cf1d1f4ba20e0dae06",
+    "symlink_target": null
+  },
+  "sand-ordering-depth.npy": {
+    "bytes": 16777344,
+    "sha256": "4f0d2f69c2f173dfd1770ea9396ea45bdbcaca14db53d9b3ae6f6d8b982840e5",
+    "symlink_target": null
+  },
+  "mountain-raw.png": {
+    "bytes": 5786,
+    "sha256": "69608de824ba83b72136e21b0064546517a0f01ae255a32f9c396a0bb35cd2a7",
+    "symlink_target": null
+  },
+  "mountain-smooth.png": {
+    "bytes": 5703,
+    "sha256": "44622297d7b4e722cd41c7587ae5eace56a0b251e52b0e34cdf27241e43ec368",
+    "symlink_target": null
+  },
+  "mountain-depth.npy": {
+    "bytes": 16777344,
+    "sha256": "231c7b7bbe670a03253c74a9a9d7b3ea4586d3c6348dfbac563569e11ceae5e1",
+    "symlink_target": null
+  },
+  "mountain-ordering-depth.npy": {
+    "bytes": 16777344,
+    "sha256": "1659a8f012d3c7a71691e525cdc19ba9bfc0413327d5b6b3418a4f15a86720df",
+    "symlink_target": null
+  },
+  "native.log": {
+    "bytes": 197,
+    "sha256": "c747a7f87b85a76e7585b84425f09631064d957323a72fb9ec8093b63590602c",
+    "symlink_target": null
+  },
+  "distinct-overlay.png": {
+    "bytes": 1577292,
+    "sha256": "3b9a72d5e54ee19950da2040126b8bc4beea891c3120b536c911b18bfcd29bbc",
+    "symlink_target": null
+  },
+  "comparison.jpg": {
+    "bytes": 232539,
+    "sha256": "6730212fa95ed1f0ece3ca3c3e0333b6b6e94388057245a88714eb3aafc03f7d",
+    "symlink_target": null
+  },
+  "sand-raw-smooth-depth.jpg": {
+    "bytes": 169876,
+    "sha256": "c167d2e187e747ae6b282cfad0a5dbaa04869d12a545b4d683ff9fc21cfbfef6",
+    "symlink_target": null
+  },
+  "mountain-raw-smooth-depth.jpg": {
+    "bytes": 168517,
+    "sha256": "a7e658635400f8b1b07c16e694440ab3c2d3a39efadb9795c12bb4bc727169ce",
+    "symlink_target": null
+  },
+  "result.json": {
+    "bytes": 4389,
+    "sha256": "29ec6a14a7ad6f8f77bf33ab123f0172b551570c1cfd9a364aa688607d48d00b",
+    "symlink_target": null
+  },
+  "exit.json": {
+    "bytes": 77,
+    "sha256": "521b56bfc30ce4de3f40bd4655ef9eb10467c5f68f90b5d0465dea3b9ede6cb3",
+    "symlink_target": null
+  },
+  "rgb.png": {
+    "bytes": 1744562,
+    "sha256": "cc3badc9a1eacf0ab72af898de79fbf16688fe6e63b91fda474f3b6f71757f4a",
+    "symlink_target": "/workspace/inputs/layerpano3d-t_137e52b7/generation-output-t_137e52b7/LayerPano3D/photorealistic/index_0568/stage_1_t2p/rgb.png"
+  },
+  "native-confirmation-start.json": {
+    "bytes": 58,
+    "sha256": "6f9d22ccedb166e9a6908ea95b80e588bbb62531c2e6eda1ecbb33f9b1910523",
+    "symlink_target": null
+  },
+  "native-confirmation.log": {
+    "bytes": 271,
+    "sha256": "278babb22b3f5cb7f3a7e3b2d82803cf6037af61ba46103b1db39a099ebe828c",
+    "symlink_target": null
+  },
+  "independent-verification.json": {
+    "bytes": 728,
+    "sha256": "aa3cc160c7762d25876d0b60494fe7cbb9d31a8f6d95cd848558f14165545563",
+    "symlink_target": null
+  },
+  "README.md": {
+    "bytes": 7404,
+    "sha256": "46e3c77d1bdd97894c6f23bc15ee08a36e08226b64812293b2fb64507eb3369f",
+    "symlink_target": null
+  },
+  "tests.log": {
+    "bytes": 870,
+    "sha256": "efaae4e94fec3a365f57f25512f81bb771a7d19ece7f0f6a0782727e57b8449b",
+    "symlink_target": null
+  },
+  "final-readback.json": {
+    "bytes": 1217,
+    "sha256": "7c3c231980fea1819a77e4c4db79e7ac30f00151dd96f035f0cca8a53c864ee6",
+    "symlink_target": null
+  },
+  "native/rgb.png": {
+    "bytes": 1744562,
+    "sha256": "cc3badc9a1eacf0ab72af898de79fbf16688fe6e63b91fda474f3b6f71757f4a",
+    "symlink_target": "/workspace/inputs/layerpano3d-t_137e52b7/generation-output-t_137e52b7/LayerPano3D/photorealistic/index_0568/stage_1_t2p/rgb.png"
+  },
+  "native/depth.npy": {
+    "bytes": 16777344,
+    "sha256": "a87e2f4afdd094b4d94a31eab376c07395efc4ee2871b5a911ed6edb1a611d76",
+    "symlink_target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/stage_2_panodepth/payload/layering/depth.npy"
+  },
+  "native/depth_pred.png": {
+    "bytes": 919703,
+    "sha256": "782953956f69146ce6d0599959a3f220bbf6f530629a920898a81ce618d876c4",
+    "symlink_target": "/workspace/outputs/layerpano3d-vvt-batch70-65255216/LayerPano3D/photorealistic/index_0568/.stage_3_autolayering.partial-6ead0b8eef5d480a93450473fa18ae22/payload/layering/depth_pred.png"
+  },
+  "native/layer_mask_visualization.png": {
+    "bytes": 4199388,
+    "sha256": "7f41a012c89ba3ad8050439d7c1d331e12c9fca045c9750b641acf3940375f56",
+    "symlink_target": null
+  },
+  "qa-tools/spherical_check.py": {
+    "bytes": 9523,
+    "sha256": "5ccd3ec25de2f1f0c58344b1e780fe0770cfcf47ecfbe80d1192724d7597ad6f",
+    "symlink_target": null
+  },
+  "qa-tools/test_spherical_check.py": {
+    "bytes": 7418,
+    "sha256": "fb014044c450a22d1886c578b5d9b979179c358d037ed8c1ea264e2432182b35",
+    "symlink_target": null
+  },
+  "qa-tools/tests.log": {
+    "bytes": 1238,
+    "sha256": "7521c649fc930344e79473adabb00da913972442f1b6087095c635a89730f503",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/manifest.json": {
+    "bytes": 4502,
+    "sha256": "86703210f1d876001055058067b9a517f43c527aab17e9a293d502d48467e054",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/00_yaw_000.png": {
+    "bytes": 107694,
+    "sha256": "0e1b7cca3a878e06b1c2ca7d932ce7bba037f47af6ba404daae4fdba730819ce",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/01_yaw_045.png": {
+    "bytes": 106101,
+    "sha256": "a6be4bf7f0231f15b6b80ed06e8930411186a2211d556ce594d0869ab01333ac",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/02_yaw_090.png": {
+    "bytes": 127024,
+    "sha256": "c3c5249615905e400256b0d4042c69c960d58e2f2705750791dfed6975a8a95b",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/03_yaw_135.png": {
+    "bytes": 165782,
+    "sha256": "4d2c2833fe6f2573563fc9ae5dbda806304a7cfe1142ccd69424148d7397e122",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/04_yaw_180.png": {
+    "bytes": 188919,
+    "sha256": "8139c4a8afd559b076841c177393383950e6e8e8a1cb2ead173bbac36149f33a",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/05_yaw_225.png": {
+    "bytes": 200442,
+    "sha256": "702eeb8deefe8c52c107bbdea3233c2391e92ca5b8b0e8a763dac50e318030db",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/06_yaw_270.png": {
+    "bytes": 188332,
+    "sha256": "8b0f1dcd21f4fe9717a816aad4d6c6513f9235b41e5f1f1befe04904ccd42505",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/07_yaw_315.png": {
+    "bytes": 144655,
+    "sha256": "4042f5fd43942ec3a5113fa8dfa024613382162ed6856713c01f32eac475040e",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/08_zenith.png": {
+    "bytes": 106492,
+    "sha256": "ead7db66082d7fe109bc1200ddf18a2d9af04c915d83b19f7468d73f92e8e255",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/09_nadir.png": {
+    "bytes": 197400,
+    "sha256": "0c8f9cc6fbf0c801a9c8840ea32dfc378c0fd301b1cbc9ca50ff42b7db9e337b",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/spherical_views.jpg": {
+    "bytes": 254543,
+    "sha256": "0d7f2c1d9484ae1b052f4cfbf9b6910ad5b4bd7c4488f56aa281821451ee463a",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/erp_preview.jpg": {
+    "bytes": 110962,
+    "sha256": "28ff6f0d6f847e750ed414f97163154c2e2b783d2a4bb9da106e09059ce81647",
+    "symlink_target": null
+  },
+  "rgb_spherical_check/review.md": {
+    "bytes": 1201,
+    "sha256": "72c6b76e3b06e7e10d5ccbb35551bd53f399c5833ea27dbec5225caaab576098",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/manifest.json": {
+    "bytes": 4476,
+    "sha256": "f7ceb86f24cacc4193a4be637348c8c1b851239179f49ac86f81f06ae089520b",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/00_yaw_000.png": {
+    "bytes": 107339,
+    "sha256": "44dda9429cf3fa6cd5325f94fffc125ca441cfe8dcf1a778d78b17fd7b596f9d",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/01_yaw_045.png": {
+    "bytes": 106101,
+    "sha256": "a6be4bf7f0231f15b6b80ed06e8930411186a2211d556ce594d0869ab01333ac",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/02_yaw_090.png": {
+    "bytes": 122906,
+    "sha256": "cab794b19e7f1afa85d2309f09c98ace8d933cabcff36018ffc3667771fb761f",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/03_yaw_135.png": {
+    "bytes": 154189,
+    "sha256": "e2139950df24709f36fe618c52134e94f090ec6a3a44a584517a372f3d8a897b",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/04_yaw_180.png": {
+    "bytes": 174649,
+    "sha256": "5bc89bee35b1c3f43f910a25adbc4e193dcd44d5b55fb9270624047610ff3b39",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/05_yaw_225.png": {
+    "bytes": 182624,
+    "sha256": "f6dfcd01d4701b9c8bca96b75f95050b1f2612ddeaf10e2e217cdf780e7568fc",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/06_yaw_270.png": {
+    "bytes": 171433,
+    "sha256": "c11f67e51ab1c52e884e634fe61fd05a993634b23784b6541d1b2e54c9ed9754",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/07_yaw_315.png": {
+    "bytes": 135791,
+    "sha256": "000a1790e8d8e83ea5154b12dcd4bdca1ce5fe88128cfa5107c844b367c6175b",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/08_zenith.png": {
+    "bytes": 95003,
+    "sha256": "0ede82e0ee029eae883aa931b89c95f146570172d405224d61097ba0a12b4711",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/09_nadir.png": {
+    "bytes": 181248,
+    "sha256": "2e76315ebc7ecf230253941acc335ce317f800714329043690ac6d429bc9a21b",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/spherical_views.jpg": {
+    "bytes": 245628,
+    "sha256": "6f5eb78caa86ec6459f59372c1b1c257ca7dfd15c0220f1ebaa0acc14b28345b",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/erp_preview.jpg": {
+    "bytes": 102423,
+    "sha256": "4b8e2919d89dbe413d433cfbc0c743075e8d7ee8f855f5a26da29164af6da41f",
+    "symlink_target": null
+  },
+  "distinct-overlay_spherical_check/review.md": {
+    "bytes": 1201,
+    "sha256": "72c6b76e3b06e7e10d5ccbb35551bd53f399c5833ea27dbec5225caaab576098",
+    "symlink_target": null
+  },
+  "native-confirmation/layer_mask_visualization.png": {
+    "bytes": 4199388,
+    "sha256": "7f41a012c89ba3ad8050439d7c1d331e12c9fca045c9750b641acf3940375f56",
+    "symlink_target": null
+  },
+  "native/layer1/layer1_mask.png": {
+    "bytes": 5786,
+    "sha256": "69608de824ba83b72136e21b0064546517a0f01ae255a32f9c396a0bb35cd2a7",
+    "symlink_target": null
+  },
+  "native/layer1/layer1_mask_smooth.png": {
+    "bytes": 5703,
+    "sha256": "44622297d7b4e722cd41c7587ae5eace56a0b251e52b0e34cdf27241e43ec368",
+    "symlink_target": null
+  },
+  "native/layer0/layer0_mask.png": {
+    "bytes": 5675,
+    "sha256": "936ec530ae81a51c44ae31d265fc8717a6c9143d2e0807070b2694face5baf15",
+    "symlink_target": null
+  },
+  "native/layer0/layer0_mask_smooth.png": {
+    "bytes": 5504,
+    "sha256": "89a68f642957889cc0855fc5abbfbefca5841a206b18611c317f43717ab523f1",
+    "symlink_target": null
+  },
+  "qa-tools/__pycache__/test_spherical_check.cpython-310.pyc": {
+    "bytes": 10180,
+    "sha256": "5491770010321ba3789f608ba1418d2d29dfb01740272230b087b5eedfd223e1",
+    "symlink_target": null
+  },
+  "qa-tools/__pycache__/spherical_check.cpython-310.pyc": {
+    "bytes": 9656,
+    "sha256": "a06644a5a8dea4f0f743a701e23f24299b29d15a9424e9717c50cb8d61de9eea",
+    "symlink_target": null
+  },
+  "native-confirmation/layer1/layer1_mask.png": {
+    "bytes": 5786,
+    "sha256": "69608de824ba83b72136e21b0064546517a0f01ae255a32f9c396a0bb35cd2a7",
+    "symlink_target": null
+  },
+  "native-confirmation/layer1/layer1_mask_smooth.png": {
+    "bytes": 5703,
+    "sha256": "44622297d7b4e722cd41c7587ae5eace56a0b251e52b0e34cdf27241e43ec368",
+    "symlink_target": null
+  },
+  "native-confirmation/layer0/layer0_mask.png": {
+    "bytes": 5675,
+    "sha256": "936ec530ae81a51c44ae31d265fc8717a6c9143d2e0807070b2694face5baf15",
+    "symlink_target": null
+  },
+  "native-confirmation/layer0/layer0_mask_smooth.png": {
+    "bytes": 5504,
+    "sha256": "89a68f642957889cc0855fc5abbfbefca5841a206b18611c317f43717ab523f1",
+    "symlink_target": null
+  }
+}

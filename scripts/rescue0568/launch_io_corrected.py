@@ -44,7 +44,7 @@ def main():
         f.b.save(receipt,dict(launcher_pid=os.getpid(),driver_pid=child.pid,utc=f.utc(),status='running',log=str(outer),reason='Verified no sampling; fix existing checkpoint I/O only; failed attempt preserved'))
         rc=child.wait()
     f.b.save(receipt,dict(launcher_pid=os.getpid(),driver_pid=child.pid,utc=f.utc(),status='exited',actual_driver_os_exit=rc,log=str(outer)))
-    subprocess.run(['tmux','wait-for','-S',f.EVENT+'-io-corrected'],check=False)
+    subprocess.run(['env','-u','LD_LIBRARY_PATH','tmux','wait-for','-S',f.EVENT+'-io-corrected'],check=False)
     return rc
 
 

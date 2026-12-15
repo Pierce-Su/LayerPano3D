@@ -1,0 +1,103 @@
+{
+  "schema": "manual-assisted-rescue0568/delivery-v1",
+  "provenance": "manual-assisted rescue, sand filter exception + AGENT_MANUAL partial cliffs; original native0568 remains method_failed",
+  "original_native0568_status": "method_failed (unchanged)",
+  "official69_successes_untouched": true,
+  "assets": [
+    {
+      "name": "gsplat_layer2.ply",
+      "uri": "vast://65255216/workspace/outputs/rescue-sand-mountain-full-0568-t_118fbaaf/io-corrected-run/data/scene/gsplat_layer2.ply",
+      "bytes": 902230988,
+      "sha256": "045d3d29f2fae80762bf4f621c75fb577fa9f3accac9dba24c994adf064087dd",
+      "remote_verified": true,
+      "local_complete": false
+    },
+    {
+      "name": "renders_0deg.mp4",
+      "uri": "vast://65255216/workspace/outputs/rescue-sand-mountain-full-0568-t_118fbaaf/io-corrected-run/data/scene/renders_0deg.mp4",
+      "bytes": 25297839,
+      "sha256": "62cb27cf66a60ead24eea7ff80ed05d31a28f5cdcefdfab4f391eb86e1ce9ed4",
+      "remote_verified": true,
+      "frames": 160,
+      "width": 2048,
+      "height": 2048,
+      "fps": 20,
+      "local_complete": true,
+      "local_path": "/home/pierce/research/LayerPano3D/t_118fbaaf/manual-assisted-rescue-0568/assets/renders_0deg.mp4"
+    },
+    {
+      "name": "depths_0deg.mp4",
+      "uri": "vast://65255216/workspace/outputs/rescue-sand-mountain-full-0568-t_118fbaaf/io-corrected-run/data/scene/depths_0deg.mp4",
+      "bytes": 89387552,
+      "sha256": "45d63dc85451cdd471b4d338040476f2fb7c2554587c4a4d97590eb91c725f98",
+      "remote_verified": true,
+      "frames": 160,
+      "width": 2048,
+      "height": 2048,
+      "fps": 20,
+      "local_complete": false
+    },
+    {
+      "name": "renders_zigzag.mp4",
+      "uri": "vast://65255216/workspace/outputs/rescue-sand-mountain-full-0568-t_118fbaaf/io-corrected-run/data/scene/renders_zigzag.mp4",
+      "bytes": 16160226,
+      "sha256": "da55f229aa3289d79559c5cb290ea01b6d87ee05eca67e338c3fe02335c2d533",
+      "remote_verified": true,
+      "frames": 600,
+      "width": 1024,
+      "height": 1024,
+      "fps": 30,
+      "local_complete": true,
+      "local_path": "/home/pierce/research/LayerPano3D/t_118fbaaf/manual-assisted-rescue-0568/assets/renders_zigzag.mp4"
+    },
+    {
+      "name": "depths_zigzag.mp4",
+      "uri": "vast://65255216/workspace/outputs/rescue-sand-mountain-full-0568-t_118fbaaf/io-corrected-run/data/scene/depths_zigzag.mp4",
+      "bytes": 53600321,
+      "sha256": "491116ca3efc30c2b6f903e257e6c8247c4a7145ad7a8ab06bc259eeb3e2d3b8",
+      "remote_verified": true,
+      "frames": 600,
+      "width": 1024,
+      "height": 1024,
+      "fps": 30,
+      "local_complete": false
+    },
+    {
+      "name": "camera_360.json",
+      "uri": "vast://65255216/workspace/outputs/rescue-sand-mountain-full-0568-t_118fbaaf/io-corrected-run/data/scene/camera_360.json",
+      "sha256": "2bea7f9534f2f41dacdb1b47d4e4417271663ccd1a03c3cfaa0a7bcee95ff9f1",
+      "remote_verified": true,
+      "local_complete": true,
+      "local_path": "/home/pierce/research/LayerPano3D/t_118fbaaf/manual-assisted-rescue-0568/assets/camera_360.json",
+      "bytes": 20729
+    },
+    {
+      "name": "camera_zigzag.json",
+      "uri": "vast://65255216/workspace/outputs/rescue-sand-mountain-full-0568-t_118fbaaf/io-corrected-run/data/scene/camera_zigzag.json",
+      "sha256": "26dbc390627d0774fb8b0a13fe08aa289652d10ad373bd9306514d3c3b0ed4b1",
+      "remote_verified": true,
+      "local_complete": true,
+      "local_path": "/home/pierce/research/LayerPano3D/t_118fbaaf/manual-assisted-rescue-0568/assets/camera_zigzag.json",
+      "bytes": 78045
+    }
+  ],
+  "local_evidence": "/home/pierce/research/LayerPano3D/t_118fbaaf/manual-assisted-rescue-0568/evidence",
+  "full_driver_wall_seconds": 2166.284864,
+  "source_original_depth_exact": true,
+  "raw_smooth_frozen": true,
+  "upstream_stage123_not_rerun": true,
+  "stage6_native_depth_estimation_and_inpainting_executed": true,
+  "full_determinism_not_claimed": "Author Infusion constructor seeds from int(time.time()); kept unchanged; exact internal wallclock seed not logged by author code",
+  "actual_driver_os_exit": 0,
+  "actual_stage_os_exits": {
+    "gs": 0,
+    "layerdata": 0,
+    "render360": 0,
+    "renderzigzag": 0,
+    "sr": 0,
+    "traindata": 0
+  },
+  "runtime_commit": "2c886ff02fad10e43101a1170fb2d313c8a87a35",
+  "verifier_commit": "a9aa73c0a9e4a880ef1c5c3fc08301ef3b1a36d0",
+  "local_transfer": "4/7 final deliverables byte-identical local: RGB originals and camera JSON; full finalPLY and 2 large depth videos remote verified only; incomplete PLY isolated"
+}

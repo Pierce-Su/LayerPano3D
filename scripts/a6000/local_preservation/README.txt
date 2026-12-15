@@ -57,5 +57,9 @@ Validation
 
 Operational acceptance is the real per-scene receipts, not passing CPU tests.
 The current queue can run for hours; park this same Kanban card for a concrete
-PM-supervised wake while the systemd owner continues. Do not mark it complete
+PM-supervised wake while the systemd owner continues. wait_exit.py is a read-only
+one-shot inotify observer; in headless Kanban sessions terminal async notification
+is unavailable, so its eventual stdout is persisted but is NOT a delivery or an
+automatic card wake. The PM must honor the card's SCHEDULED_UNTIL handoff.
+Do not mark it complete
 or start a second owner just because an agent session ends.

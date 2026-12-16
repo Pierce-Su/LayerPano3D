@@ -77,3 +77,11 @@ conflicts. Live acceptance is separate from fixture success. Original metadata
 can contain historical absolute paths; do not execute it as a current launcher.
 This export preserves research results, controls, published code and recipes,
 not model weights, installed environments, secrets or a machine disk image.
+
+Historical pilot0000/0501 did not emit render-camera JSON. Do not invent those
+as original artifacts: all 24-view per-layer training NPY cameras are preserved,
+and exact render trajectory sources are recoverable at runtime commit
+`5bcc2ac0d81cb83247455a16d769f3595db71029`, bound by original pilot stdout.
+The verifier checks those git blobs and reports the distinction explicitly.
+Cumulative pilot stage9 references to prior 360 movies are aliases, not six
+unique final movies: the four distinct original movie names are verified.

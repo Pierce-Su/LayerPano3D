@@ -19,7 +19,8 @@ def load(name):
 
 def main():
     now=time.time();owner=load('owner.json');progress=load('progress.json');exit=load('exit.json')
-    remote_pid=next((json.loads(line)['pid'] for line in reversed((D/'progress.jsonl').read_text().splitlines()) if json.loads(line).get('event')=='owner'),None)
+    lines=[json.loads(line) for line in (D/'progress.jsonl').read_text().splitlines()]
+    remote_pid=next((e['pid'] for e in reversed(lines) if e.get('event')=='owner'),None)
     assert remote_pid is not None
     script="""import json,os
 from pathlib import Path
@@ -34,6 +35,15 @@ print(json.dumps(dict(receiver_pid=PID,receiver_alive=alive,partial_files=len(pa
     remote=json.loads(r.stdout) if r.returncode==0 else dict(probe_exit=r.returncode,stderr=r.stderr[-1800:])
     previous=load('watchdog-latest.json')
     sample=dict(utc=dt.datetime.now(dt.timezone.utc).isoformat(),epoch=now,owner=owner,progress=progress,exit=exit,remote=remote)
+    plan=load('frozen-plan.json');assert plan is not None
+    done={e['destination'] for e in lines if e['event'] in ('published','skip')}
+    groups={}
+    for e in plan['files']:
+        g=groups.setdefault(e['group'],dict(planned_files=0,planned_bytes=0,published_or_verified_skip_files=0,published_or_verified_skip_bytes=0))
+        g['planned_files']+=1;g['planned_bytes']+=e['bytes']
+        if e['destination'] in done:g['published_or_verified_skip_files']+=1;g['published_or_verified_skip_bytes']+=e['bytes']
+    sample['group_progress']=groups
+    sample['current_requested_file']=next((e['destination'] for e in reversed(lines) if e['event']=='need'),None)
     if previous and 'task_written_bytes' in remote and 'task_written_bytes' in previous['remote']:
         delta=remote['task_written_bytes']-previous['remote']['task_written_bytes'];seconds=now-previous['epoch']
         sample['measured_delta_bytes']=delta;sample['measured_seconds']=seconds

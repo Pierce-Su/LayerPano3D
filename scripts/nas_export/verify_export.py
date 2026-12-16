@@ -47,6 +47,20 @@ def finite(x):
     if isinstance(x,(float,int)):return math.isfinite(x)
     return True
 
+def npy_pose(p):
+    import ast,struct
+    with p.open('rb') as f:
+        assert f.read(6)==b'\x93NUMPY'
+        version=f.read(2);assert version[0] in (1,2)
+        n=struct.unpack('<H' if version[0]==1 else '<I',f.read(2 if version[0]==1 else 4))[0]
+        header=ast.literal_eval(f.read(n).decode('latin1'))
+        assert header['shape']==(4,4) and not header['fortran_order']
+        desc=header['descr'];assert desc in ('<f8','<f4','>f8','>f4')
+        raw=f.read();values=struct.unpack(desc[0]+('16d' if desc[-1]=='8' else '16f'),raw)
+        assert all(math.isfinite(v) for v in values)
+        assert all(abs(a-b)<1e-6 for a,b in zip(values[-4:],[0,0,0,1]))
+    return True
+
 def verify(root,prov):
     root=Path(root);mapping=safe(root,prov+'/portable.json');d=json.loads(mapping.read_text())
     assert len(d['groups'])==10
@@ -74,9 +88,11 @@ def verify(root,prov):
     for g in d['groups']:
         aliases=[e for e in d['logical'] if e['group']==g['name']]
         finals=[e for e in aliases if e['stage']=='stage_7_gs' and PurePosixPath(e['logical']).name.startswith('gsplat_layer') and e['logical'].endswith('.ply')]
-        movies=[e for e in aliases if e['stage'] in ('stage_8_render360','stage_9_renderzigzag') and e['logical'].endswith('.mp4')]
+        movies_by_name={PurePosixPath(e['logical']).name:e for e in aliases if e['stage'] in ('stage_8_render360','stage_9_renderzigzag') and e['logical'].endswith('.mp4')}
+        movies=list(movies_by_name.values())
         cameras=[e for e in aliases if e['stage'] in ('stage_8_render360','stage_9_renderzigzag') and PurePosixPath(e['logical']).name.startswith('camera_') and e['logical'].endswith('.json')]
-        assert len(finals)>=2 and len(movies)==4 and len(cameras)==2,(g['name'],len(finals),len(movies),len(cameras))
+        is_pilot=g['name'].startswith('pilot-')
+        assert len(finals)>=2 and len(movies)==4 and (len(cameras)==2 or (is_pilot and not cameras)),(g['name'],len(finals),len(movies),len(cameras))
         final_info=[dict(logical=e['logical'],nas_relative=e['nas_relative'],sha256=e['sha256'],**ply(safe(root,e['nas_relative']))) for e in finals]
         camera_info={}
         for e in cameras:
@@ -84,11 +100,19 @@ def verify(root,prov):
             for rotation,translation in cam['poses']:
                 assert len(rotation)==3 and all(len(row)==3 for row in rotation) and len(translation)==3
             camera_info[e['stage']]=dict(poses=len(cam['poses']),nas_relative=e['nas_relative'])
+        training=[e for e in aliases if e['stage']=='stage_6_traindata' and '/transform_matrix_' in e['logical'] and e['logical'].endswith('.npy')]
+        assert len(training)==24*len(finals),(g['name'],len(training),len(finals))
+        for e in training:npy_pose(safe(root,e['nas_relative']))
+        camera_info['training']=dict(poses=len(training),format='original finite 4x4 NPY',nas_relative=[e['nas_relative'] for e in training])
+        if is_pilot:
+            camera_info['rendering']=dict(serialized_camera_json=False,explanation='Historical pilot renderer did not emit camera JSON; exact source recipe recovered from pinned runtime commit below, not fabricated original poses.')
         movie_info=[]
         for e in movies:
             r=subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name,width,height,nb_frames,r_frame_rate','-of','json',str(safe(root,e['nas_relative']))],capture_output=True,text=True,check=True)
             stream=json.loads(r.stdout)['streams'][0];assert stream['width']>0 and stream['height']>0
-            assert int(stream['nb_frames'])==camera_info[e['stage']]['poses'],(e['logical'],stream,camera_info)
+            camera_stage='stage_9_renderzigzag' if '_zigzag.mp4' in e['logical'] else 'stage_8_render360'
+            expected_frames=camera_info[camera_stage]['poses'] if cameras else (600 if camera_stage=='stage_9_renderzigzag' else 160)
+            assert int(stream['nb_frames'])==expected_frames,(e['logical'],stream,camera_info)
             movie_info.append(dict(logical=e['logical'],nas_relative=e['nas_relative'],bytes=e['bytes'],sha256=e['sha256'],stream=stream))
         refs=[e for e in d['originals'] if e['group']==g['name']]
         distinct={e['nas_relative']:e['bytes'] for e in refs}
@@ -105,6 +129,18 @@ def verify(root,prov):
         else:os.link(safe(root,e['nas_relative']),dest)
     fsck=subprocess.run(['git','--git-dir='+str(repo),'fsck','--full'],capture_output=True,text=True)
     assert fsck.returncode==0,fsck.stderr
+    import re
+    for group in groups:
+        if not group['name'].startswith('pilot-'):continue
+        logfile='/workspace/full-pilot-t_3145e4dc/'+str(int(group['index']))+'.log'
+        row=next(e for e in d['originals'] if e['source']==logfile)
+        heads=set(re.findall(r'"repo_head"\s*:\s*"([0-9a-f]{40})"',safe(root,row['nas_relative']).read_text()))
+        assert len(heads)==1;head=next(iter(heads));recipes=[]
+        for file in ['rendering/render_video_360.py','rendering/render_video_zigzag.py','scene/cameras.py']:
+            result=subprocess.run(['git','--git-dir='+str(repo),'show',head+':'+file],capture_output=True,check=True)
+            recipes.append(dict(commit=head,path=file,bytes=len(result.stdout),sha256=hashlib.sha256(result.stdout).hexdigest()))
+        group['cameras']['rendering']['recoverable_source_recipes']=recipes
+        group['cameras']['rendering']['runtime_log']=row['nas_relative']
     history_row=next(e for e in d['originals'] if e['source'].endswith('/pre-destroy-65255216/nas-proof-index.json'))
     history=json.loads(safe(root,history_row['nas_relative']).read_text());old={str(e['index']).zfill(4) for e in history['scenes']}
     native={g['index'] for g in d['groups'] if g['classification']=='native'}
